@@ -1,0 +1,406 @@
+tarih,ev,deplasman,ev_gol,dep_gol,ev_xg,dep_xg
+2026-01-16,Deportivo Pereira,Llaneros,0,2,0.40,1.64
+2026-01-17,Fortaleza,Alianza,1,0,0.65,0.45
+2026-01-17,América de Cali,Inter Bogotá,3,0,1.18,0.22
+2026-01-17,Atlético Nacional,Boyacá Chicó,4,0,2.01,0.82
+2026-01-18,Atlético Bucaramanga,Millonarios,2,1,1.22,0.67
+2026-01-18,Deportivo Pasto,Independiente Medellín,1,0,1.18,1.00
+2026-01-18,Jaguares de Córdoba,Deportivo Cali,1,0,0.32,0.52
+2026-01-18,Junior,Deportes Tolima,0,2,0.96,0.96
+2026-01-19,Independiente Santa Fe,Águilas Doradas,1,1,1.22,0.91
+2026-01-19,Cúcuta Deportivo,Once Caldas,1,2,1.01,2.13
+2026-01-23,Inter Bogotá,Cúcuta Deportivo,2,1,1.40,0.69
+2026-01-24,Deportes Tolima,Alianza,2,0,1.43,0.40
+2026-01-24,Deportivo Pereira,Fortaleza,0,0,0.63,0.29
+2026-01-24,Llaneros,Atlético Bucaramanga,1,1,0.37,1.24
+2026-01-24,Deportivo Cali,Independiente Medellín,3,1,1.06,0.45
+2026-01-25,Boyacá Chicó,América de Cali,0,1,0.40,0.87
+2026-01-25,Águilas Doradas,Deportivo Pasto,1,2,1.69,1.17
+2026-01-25,Millonarios,Junior,1,2,1.41,1.33
+2026-01-26,Once Caldas,Independiente Santa Fe,1,1,1.14,0.51
+2026-01-27,Cúcuta Deportivo,Atlético Bucaramanga,2,2,0.96,0.73
+2026-01-27,Fortaleza,Llaneros,1,1,2.59,1.72
+2026-01-28,Independiente Medellín,Deportes Tolima,2,2,1.08,1.14
+2026-01-28,Alianza,Boyacá Chicó,1,1,0.61,0.34
+2026-01-28,Independiente Santa Fe,Deportivo Pereira,2,2,1.48,0.27
+2026-01-29,Deportivo Pasto,Millonarios,2,1,0.85,1.20
+2026-01-29,Águilas Doradas,Deportivo Cali,2,1,2.41,1.11
+2026-01-29,Jaguares de Córdoba,Inter Bogotá,2,3,0.99,1.38
+2026-01-30,América de Cali,Once Caldas,1,1,1.10,0.30
+2026-01-31,Cúcuta Deportivo,Fortaleza,1,1,0.41,1.57
+2026-01-31,Boyacá Chicó,Independiente Santa Fe,0,1,0.27,0.78
+2026-02-01,Atlético Bucaramanga,Alianza,5,0,0.95,0.30
+2026-02-01,Deportivo Cali,Deportivo Pasto,3,0,2.23,0.55
+2026-02-01,Once Caldas,Jaguares de Córdoba,1,1,1.64,0.57
+2026-02-02,Llaneros,Águilas Doradas,1,1,0.82,1.11
+2026-02-02,Millonarios,Independiente Medellín,0,0,1.01,0.76
+2026-02-02,Inter Bogotá,Deportes Tolima,0,0,0.52,0.18
+2026-02-03,Deportivo Pereira,Junior,2,3,0.70,1.51
+2026-02-05,Atlético Nacional,América de Cali,2,1,2.09,0.35
+2026-02-06,Deportivo Pasto,Atlético Bucaramanga,0,0,0.40,0.28
+2026-02-07,Independiente Medellín,Inter Bogotá,1,2,1.74,0.64
+2026-02-07,Águilas Doradas,Cúcuta Deportivo,3,2,2.33,1.17
+2026-02-07,Deportes Tolima,Llaneros,0,1,0.84,0.45
+2026-02-07,Fortaleza,Independiente Santa Fe,1,1,0.59,0.88
+2026-02-08,Junior,Boyacá Chicó,3,0,1.85,0.13
+2026-02-08,Alianza,Once Caldas,1,1,0.48,0.51
+2026-02-08,Deportivo Cali,Millonarios,0,0,0.53,0.47
+2026-02-09,Jaguares de Córdoba,Deportivo Pereira,1,0,0.38,0.48
+2026-02-10,Cúcuta Deportivo,Independiente Medellín,1,3,1.43,0.98
+2026-02-10,Llaneros,Deportivo Pasto,0,1,0.44,1.27
+2026-02-11,Atlético Bucaramanga,Deportes Tolima,0,0,0.82,0.31
+2026-02-11,Millonarios,Águilas Doradas,1,0,1.07,0.18
+2026-02-12,Inter Bogotá,Deportivo Cali,3,2,0.80,1.35
+2026-02-12,Boyacá Chicó,Jaguares de Córdoba,5,0,1.11,0.08
+2026-02-12,Once Caldas,Junior,2,1,1.16,1.16
+2026-02-13,Atlético Nacional,Fortaleza,4,1,3.16,0.69
+2026-02-14,América de Cali,Independiente Santa Fe,1,0,1.41,0.78
+2026-02-14,Millonarios,Llaneros,2,1,1.58,0.28
+2026-02-14,Independiente Medellín,Deportivo Pereira,1,1,1.80,0.35
+2026-02-15,Deportivo Pasto,Inter Bogotá,1,1,0.93,0.76
+2026-02-15,Deportes Tolima,Once Caldas,2,1,1.81,0.66
+2026-02-15,Deportivo Cali,Atlético Nacional,1,0,0.61,1.06
+2026-02-16,Fortaleza,Boyacá Chicó,2,1,1.55,0.23
+2026-02-17,Alianza,Cúcuta Deportivo,1,1,1.55,1.07
+2026-02-17,Jaguares de Córdoba,Independiente Santa Fe,3,1,1.30,2.68
+2026-02-19,Junior,América de Cali,2,1,2.91,0.47
+2026-02-20,Llaneros,Independiente Medellín,2,2,2.49,0.64
+2026-02-21,Deportivo Pereira,Deportivo Pasto,2,2,0.68,2.34
+2026-02-21,Once Caldas,Fortaleza,4,2,1.50,1.40
+2026-02-21,Atlético Bucaramanga,Deportivo Cali,0,0,1.30,0.16
+2026-02-21,Atlético Nacional,Alianza,3,0,0.99,0.71
+2026-02-22,Inter Bogotá,Millonarios,3,2,1.09,1.61
+2026-02-22,Independiente Santa Fe,Junior,2,1,1.53,1.34
+2026-02-22,Boyacá Chicó,Águilas Doradas,0,1,0.22,0.97
+2026-02-23,América de Cali,Jaguares de Córdoba,3,0,2.54,0.06
+2026-02-23,Cúcuta Deportivo,Deportes Tolima,3,2,0.72,1.81
+2026-02-26,Independiente Santa Fe,Atlético Nacional,1,2,1.28,1.60
+2026-02-27,Millonarios,Deportivo Pereira,5,1,2.00,0.98
+2026-02-28,Once Caldas,Boyacá Chicó,3,0,2.11,0.35
+2026-02-28,Alianza,América de Cali,0,3,0.50,2.00
+2026-02-28,Jaguares de Córdoba,Junior,0,2,1.33,0.82
+2026-03-01,Independiente Medellín,Atlético Bucaramanga,1,2,2.80,0.59
+2026-03-01,Deportivo Pasto,Cúcuta Deportivo,3,2,1.53,0.52
+2026-03-01,Águilas Doradas,Inter Bogotá,0,0,0.81,0.53
+2026-03-01,Deportivo Cali,Fortaleza,1,1,0.73,0.54
+2026-03-02,Deportes Tolima,Atlético Nacional,1,0,1.36,0.85
+2026-03-05,Fortaleza,Jaguares de Córdoba,2,1,0.72,1.07
+2026-03-05,Llaneros,Inter Bogotá,1,1,1.73,0.52
+2026-03-06,Junior,Alianza,1,1,1.10,1.39
+2026-03-07,Deportivo Cali,Once Caldas,0,2,1.28,1.40
+2026-03-07,Águilas Doradas,Atlético Nacional,1,2,0.31,1.67
+2026-03-09,Llaneros,Jaguares de Córdoba,2,0,1.47,1.02
+2026-03-09,Millonarios,Cúcuta Deportivo,2,0,1.74,0.23
+2026-03-10,Deportivo Pasto,América de Cali,2,0,0.44,0.78
+2026-03-10,Atlético Bucaramanga,Deportivo Pereira,3,0,1.40,0.11
+2026-03-11,Junior,Atlético Nacional,0,4,0.28,1.64
+2026-03-13,Once Caldas,Deportivo Pasto,4,2,1.31,2.45
+2026-03-14,Atlético Nacional,Llaneros,2,0,1.55,0.72
+2026-03-14,Inter Bogotá,Atlético Bucaramanga,0,0,0.55,1.26
+2026-03-14,Cúcuta Deportivo,Deportivo Cali,0,2,1.68,1.08
+2026-03-14,Boyacá Chicó,Millonarios,2,1,1.41,1.99
+2026-03-15,Independiente Santa Fe,Alianza,1,1,0.78,0.24
+2026-03-15,Deportivo Pereira,Águilas Doradas,0,1,0.48,1.14
+2026-03-15,América de Cali,Deportes Tolima,1,1,0.64,1.46
+2026-03-15,Jaguares de Córdoba,Independiente Medellín,1,2,0.62,1.17
+2026-03-16,Junior,Fortaleza,2,1,1.30,1.25
+2026-03-17,Llaneros,Cúcuta Deportivo,2,2,0.99,0.90
+2026-03-18,Millonarios,Atlético Nacional,3,0,1.20,1.10
+2026-03-18,Deportivo Pasto,Boyacá Chicó,2,0,2.49,0.07
+2026-03-18,Inter Bogotá,Deportivo Pereira,2,2,2.70,0.88
+2026-03-19,Atlético Bucaramanga,Once Caldas,1,1,0.56,0.97
+2026-03-19,Deportivo Cali,Independiente Santa Fe,1,1,0.88,0.88
+2026-03-19,Alianza,Jaguares de Córdoba,1,0,0.58,0.36
+2026-03-19,Deportes Tolima,Fortaleza,2,0,1.62,0.47
+2026-03-20,Independiente Medellín,Junior,2,0,1.20,1.11
+2026-03-20,Águilas Doradas,América de Cali,0,1,0.62,0.29
+2026-03-21,Once Caldas,Millonarios,1,4,0.77,0.97
+2026-03-22,Atlético Nacional,Inter Bogotá,3,0,1.23,0.31
+2026-03-22,Alianza,Deportivo Cali,1,0,0.73,0.45
+2026-03-23,Boyacá Chicó,Deportes Tolima,1,1,0.22,2.01
+2026-03-23,Independiente Santa Fe,Independiente Medellín,2,1,1.32,1.50
+2026-03-23,Jaguares de Córdoba,Águilas Doradas,1,1,1.43,1.24
+2026-03-24,Deportivo Pereira,Cúcuta Deportivo,2,2,0.78,1.69
+2026-03-24,Junior,Atlético Bucaramanga,2,0,0.46,0.74
+2026-03-25,Fortaleza,Deportivo Pasto,1,2,0.41,0.61
+2026-03-26,América de Cali,Llaneros,0,0,2.56,0.32
+2026-03-27,Águilas Doradas,Alianza,1,0,2.00,0.64
+2026-03-28,Atlético Bucaramanga,Independiente Santa Fe,1,2,0.95,0.80
+2026-03-28,Cúcuta Deportivo,Boyacá Chicó,1,0,0.46,1.92
+2026-03-28,Deportes Tolima,Jaguares de Córdoba,3,1,2.36,1.34
+2026-03-29,Deportivo Cali,Deportivo Pereira,1,0,1.53,1.07
+2026-03-29,Inter Bogotá,Junior,0,1,1.53,0.76
+2026-03-29,Deportivo Pasto,Atlético Nacional,1,2,0.95,1.72
+2026-03-30,Llaneros,Once Caldas,1,1,1.08,1.70
+2026-03-30,Independiente Medellín,América de Cali,2,1,1.30,0.55
+2026-03-31,Millonarios,Fortaleza,2,2,1.69,0.63
+2026-04-01,Deportes Tolima,Águilas Doradas,4,1,2.55,1.01
+2026-04-01,Alianza,Deportivo Pasto,0,0,0.64,0.77
+2026-04-01,Independiente Santa Fe,Llaneros,0,1,0.71,0.60
+2026-04-02,Atlético Nacional,Cúcuta Deportivo,0,0,1.67,0.16
+2026-04-02,Boyacá Chicó,Deportivo Pereira,1,0,1.14,0.31
+2026-04-02,América de Cali,Atlético Bucaramanga,2,0,1.83,1.83
+2026-04-02,Jaguares de Córdoba,Millonarios,1,0,1.92,0.89
+2026-04-03,Once Caldas,Independiente Medellín,1,1,0.70,0.65
+2026-04-03,Fortaleza,Inter Bogotá,1,1,0.42,1.46
+2026-04-04,Junior,Deportivo Cali,1,2,1.56,1.70
+2026-04-05,Deportes Tolima,Independiente Santa Fe,2,2,1.19,1.28
+2026-04-05,Cúcuta Deportivo,América de Cali,2,0,1.13,0.97
+2026-04-06,Deportivo Pereira,Alianza,2,3,1.78,1.47
+2026-04-07,Atlético Nacional,Jaguares de Córdoba,2,1,0.94,0.86
+2026-04-07,Águilas Doradas,Atlético Bucaramanga,2,1,0.52,1.29
+2026-04-10,Deportivo Pereira,Once Caldas,0,0,1.51,0.69
+2026-04-11,Deportivo Pasto,Deportes Tolima,1,0,0.20,0.62
+2026-04-11,Águilas Doradas,Junior,0,3,0.90,1.51
+2026-04-12,Independiente Medellín,Atlético Nacional,2,3,0.38,1.75
+2026-04-12,Millonarios,Independiente Santa Fe,1,1,1.49,1.04
+2026-04-12,Deportivo Cali,Llaneros,1,1,1.75,0.71
+2026-04-12,Atlético Bucaramanga,Boyacá Chicó,5,0,1.16,0.76
+2026-04-13,Inter Bogotá,Alianza,2,1,0.87,0.95
+2026-04-17,Boyacá Chicó,Deportivo Cali,1,0,0.41,0.68
+2026-04-17,Jaguares de Córdoba,Deportivo Pasto,2,3,1.54,1.07
+2026-04-18,Deportes Tolima,Deportivo Pereira,2,0,1.55,0.24
+2026-04-19,Fortaleza,Águilas Doradas,2,0,1.01,0.70
+2026-04-19,Independiente Santa Fe,Cúcuta Deportivo,5,0,1.12,0.43
+2026-04-19,Alianza,Independiente Medellín,0,1,1.23,0.51
+2026-04-19,Junior,Llaneros,2,0,1.00,1.02
+2026-04-20,América de Cali,Millonarios,3,1,1.36,0.87
+2026-04-20,Once Caldas,Inter Bogotá,2,1,1.25,1.35
+2026-04-21,Atlético Nacional,Atlético Bucaramanga,2,0,1.28,1.04
+2026-04-22,Independiente Medellín,Boyacá Chicó,2,0,1.14,0.41
+2026-04-23,Fortaleza,América de Cali,1,2,1.67,1.57
+2026-04-23,Deportivo Pasto,Independiente Santa Fe,1,2,0.86,0.81
+2026-04-24,Millonarios,Deportes Tolima,2,0,1.51,0.42
+2026-04-24,Cúcuta Deportivo,Junior,1,1,2.13,0.74
+2026-04-25,Atlético Bucaramanga,Jaguares de Córdoba,2,2,1.34,0.58
+2026-04-25,Deportivo Pereira,Atlético Nacional,1,0,0.67,0.49
+2026-04-25,Deportivo Cali,América de Cali,1,0,1.04,0.19
+2026-04-26,Independiente Medellín,Fortaleza,1,0,1.06,0.24
+2026-04-26,Águilas Doradas,Once Caldas,2,2,1.35,0.66
+2026-04-26,Llaneros,Alianza,0,0,0.63,0.23
+2026-04-27,Inter Bogotá,Boyacá Chicó,4,0,1.99,0.82
+2026-05-01,Once Caldas,Atlético Nacional,1,0,1.43,1.47
+2026-05-02,Boyacá Chicó,Llaneros,3,0,2.76,0.44
+2026-05-02,Jaguares de Córdoba,Cúcuta Deportivo,2,0,1.45,0.36
+2026-05-03,Alianza,Millonarios,2,2,1.44,2.72
+2026-05-03,Deportes Tolima,Deportivo Cali,1,1,1.34,1.57
+2026-05-03,Fortaleza,Atlético Bucaramanga,2,1,0.62,2.22
+2026-05-03,Independiente Santa Fe,Inter Bogotá,3,1,2.63,0.65
+2026-05-03,Independiente Medellín,Águilas Doradas,1,2,2.49,0.47
+2026-05-03,América de Cali,Deportivo Pereira,1,0,1.14,0.44
+2026-05-03,Junior,Deportivo Pasto,4,3,1.11,1.75
+2026-05-09,Inter Bogotá,Atlético Nacional,1,2,0.77,1.19
+2026-05-09,Deportes Tolima,Deportivo Pasto,1,0,0.80,0.32
+2026-05-10,América de Cali,Independiente Santa Fe,1,1,0.66,1.17
+2026-05-10,Once Caldas,Junior,0,1,1.20,1.26
+2026-05-12,Atlético Nacional,Inter Bogotá,7,1,4.07,1.10
+2026-05-13,Independiente Santa Fe,América de Cali,4,0,2.21,0.38
+2026-05-13,Deportivo Pasto,Deportes Tolima,0,2,0.44,1.12
+2026-05-14,Junior,Once Caldas,2,2,0.98,1.81
+2026-05-16,Deportes Tolima,Atlético Nacional,0,1,0.38,0.44
+2026-05-17,Independiente Santa Fe,Junior,1,1,1.96,0.52
+2026-05-23,Atlético Nacional,Deportes Tolima,3,1,1.48,0.67
+2026-05-24,Junior,Independiente Santa Fe,0,0,1.25,0.33
+2026-06-03,Junior,Atlético Nacional,3,0,1.76,0.57
+2026-06-08,Atlético Nacional,Junior,1,0,2.52,0.41
+2026-07-24,Llaneros,Deportivo Pereira,1,0,2.18,0.38
+2026-07-25,Deportivo Cali,Jaguares de Córdoba,2,0,0.97,0.74
+2026-07-25,Independiente Medellín,Deportivo Pasto,3,2,1.31,0.54
+2026-07-25,Millonarios,Atlético Bucaramanga,0,1,1.05,0.51
+2026-07-26,Deportes Tolima,Junior,2,1,1.31,0.90
+2026-07-26,Inter Bogotá,América de Cali,0,2,1.28,1.33
+2026-07-26,Águilas Doradas,Independiente Santa Fe,2,1,1.21,1.06
+2026-07-26,Alianza,Fortaleza,1,1,0.54,0.37
+2026-07-27,Once Caldas,Cúcuta Deportivo,5,1,1.06,1.62
+2026-07-31,Atlético Bucaramanga,Llaneros,1,1,0.23,0.78
+2026-08-01,Fortaleza,Deportivo Pereira,0,0,1.27,0.15
+2026-08-01,Deportivo Pasto,Águilas Doradas,1,2,0.76,2.01
+2026-08-01,Alianza,Deportes Tolima,1,2,1.57,1.37
+2026-08-01,Independiente Medellín,Deportivo Cali,1,0,0.91,1.40
+2026-08-02,Junior,Millonarios,0,1,0.36,0.55
+2026-08-02,Jaguares de Córdoba,Atlético Nacional,0,3,0.94,0.85
+2026-08-02,América de Cali,Boyacá Chicó,7,0,1.67,0.51
+2026-08-03,Independiente Santa Fe,Once Caldas,2,2,0.37,1.42
+2026-08-04,Atlético Bucaramanga,Cúcuta Deportivo,1,1,2.00,1.38
+2026-08-04,Llaneros,Fortaleza,3,1,0.93,0.70
+2026-08-04,Deportes Tolima,Independiente Medellín,2,3,2.68,1.53
+2026-08-05,Millonarios,Deportivo Pasto,2,0,1.76,0.17
+2026-08-05,Inter Bogotá,Jaguares de Córdoba,1,0,2.37,0.36
+2026-08-06,Once Caldas,América de Cali,0,1,0.60,1.30
+2026-08-08,Independiente Santa Fe,Boyacá Chicó,2,0,0.93,0.94
+2026-08-08,Fortaleza,Cúcuta Deportivo,2,0,0.78,1.38
+2026-08-08,Deportes Tolima,Inter Bogotá,2,1,1.02,0.66
+2026-08-09,Deportivo Pasto,Deportivo Cali,0,2,0.49,0.99
+2026-08-09,Alianza,Atlético Bucaramanga,2,3,0.69,1.88
+2026-08-09,Jaguares de Córdoba,Once Caldas,1,1,0.55,1.76
+2026-08-10,América de Cali,Atlético Nacional,1,0,0.82,0.72
+2026-08-19,Águilas Doradas,Llaneros,1,1,2.57,0.60
+2026-08-19,Cúcuta Deportivo,Inter Bogotá,1,1,0.83,1.51
+2026-08-21,Jaguares de Córdoba,Boyacá Chicó,1,0,0.78,1.23
+2026-08-22,Alianza,Deportivo Pereira,0,0,1.52,1.30
+2026-08-22,Águilas Doradas,Millonarios,1,1,0.56,1.47
+2026-08-22,Deportes Tolima,Atlético Bucaramanga,0,0,1.10,0.23
+2026-08-22,Independiente Santa Fe,América de Cali,0,0,1.49,0.44
+2026-08-23,Independiente Medellín,Cúcuta Deportivo,0,1,1.02,0.37
+2026-08-23,Fortaleza,Atlético Nacional,1,2,0.51,1.93
+2026-08-23,Deportivo Pasto,Llaneros,0,1,0.61,0.51
+2026-08-23,Deportivo Cali,Inter Bogotá,2,2,1.16,0.59
+2026-08-24,Junior,Once Caldas,1,1,1.19,0.46
+2026-08-26,Cúcuta Deportivo,Alianza,1,0,1.30,1.69
+2026-08-26,Boyacá Chicó,Fortaleza,0,0,1.04,0.15
+2026-08-26,América de Cali,Junior,4,2,2.56,1.07
+2026-08-27,Atlético Nacional,Deportivo Cali,2,1,0.90,0.30
+2026-08-27,Llaneros,Millonarios,0,2,0.48,1.57
+2026-08-28,Inter Bogotá,Deportivo Pasto,1,1,0.59,0.71
+2026-08-29,Jaguares de Córdoba,América de Cali,2,2,0.75,2.19
+2026-08-29,Junior,Independiente Santa Fe,1,1,1.29,0.73
+2026-08-30,Alianza,Atlético Nacional,1,5,1.09,2.56
+2026-08-30,Águilas Doradas,Boyacá Chicó,2,2,2.50,1.20
+2026-08-30,Independiente Medellín,Llaneros,2,1,1.23,0.66
+2026-08-30,Millonarios,Inter Bogotá,0,0,1.03,1.31
+2026-08-31,Deportivo Cali,Atlético Bucaramanga,1,1,2.44,0.46
+2026-08-31,Deportivo Pasto,Deportivo Pereira,1,2,2.20,1.18
+2026-09-01,Deportes Tolima,Cúcuta Deportivo,2,1,0.75,0.33
+2026-09-02,Fortaleza,Once Caldas,1,2,0.45,1.46
+2026-09-03,Independiente Santa Fe,Millonarios,3,2,1.04,1.40
+2026-09-03,América de Cali,Alianza,3,0,1.63,0.46
+2026-09-04,Deportivo Pereira,Independiente Medellín,0,3,0.39,1.86
+2026-09-05,Boyacá Chicó,Once Caldas,2,0,0.36,0.77
+2026-09-05,Cúcuta Deportivo,Deportivo Pasto,2,2,0.95,0.99
+2026-09-05,Independiente Santa Fe,Fortaleza,2,2,1.37,0.78
+2026-09-06,Junior,Jaguares de Córdoba,3,3,1.90,0.98
+2026-09-06,Inter Bogotá,Águilas Doradas,2,2,0.66,2.45
+2026-09-06,Deportivo Pereira,Millonarios,1,1,1.73,1.05
+2026-09-07,Llaneros,Deportes Tolima,1,2,0.92,1.87
+2026-09-11,Millonarios,Deportivo Cali,1,1,1.80,0.57
+2026-09-11,Jaguares de Córdoba,Fortaleza,2,2,1.51,0.90
+2026-09-12,Independiente Santa Fe,Deportes Tolima,1,0,0.92,0.24
+2026-09-12,Inter Bogotá,Llaneros,3,2,1.61,1.43
+2026-09-12,Boyacá Chicó,Independiente Medellín,2,1,1.51,0.95
+2026-09-13,Alianza,Junior,1,0,0.71,1.29
+2026-09-13,Deportivo Pereira,Atlético Bucaramanga,1,3,0.24,0.78
+2026-09-13,Atlético Nacional,Águilas Doradas,2,0,1.37,0.69
+2026-09-13,Once Caldas,Deportivo Cali,1,2,1.84,0.60
+2026-09-14,Cúcuta Deportivo,Millonarios,1,2,0.69,1.05
+2026-09-15,América de Cali,Deportivo Pasto,0,1,0.29,0.63
+2026-09-16,Boyacá Chicó,Alianza,1,2,1.09,1.38
+2026-09-16,Once Caldas,Deportes Tolima,1,0,1.02,0.61
+2026-09-17,Inter Bogotá,Atlético Nacional,2,3,0.54,1.57
+2026-09-18,Atlético Bucaramanga,Independiente Medellín,2,2,0.56,2.59
+2026-09-18,Águilas Doradas,Deportivo Pereira,2,2,0.97,0.97
+2026-09-19,Millonarios,Boyacá Chicó,3,0,2.18,0.49
+2026-09-19,Alianza,Independiente Santa Fe,1,4,0.85,1.25
+2026-09-19,Deportivo Cali,Cúcuta Deportivo,3,0,2.19,0.29
+2026-09-20,Deportivo Pasto,Once Caldas,1,0,0.70,0.63
+2026-09-20,Fortaleza,Junior,1,4,0.77,1.82
+2026-09-20,Atlético Bucaramanga,Inter Bogotá,2,0,0.82,0.96
+2026-09-20,Deportes Tolima,América de Cali,1,1,2.09,0.32
+2026-09-21,Llaneros,Atlético Nacional,2,0,0.83,1.04
+2026-09-22,Independiente Medellín,Jaguares de Córdoba,2,1,2.06,0.95
+2026-09-23,Independiente Santa Fe,Deportivo Cali,0,1,1.21,0.41
+2026-09-24,América de Cali,Águilas Doradas,1,0,1.83,0.39
+2026-09-25,Atlético Nacional,Millonarios,1,1,0.99,0.54
+2026-09-25,Boyacá Chicó,Deportivo Pasto,3,0,0.79,1.32
+2026-09-26,Once Caldas,Atlético Bucaramanga,1,3,1.56,0.47
+2026-09-26,Deportivo Pereira,Inter Bogotá,0,0,0.47,1.14
+2026-09-26,Cúcuta Deportivo,Llaneros,2,1,1.52,1.60
+2026-09-27,Junior,Independiente Medellín,2,0,2.07,0.34
+2026-09-27,Jaguares de Córdoba,Alianza,1,2,0.87,0.72
+2026-09-27,Fortaleza,Deportes Tolima,2,2,0.66,0.26
+2026-09-28,Deportivo Cali,Águilas Doradas,2,0,0.74,0.76
+2026-09-29,Deportivo Pereira,Independiente Santa Fe,1,2,1.29,1.04
+2026-09-30,Independiente Medellín,Millonarios,2,2,0.58,0.47
+2026-10-01,Atlético Nacional,Junior,3,1,1.81,1.10
+2026-10-03,Deportivo Cali,Alianza,3,1,0.72,0.37
+2026-10-03,Águilas Doradas,Jaguares de Córdoba,2,0,3.29,0.33
+2026-10-03,Deportes Tolima,Boyacá Chicó,0,0,1.24,0.04
+2026-10-04,Deportivo Pasto,Fortaleza,0,0,0.27,0.63
+2026-10-04,Cúcuta Deportivo,Deportivo Pereira,4,0,2.10,0.08
+2026-10-04,Inter Bogotá,Once Caldas,1,1,1.75,0.76
+2026-10-04,Atlético Bucaramanga,Junior,3,1,1.33,2.83
+2026-10-05,Llaneros,América de Cali,1,2,0.72,0.95
+2026-10-06,Independiente Medellín,Independiente Santa Fe,0,1,0.74,1.87
+2026-10-08,Atlético Nacional,Deportes Tolima,0,0,1.07,0.70
+2026-10-09,Fortaleza,Millonarios,1,1,1.00,1.08
+2026-10-09,Alianza,Águilas Doradas,2,2,1.49,1.33
+2026-10-10,Once Caldas,Llaneros,1,0,0.70,1.55
+2026-10-10,Deportivo Pereira,Deportivo Cali,0,0,0.48,0.78
+2026-10-10,Junior,Inter Bogotá,2,2,1.62,1.72
+2026-10-11,Jaguares de Córdoba,Deportes Tolima,3,2,0.35,1.51
+2026-10-11,Boyacá Chicó,Cúcuta Deportivo,0,1,0.50,0.87
+2026-10-12,América de Cali,Independiente Medellín,1,2,0.60,0.98
+2026-10-13,Atlético Bucaramanga,Águilas Doradas,1,1,0.52,1.38
+2026-10-14,Junior,Deportivo Pereira,1,1,1.25,0.15
+2026-10-17,Boyacá Chicó,Atlético Nacional,1,4,1.19,1.07
+2026-10-17,Millonarios,Jaguares de Córdoba,4,1,2.60,0.17
+2026-10-18,Independiente Medellín,Once Caldas,0,2,0.38,0.59
+2026-10-18,Águilas Doradas,Deportes Tolima,2,1,1.30,0.44
+2026-10-18,Atlético Bucaramanga,América de Cali,1,1,0.68,1.05
+2026-10-18,Llaneros,Independiente Santa Fe,1,0,2.13,1.34
+2026-10-19,Deportivo Cali,Junior,0,0,0.98,0.43
+2026-10-20,Deportivo Pasto,Alianza,0,1,0.31,0.61
+2026-10-20,Deportivo Pereira,Boyacá Chicó,2,0,1.41,0.83
+2026-10-20,Inter Bogotá,Fortaleza,2,1,0.41,1.51
+2026-10-20,Cúcuta Deportivo,Atlético Nacional,1,0,0.38,0.94
+2026-10-21,Millonarios,Once Caldas,1,1,0.46,1.65
+2026-10-21,Llaneros,Deportivo Cali,0,3,0.62,0.45
+2026-10-22,Independiente Santa Fe,Jaguares de Córdoba,2,1,0.66,1.09
+2026-10-23,Atlético Nacional,Deportivo Pasto,3,0,1.11,0.13
+2026-10-23,Boyacá Chicó,Atlético Bucaramanga,1,0,1.10,0.38
+2026-10-24,Junior,Águilas Doradas,1,0,1.45,0.29
+2026-10-24,América de Cali,Cúcuta Deportivo,3,1,1.54,0.97
+2026-10-25,Once Caldas,Deportivo Pereira,1,1,2.19,0.39
+2026-10-25,Fortaleza,Deportivo Cali,1,1,0.70,1.18
+2026-10-25,Alianza,Inter Bogotá,1,0,1.44,0.26
+2026-10-25,Atlético Nacional,Independiente Medellín,2,1,1.69,1.58
+2026-10-26,Deportes Tolima,Deportivo Pasto,0,1,0.90,0.36
+2026-10-26,Jaguares de Córdoba,Llaneros,1,0,1.44,0.84
+2026-10-27,Independiente Santa Fe,Atlético Bucaramanga,2,1,1.34,0.70
+2026-10-27,Cúcuta Deportivo,Águilas Doradas,0,2,1.01,1.65
+2026-10-28,Boyacá Chicó,Junior,1,1,0.85,0.33
+2026-10-28,Once Caldas,Alianza,1,0,1.97,0.48
+2026-10-29,Inter Bogotá,Independiente Medellín,3,1,2.27,1.02
+2026-10-29,América de Cali,Fortaleza,2,1,2.02,1.18
+2026-10-30,Atlético Nacional,Independiente Santa Fe,2,0,0.53,0.26
+2026-10-30,Deportivo Pereira,Jaguares de Córdoba,1,0,1.11,0.77
+2026-10-31,Atlético Bucaramanga,Deportivo Pasto,2,1,3.15,0.73
+2026-10-31,Llaneros,Junior,3,2,1.16,1.61
+2026-11-01,Deportivo Cali,Boyacá Chicó,2,0,0.67,0.76
+2026-11-01,Independiente Medellín,Alianza,2,1,1.30,0.22
+2026-11-02,Águilas Doradas,Fortaleza,1,0,1.05,0.74
+2026-11-03,Atlético Bucaramanga,Atlético Nacional,1,1,1.27,1.69
+2026-11-03,Deportivo Pereira,Deportes Tolima,1,3,1.34,0.67
+2026-11-03,Deportivo Pasto,Jaguares de Córdoba,2,0,1.44,0.20
+2026-11-05,Cúcuta Deportivo,Independiente Santa Fe,1,0,0.97,0.73
+2026-11-05,Millonarios,América de Cali,0,0,1.64,0.66
+2026-11-06,Boyacá Chicó,Inter Bogotá,2,1,2.20,0.91
+2026-11-07,Fortaleza,Independiente Medellín,0,3,0.40,0.80
+2026-11-07,Once Caldas,Águilas Doradas,1,0,2.09,0.75
+2026-11-07,Atlético Nacional,Deportivo Pereira,4,3,1.43,1.32
+2026-11-08,América de Cali,Deportivo Cali,0,0,0.41,0.31
+2026-11-08,Independiente Santa Fe,Deportivo Pasto,5,0,2.64,0.72
+2026-11-08,Jaguares de Córdoba,Atlético Bucaramanga,0,4,0.22,3.06
+2026-11-08,Deportes Tolima,Millonarios,2,1,1.38,0.66
+2026-11-09,Alianza,Llaneros,1,2,1.52,1.39
+2026-11-10,Junior,Cúcuta Deportivo,2,0,1.16,1.37
+2026-11-12,Deportivo Pasto,Junior,0,1,0.48,1.09
+2026-11-13,Llaneros,Boyacá Chicó,0,0,0.54,0.67
+2026-11-14,Inter Bogotá,Independiente Santa Fe,0,2,0.87,0.58
+2026-11-14,Deportivo Cali,Deportes Tolima,2,2,2.17,0.38
+2026-11-14,Millonarios,Alianza,2,0,1.93,0.34
+2026-11-14,Atlético Nacional,Once Caldas,1,1,0.96,0.71
+2026-11-14,Águilas Doradas,Independiente Medellín,0,1,1.46,0.94
+2026-11-14,Atlético Bucaramanga,Fortaleza,1,0,1.33,0.20
+2026-11-14,Deportivo Pereira,América de Cali,0,2,0.31,1.48
+2026-11-14,Cúcuta Deportivo,Jaguares de Córdoba,2,0,1.67,0.43
+2026-11-20,Independiente Medellín,Independiente Santa Fe,1,0,1.18,0.28
+2026-11-20,Atlético Bucaramanga,América de Cali,2,2,0.80,1.40
+2026-11-21,Deportivo Cali,Millonarios,0,0,0.45,0.29
+2026-11-22,Once Caldas,Atlético Nacional,0,0,0.42,0.46
+2026-11-24,Millonarios,Atlético Bucaramanga,4,1,1.50,0.99
+2026-11-25,América de Cali,Deportivo Cali,2,1,1.61,0.75
+2026-11-25,Independiente Santa Fe,Once Caldas,3,0,1.45,0.72
+2026-11-26,Atlético Nacional,Independiente Medellín,3,1,3.09,0.83
+2026-11-27,Deportivo Cali,Atlético Bucaramanga,1,1,0.90,2.57
+2026-11-28,Millonarios,América de Cali,0,0,0.52,0.29
+2026-11-29,Independiente Santa Fe,Atlético Nacional,1,1,1.27,1.11

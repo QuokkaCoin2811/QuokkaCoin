@@ -1,0 +1,214 @@
+tarih,ev,deplasman,ev_gol,dep_gol,ev_xg,dep_xg
+2026-04-03,Bolívar,Real Oruro,5,2,3.88,0.98
+2026-04-03,Independiente,Nacional Potosí,0,3,0.99,2.07
+2026-04-03,Blooming,Guabirá,5,0,2.06,0.72
+2026-04-04,Always Ready,Real Tomayapo,4,0,2.48,0.22
+2026-04-04,Real Potosí,Aurora,0,0,0.80,0.12
+2026-04-04,San Antonio Bulo Bulo,Oriente Petrolero,2,0,1.96,1.00
+2026-04-05,Gualberto Villarroel SJ,ABB,1,2,1.39,2.22
+2026-04-05,Universitario de Vinto,The Strongest,1,2,0.80,0.97
+2026-04-11,Guabirá,Independiente,2,2,1.68,0.38
+2026-04-11,ABB,Bolívar,0,2,1.37,1.26
+2026-04-11,Nacional Potosí,Universitario de Vinto,1,0,0.61,0.32
+2026-04-11,Aurora,Always Ready,1,1,0.94,1.15
+2026-04-12,Real Oruro,Blooming,2,2,1.81,0.90
+2026-04-12,The Strongest,San Antonio Bulo Bulo,3,2,1.32,1.04
+2026-04-12,Oriente Petrolero,Gualberto Villarroel SJ,2,1,2.86,0.92
+2026-04-14,Real Tomayapo,Real Potosí,1,1,0.86,1.69
+2026-04-21,Universitario de Vinto,ABB,5,2,2.11,1.90
+2026-04-21,Gualberto Villarroel SJ,Aurora,1,1,0.86,0.16
+2026-04-22,Bolívar,Independiente,1,2,2.44,0.56
+2026-04-22,Always Ready,Oriente Petrolero,1,0,0.85,0.49
+2026-04-22,Real Potosí,Guabirá,3,0,1.95,0.42
+2026-04-23,Blooming,Nacional Potosí,2,1,1.58,1.10
+2026-04-23,San Antonio Bulo Bulo,Real Oruro,2,1,1.05,0.29
+2026-04-24,Real Tomayapo,The Strongest,0,0,0.22,0.93
+2026-04-25,Independiente,Universitario de Vinto,2,1,1.17,0.63
+2026-04-25,Nacional Potosí,Gualberto Villarroel SJ,1,1,0.54,2.05
+2026-04-25,ABB,Blooming,3,2,1.81,0.64
+2026-04-25,Guabirá,Always Ready,1,2,0.82,1.18
+2026-04-26,Real Oruro,The Strongest,2,3,1.04,1.05
+2026-04-26,Bolívar,Real Tomayapo,6,0,2.41,0.82
+2026-04-26,Oriente Petrolero,Real Potosí,2,0,1.91,0.31
+2026-04-28,Aurora,San Antonio Bulo Bulo,3,1,1.74,0.66
+2026-05-01,San Antonio Bulo Bulo,Independiente,2,2,1.60,1.42
+2026-05-01,Real Potosí,Real Oruro,1,2,2.71,1.24
+2026-05-02,Always Ready,Nacional Potosí,3,1,2.68,1.55
+2026-05-02,Aurora,Guabirá,4,2,2.70,1.53
+2026-05-02,Oriente Petrolero,Real Tomayapo,3,1,2.25,1.61
+2026-05-03,Gualberto Villarroel SJ,Bolívar,1,2,1.48,2.48
+2026-05-03,The Strongest,ABB,3,1,1.29,1.17
+2026-05-05,Universitario de Vinto,Blooming,1,1,1.16,0.54
+2026-05-09,Guabirá,Gualberto Villarroel SJ,3,0,2.33,0.82
+2026-05-09,Real Tomayapo,San Antonio Bulo Bulo,1,0,0.70,0.69
+2026-05-10,Independiente,Always Ready,0,0,1.61,1.61
+2026-05-10,The Strongest,Real Potosí,0,0,2.18,0.85
+2026-05-10,Blooming,Bolívar,0,0,1.07,1.42
+2026-05-11,ABB,Oriente Petrolero,3,1,2.14,0.75
+2026-05-12,San Antonio Bulo Bulo,Universitario de Vinto,0,2,0.71,1.88
+2026-05-13,Aurora,Real Oruro,1,1,0.89,0.51
+2026-05-13,Independiente,Blooming,3,1,0.78,1.81
+2026-05-14,Bolívar,Nacional Potosí,1,1,0.95,0.80
+2026-05-14,Always Ready,The Strongest,0,1,0.84,1.81
+2026-05-15,Oriente Petrolero,Guabirá,2,2,1.10,2.20
+2026-05-16,Real Tomayapo,Aurora,0,2,0.02,1.36
+2026-05-16,Universitario de Vinto,Bolívar,3,2,0.98,0.55
+2026-05-17,Guabirá,Nacional Potosí,2,1,1.48,0.34
+2026-05-29,San Antonio Bulo Bulo,Guabirá,1,2,2.58,0.94
+2026-05-30,ABB,Always Ready,1,3,1.68,3.04
+2026-05-31,Oriente Petrolero,Blooming,0,1,0.50,0.37
+2026-06-02,Universitario de Vinto,Aurora,1,2,1.34,1.38
+2026-07-07,Gualberto Villarroel SJ,Real Tomayapo,3,2,3.96,1.28
+2026-07-08,Real Oruro,Universitario de Vinto,4,1,2.75,1.08
+2026-07-09,Real Potosí,ABB,3,1,1.48,0.81
+2026-07-10,Nacional Potosí,Aurora,2,0,0.93,0.45
+2026-07-11,Real Oruro,Gualberto Villarroel SJ,3,1,2.50,1.86
+2026-07-12,Real Potosí,Nacional Potosí,1,1,0.89,1.15
+2026-07-12,The Strongest,Bolívar,1,1,0.62,0.91
+2026-07-12,Real Tomayapo,Independiente,2,1,2.37,0.89
+2026-07-14,Real Oruro,Always Ready,0,6,0.36,2.60
+2026-07-15,Blooming,Gualberto Villarroel SJ,1,1,0.58,1.21
+2026-07-15,Real Potosí,San Antonio Bulo Bulo,5,0,2.76,0.13
+2026-07-16,The Strongest,Oriente Petrolero,2,1,1.31,0.39
+2026-07-16,ABB,Independiente,3,1,1.18,0.30
+2026-07-18,Bolívar,Guabirá,4,0,3.34,0.24
+2026-07-18,Always Ready,Universitario de Vinto,4,0,3.04,0.11
+2026-07-19,Aurora,Oriente Petrolero,2,2,1.62,1.69
+2026-07-19,Gualberto Villarroel SJ,The Strongest,0,0,0.56,2.18
+2026-07-20,Blooming,Real Tomayapo,1,0,1.29,1.43
+2026-07-20,San Antonio Bulo Bulo,ABB,2,1,1.20,1.43
+2026-07-20,Nacional Potosí,Real Oruro,1,4,0.89,1.49
+2026-07-21,Independiente,Real Potosí,1,2,1.16,1.59
+2026-07-24,Aurora,ABB,3,2,1.80,2.11
+2026-07-25,Always Ready,San Antonio Bulo Bulo,3,1,3.23,1.04
+2026-07-25,Guabirá,Real Oruro,4,1,2.77,2.00
+2026-07-25,Independiente,Oriente Petrolero,1,2,2.60,2.44
+2026-07-26,Blooming,The Strongest,1,1,0.86,1.09
+2026-07-26,Bolívar,Real Potosí,2,1,1.40,0.74
+2026-07-26,Nacional Potosí,Real Tomayapo,4,1,1.50,0.20
+2026-07-27,Gualberto Villarroel SJ,Universitario de Vinto,2,1,1.78,2.14
+2026-07-31,Universitario de Vinto,Guabirá,1,1,1.39,0.09
+2026-07-31,The Strongest,Aurora,1,1,0.92,1.77
+2026-07-31,Real Tomayapo,ABB,1,1,0.88,0.52
+2026-08-01,Real Oruro,Independiente,0,3,0.59,1.65
+2026-08-01,San Antonio Bulo Bulo,Blooming,2,0,1.11,0.98
+2026-08-02,Real Potosí,Gualberto Villarroel SJ,0,0,1.32,0.25
+2026-08-02,Always Ready,Bolívar,1,0,0.62,0.26
+2026-08-02,Oriente Petrolero,Nacional Potosí,1,0,1.49,0.47
+2026-08-04,ABB,Real Oruro,4,1,1.83,1.21
+2026-08-04,Independiente,Aurora,1,1,1.38,2.55
+2026-08-05,Guabirá,Real Tomayapo,3,0,1.80,0.22
+2026-08-05,Gualberto Villarroel SJ,San Antonio Bulo Bulo,0,0,0.79,0.61
+2026-08-05,Nacional Potosí,The Strongest,2,3,0.40,1.59
+2026-08-06,Bolívar,Oriente Petrolero,2,1,2.11,0.73
+2026-08-06,Universitario de Vinto,Real Potosí,0,2,1.00,1.66
+2026-08-06,Blooming,Always Ready,0,0,1.42,0.49
+2026-08-07,ABB,Guabirá,0,1,0.98,0.30
+2026-08-07,Real Tomayapo,Real Oruro,1,2,1.00,1.68
+2026-08-08,San Antonio Bulo Bulo,Nacional Potosí,2,1,1.82,1.10
+2026-08-08,The Strongest,Independiente,1,2,1.45,1.12
+2026-08-08,Aurora,Bolívar,2,4,0.69,0.63
+2026-08-09,Gualberto Villarroel SJ,Always Ready,2,3,0.61,3.45
+2026-08-09,Real Potosí,Blooming,2,0,1.32,0.05
+2026-08-09,Oriente Petrolero,Universitario de Vinto,5,0,1.97,0.44
+2026-08-14,Universitario de Vinto,Real Tomayapo,0,1,1.15,1.72
+2026-08-15,Bolívar,San Antonio Bulo Bulo,4,1,4.55,0.49
+2026-08-15,Real Oruro,Oriente Petrolero,2,3,0.73,1.96
+2026-08-15,Guabirá,The Strongest,3,1,3.19,1.29
+2026-08-15,Blooming,Aurora,3,0,0.99,0.74
+2026-08-16,Always Ready,Real Potosí,1,1,1.27,1.27
+2026-08-16,Nacional Potosí,ABB,2,0,0.64,0.26
+2026-08-17,Independiente,Gualberto Villarroel SJ,1,0,0.87,1.01
+2026-08-21,The Strongest,Universitario de Vinto,4,3,0.99,0.78
+2026-08-22,Oriente Petrolero,San Antonio Bulo Bulo,4,0,4.55,0.41
+2026-08-22,ABB,Gualberto Villarroel SJ,2,2,1.87,1.38
+2026-08-22,Aurora,Real Potosí,0,0,0.36,0.51
+2026-08-22,Nacional Potosí,Independiente,3,0,1.96,0.41
+2026-08-23,Real Oruro,Bolívar,2,4,1.46,1.77
+2026-08-23,Guabirá,Blooming,1,1,2.16,1.03
+2026-08-23,Real Tomayapo,Always Ready,1,1,1.90,1.64
+2026-08-25,Gualberto Villarroel SJ,Oriente Petrolero,3,3,1.26,1.51
+2026-08-25,Universitario de Vinto,Nacional Potosí,2,0,1.41,0.87
+2026-08-26,San Antonio Bulo Bulo,The Strongest,0,3,0.47,2.99
+2026-08-26,Real Potosí,Real Tomayapo,0,1,0.66,0.82
+2026-08-27,Blooming,Real Oruro,1,1,0.51,0.41
+2026-08-27,Always Ready,Aurora,2,2,1.34,0.89
+2026-08-27,Independiente,Guabirá,3,1,1.80,1.03
+2026-08-28,Bolívar,ABB,4,1,2.09,1.88
+2026-09-04,Real Oruro,San Antonio Bulo Bulo,2,0,0.73,1.09
+2026-09-04,ABB,Universitario de Vinto,2,0,1.45,1.02
+2026-09-05,Guabirá,Real Potosí,1,1,1.26,0.90
+2026-09-05,Aurora,Gualberto Villarroel SJ,3,0,1.72,1.53
+2026-09-05,Oriente Petrolero,Always Ready,1,2,0.66,2.08
+2026-09-06,Independiente,Bolívar,0,4,0.37,2.22
+2026-09-06,The Strongest,Real Tomayapo,3,1,2.04,1.14
+2026-09-07,Nacional Potosí,Blooming,2,1,0.90,0.42
+2026-09-11,San Antonio Bulo Bulo,Aurora,0,2,0.77,0.76
+2026-09-12,Real Potosí,Oriente Petrolero,2,1,1.24,0.48
+2026-09-12,Gualberto Villarroel SJ,Nacional Potosí,0,3,0.78,1.30
+2026-09-12,The Strongest,Real Oruro,5,0,3.77,0.36
+2026-09-13,Blooming,ABB,6,1,4.25,0.56
+2026-09-13,Always Ready,Guabirá,6,0,4.77,0.08
+2026-09-13,Universitario de Vinto,Independiente,3,1,3.58,0.93
+2026-09-14,Real Tomayapo,Bolívar,1,2,0.69,1.38
+2026-09-15,Real Oruro,Real Potosí,0,2,0.64,0.99
+2026-09-15,ABB,The Strongest,1,2,0.82,1.44
+2026-09-16,Guabirá,Aurora,3,1,1.66,2.02
+2026-09-16,Nacional Potosí,Always Ready,0,4,0.65,1.20
+2026-09-17,Blooming,Universitario de Vinto,1,1,1.65,1.24
+2026-09-17,Real Tomayapo,Oriente Petrolero,0,2,0.68,0.91
+2026-09-18,Bolívar,Gualberto Villarroel SJ,4,2,3.54,0.44
+2026-09-18,Independiente,San Antonio Bulo Bulo,1,3,0.80,1.43
+2026-10-09,San Antonio Bulo Bulo,Real Tomayapo,0,0,0.86,0.95
+2026-10-10,Universitario de Vinto,Real Oruro,1,3,1.88,2.12
+2026-10-10,Oriente Petrolero,ABB,1,0,0.92,0.14
+2026-10-11,Real Potosí,The Strongest,1,0,1.05,1.03
+2026-10-11,Aurora,Nacional Potosí,2,2,3.68,2.54
+2026-10-11,Bolívar,Blooming,1,0,2.54,0.73
+2026-10-12,Gualberto Villarroel SJ,Guabirá,4,1,2.61,0.46
+2026-10-12,Always Ready,Independiente,2,0,1.65,0.51
+2026-10-16,ABB,Real Potosí,0,1,0.32,0.50
+2026-10-17,Real Tomayapo,Gualberto Villarroel SJ,1,0,2.68,1.01
+2026-10-17,Real Oruro,Aurora,1,0,1.94,1.28
+2026-10-17,Universitario de Vinto,San Antonio Bulo Bulo,2,1,1.77,0.87
+2026-10-17,Blooming,Independiente,0,0,1.70,0.38
+2026-10-18,Nacional Potosí,Bolívar,0,1,2.19,0.57
+2026-10-18,The Strongest,Always Ready,2,1,1.81,1.15
+2026-10-18,Guabirá,Oriente Petrolero,1,1,1.63,1.07
+2026-10-24,Gualberto Villarroel SJ,Blooming,2,1,0.64,1.01
+2026-10-24,San Antonio Bulo Bulo,Real Potosí,2,1,1.31,1.49
+2026-10-24,Independiente,ABB,4,2,1.11,1.29
+2026-10-25,Always Ready,Real Oruro,5,1,3.92,0.91
+2026-10-25,Aurora,Real Tomayapo,1,0,1.38,0.86
+2026-10-25,Oriente Petrolero,The Strongest,2,1,1.00,1.33
+2026-10-26,Nacional Potosí,Guabirá,3,0,1.83,0.34
+2026-10-27,Bolívar,Universitario de Vinto,2,1,2.92,0.15
+2026-10-30,Real Potosí,Independiente,1,1,1.27,1.00
+2026-10-31,Oriente Petrolero,Aurora,1,1,1.14,0.36
+2026-10-31,Real Oruro,Nacional Potosí,1,1,1.94,0.70
+2026-10-31,ABB,San Antonio Bulo Bulo,2,3,1.96,1.13
+2026-11-01,The Strongest,Gualberto Villarroel SJ,4,2,3.83,2.20
+2026-11-01,Guabirá,Bolívar,1,2,0.75,2.12
+2026-11-01,Universitario de Vinto,Always Ready,1,3,1.42,1.75
+2026-11-02,Real Tomayapo,Blooming,1,2,1.94,1.50
+2026-11-06,Independiente,Real Tomayapo,0,2,0.65,1.23
+2026-11-07,Gualberto Villarroel SJ,Real Oruro,1,3,0.63,1.66
+2026-11-07,Always Ready,ABB,3,2,1.75,1.05
+2026-11-07,Guabirá,San Antonio Bulo Bulo,5,1,3.14,1.40
+2026-11-08,Nacional Potosí,Real Potosí,1,1,0.23,1.09
+2026-11-08,Bolívar,The Strongest,1,0,1.74,0.33
+2026-11-08,Blooming,Oriente Petrolero,0,1,0.39,1.08
+2026-11-10,Aurora,Universitario de Vinto,1,1,1.83,0.35
+2026-11-21,Real Tomayapo,Nacional Potosí,1,5,1.92,2.10
+2026-11-21,ABB,Aurora,1,2,1.79,1.98
+2026-11-21,Oriente Petrolero,Independiente,2,2,1.79,1.32
+2026-11-22,Real Potosí,Bolívar,1,0,1.10,0.42
+2026-11-22,The Strongest,Blooming,4,0,2.89,0.58
+2026-11-22,San Antonio Bulo Bulo,Always Ready,0,3,0.27,2.06
+2026-11-23,Real Oruro,Guabirá,0,3,0.78,2.17
+2026-11-23,Universitario de Vinto,Gualberto Villarroel SJ,3,0,1.46,0.49
+2026-11-27,Independiente,Real Oruro,4,1,2.88,0.89
+2026-11-28,ABB,Real Tomayapo,1,0,1.62,1.26
+2026-11-28,Gualberto Villarroel SJ,Real Potosí,2,3,1.41,1.57
+2026-11-28,Guabirá,Universitario de Vinto,0,2,1.53,0.90
+2026-11-28,Nacional Potosí,Oriente Petrolero,5,0,4.32,0.35

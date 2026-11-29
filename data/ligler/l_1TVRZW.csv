@@ -1,0 +1,231 @@
+tarih,ev,deplasman,ev_gol,dep_gol,ev_xg,dep_xg
+2026-01-29,Deportivo Táchira,Anzoátegui,3,1,3.63,1.37
+2026-01-30,Academia Puerto Cabello,Metropolitanos,1,1,2.24,1.81
+2026-01-31,Rayo Zuliano,Zamora,0,1,0.20,1.01
+2026-01-31,Carabobo,Portuguesa,0,0,0.61,0.36
+2026-01-31,Deportivo La Guaira,Monagas,2,0,0.62,0.64
+2026-02-01,Estudiantes de Mérida,Caracas,2,2,1.73,0.47
+2026-02-01,UCV,Trujillanos,2,0,1.21,0.16
+2026-02-06,Portuguesa,Deportivo Táchira,1,0,0.92,0.26
+2026-02-06,Anzoátegui,Rayo Zuliano,1,3,1.36,2.87
+2026-02-07,Zamora,Estudiantes de Mérida,3,2,2.48,1.45
+2026-02-07,Caracas,Academia Puerto Cabello,1,1,1.42,1.34
+2026-02-07,Monagas,UCV,0,3,0.59,1.45
+2026-02-08,Trujillanos,Carabobo,1,1,0.78,2.15
+2026-02-08,Metropolitanos,Deportivo La Guaira,2,2,0.60,1.68
+2026-02-13,Estudiantes de Mérida,Rayo Zuliano,1,2,1.65,0.92
+2026-02-13,Carabobo,Monagas,1,0,2.23,0.19
+2026-02-13,UCV,Metropolitanos,3,2,1.83,2.29
+2026-02-14,Deportivo La Guaira,Caracas,2,0,0.59,0.13
+2026-02-14,Deportivo Táchira,Trujillanos,0,0,1.30,0.75
+2026-02-14,Portuguesa,Anzoátegui,0,3,1.45,1.24
+2026-02-14,Academia Puerto Cabello,Zamora,2,0,1.21,0.42
+2026-02-20,Metropolitanos,Carabobo,1,1,0.23,1.85
+2026-02-21,Rayo Zuliano,Academia Puerto Cabello,2,1,1.87,1.33
+2026-02-22,Trujillanos,Portuguesa,2,2,1.65,1.40
+2026-02-22,Caracas,UCV,1,2,2.15,1.78
+2026-02-22,Monagas,Deportivo Táchira,2,3,0.75,1.42
+2026-02-23,Zamora,Deportivo La Guaira,1,1,2.33,0.88
+2026-02-23,Anzoátegui,Estudiantes de Mérida,0,3,1.64,1.60
+2026-02-27,Portuguesa,Monagas,4,0,1.35,0.39
+2026-02-27,Academia Puerto Cabello,Estudiantes de Mérida,1,2,0.85,1.05
+2026-02-28,UCV,Zamora,2,1,0.73,1.16
+2026-02-28,Carabobo,Caracas,0,0,1.07,0.79
+2026-03-01,Deportivo Táchira,Metropolitanos,0,1,0.58,0.19
+2026-03-01,Trujillanos,Anzoátegui,1,1,1.71,0.79
+2026-03-01,Deportivo La Guaira,Rayo Zuliano,1,0,1.26,1.08
+2026-03-06,Estudiantes de Mérida,Deportivo La Guaira,0,1,1.02,1.37
+2026-03-07,Zamora,Carabobo,0,0,0.41,1.05
+2026-03-07,Caracas,Deportivo Táchira,0,1,1.48,1.87
+2026-03-08,Anzoátegui,Academia Puerto Cabello,0,1,0.36,1.20
+2026-03-08,Rayo Zuliano,UCV,1,5,0.64,2.59
+2026-03-08,Metropolitanos,Portuguesa,3,2,1.73,2.55
+2026-03-08,Monagas,Trujillanos,3,1,2.55,0.90
+2026-03-13,Deportivo La Guaira,Academia Puerto Cabello,0,0,1.13,0.71
+2026-03-14,Trujillanos,Metropolitanos,0,1,0.45,0.66
+2026-03-14,UCV,Estudiantes de Mérida,1,1,1.16,1.07
+2026-03-14,Portuguesa,Caracas,1,1,1.64,1.19
+2026-03-14,Monagas,Anzoátegui,1,0,0.54,0.38
+2026-03-15,Carabobo,Rayo Zuliano,5,0,3.59,0.18
+2026-03-15,Deportivo Táchira,Zamora,2,1,1.19,0.45
+2026-03-17,Anzoátegui,Deportivo La Guaira,0,0,0.42,1.12
+2026-03-17,Academia Puerto Cabello,UCV,3,0,2.83,0.38
+2026-03-17,Caracas,Trujillanos,4,2,1.56,1.67
+2026-03-18,Rayo Zuliano,Deportivo Táchira,0,0,0.53,0.52
+2026-03-18,Estudiantes de Mérida,Carabobo,3,2,2.53,0.72
+2026-03-18,Zamora,Portuguesa,0,2,0.86,1.91
+2026-03-18,Metropolitanos,Monagas,1,0,2.27,0.47
+2026-03-21,UCV,Deportivo La Guaira,0,1,0.60,0.82
+2026-03-22,Trujillanos,Zamora,0,3,1.77,0.68
+2026-03-22,Deportivo Táchira,Estudiantes de Mérida,1,0,0.73,0.23
+2026-03-22,Portuguesa,Rayo Zuliano,1,1,2.38,0.30
+2026-03-22,Monagas,Caracas,1,1,0.94,1.29
+2026-03-23,Carabobo,Academia Puerto Cabello,1,1,0.71,1.10
+2026-03-23,Metropolitanos,Anzoátegui,2,0,1.19,0.38
+2026-04-02,Deportivo La Guaira,Carabobo,1,1,1.17,0.62
+2026-04-03,Anzoátegui,UCV,2,3,1.45,2.00
+2026-04-03,Caracas,Metropolitanos,1,0,0.55,0.42
+2026-04-04,Rayo Zuliano,Trujillanos,3,1,1.97,0.54
+2026-04-04,Zamora,Monagas,2,1,1.03,1.00
+2026-04-04,Academia Puerto Cabello,Deportivo Táchira,1,2,1.52,1.62
+2026-04-05,Estudiantes de Mérida,Portuguesa,2,1,1.06,1.23
+2026-04-10,Deportivo Táchira,Deportivo La Guaira,2,3,1.23,0.67
+2026-04-11,Portuguesa,Academia Puerto Cabello,3,0,0.56,0.75
+2026-04-11,Monagas,Rayo Zuliano,3,0,2.11,0.79
+2026-04-11,Metropolitanos,Zamora,0,0,0.92,0.29
+2026-04-12,Carabobo,UCV,4,2,2.54,0.88
+2026-04-12,Trujillanos,Estudiantes de Mérida,0,2,0.38,0.64
+2026-04-12,Caracas,Anzoátegui,1,3,1.42,1.92
+2026-04-18,Rayo Zuliano,Metropolitanos,0,1,1.18,1.81
+2026-04-19,Estudiantes de Mérida,Monagas,3,2,2.21,1.24
+2026-04-19,UCV,Deportivo Táchira,1,1,0.95,1.69
+2026-04-20,Zamora,Caracas,1,1,1.95,0.74
+2026-04-20,Carabobo,Anzoátegui,6,3,1.33,2.12
+2026-04-20,Deportivo La Guaira,Portuguesa,0,0,0.46,0.12
+2026-04-21,Academia Puerto Cabello,Trujillanos,3,1,2.22,0.41
+2026-04-25,Monagas,Academia Puerto Cabello,1,1,0.57,1.23
+2026-04-25,Anzoátegui,Zamora,1,1,0.42,1.77
+2026-04-25,Portuguesa,UCV,3,0,1.17,0.30
+2026-04-25,Caracas,Rayo Zuliano,2,1,2.15,1.54
+2026-04-25,Deportivo Táchira,Carabobo,2,1,1.25,1.35
+2026-04-25,Trujillanos,Deportivo La Guaira,0,1,0.64,1.05
+2026-04-26,Metropolitanos,Estudiantes de Mérida,2,0,0.87,0.04
+2026-05-02,Estudiantes de Mérida,Deportivo Táchira,2,1,1.77,1.44
+2026-05-02,Portuguesa,UCV,1,1,0.64,1.24
+2026-05-03,Academia Puerto Cabello,Deportivo La Guaira,1,1,1.01,1.46
+2026-05-03,Carabobo,Metropolitanos,0,0,0.81,0.54
+2026-05-08,Metropolitanos,Estudiantes de Mérida,2,0,2.57,0.39
+2026-05-09,Deportivo La Guaira,Portuguesa,1,1,1.40,1.34
+2026-05-10,UCV,Academia Puerto Cabello,3,1,1.17,0.51
+2026-05-10,Deportivo Táchira,Carabobo,3,1,0.81,0.99
+2026-05-12,Deportivo Táchira,Metropolitanos,1,1,0.86,1.31
+2026-05-12,UCV,Deportivo La Guaira,1,1,0.85,0.72
+2026-05-13,Carabobo,Estudiantes de Mérida,1,0,1.51,0.49
+2026-05-13,Academia Puerto Cabello,Portuguesa,2,1,0.75,0.58
+2026-05-15,Deportivo La Guaira,UCV,0,0,0.47,2.25
+2026-05-17,Estudiantes de Mérida,Carabobo,0,2,0.41,1.57
+2026-05-17,Portuguesa,Academia Puerto Cabello,1,0,0.82,1.24
+2026-05-17,Metropolitanos,Deportivo Táchira,0,1,0.78,0.71
+2026-05-23,Academia Puerto Cabello,UCV,2,1,1.34,0.37
+2026-05-23,Portuguesa,Deportivo La Guaira,0,2,0.39,0.85
+2026-05-24,Carabobo,Deportivo Táchira,1,1,0.64,1.44
+2026-05-24,Estudiantes de Mérida,Metropolitanos,0,1,1.26,0.52
+2026-05-30,UCV,Portuguesa,2,3,2.92,2.15
+2026-05-31,Deportivo La Guaira,Academia Puerto Cabello,0,2,0.98,1.65
+2026-05-31,Deportivo Táchira,Estudiantes de Mérida,1,0,2.42,1.26
+2026-05-31,Metropolitanos,Carabobo,1,5,2.13,2.69
+2026-06-07,Carabobo,Academia Puerto Cabello,2,1,1.42,0.93
+2026-07-31,Portuguesa,Carabobo,1,0,1.20,1.28
+2026-08-01,Trujillanos,UCV,2,0,1.71,0.88
+2026-08-01,Monagas,Deportivo La Guaira,1,2,1.25,0.54
+2026-08-02,Zamora,Rayo Zuliano,2,1,3.51,1.03
+2026-08-02,Metropolitanos,Academia Puerto Cabello,2,1,0.65,1.55
+2026-08-03,Caracas,Estudiantes de Mérida,2,2,1.83,1.51
+2026-08-04,Carabobo,Trujillanos,2,0,2.09,0.72
+2026-08-04,UCV,Monagas,2,1,1.35,0.50
+2026-08-04,Deportivo Táchira,Portuguesa,1,0,2.05,0.79
+2026-08-05,Deportivo La Guaira,Metropolitanos,1,2,1.46,1.81
+2026-08-06,Rayo Zuliano,Anzoátegui,0,1,0.72,0.72
+2026-08-06,Estudiantes de Mérida,Zamora,1,0,1.26,0.66
+2026-08-06,Academia Puerto Cabello,Caracas,3,1,3.24,1.33
+2026-08-08,Monagas,Carabobo,1,0,0.81,1.94
+2026-08-09,Anzoátegui,Portuguesa,3,4,1.41,2.16
+2026-08-09,Zamora,Academia Puerto Cabello,0,1,0.20,1.48
+2026-08-09,Trujillanos,Deportivo Táchira,1,3,0.73,1.50
+2026-08-09,Metropolitanos,UCV,2,1,1.99,0.68
+2026-08-10,Rayo Zuliano,Estudiantes de Mérida,3,0,1.58,0.54
+2026-08-10,Caracas,Deportivo La Guaira,1,2,0.53,1.61
+2026-08-15,Estudiantes de Mérida,Anzoátegui,1,0,1.56,0.45
+2026-08-15,UCV,Caracas,0,1,2.02,1.10
+2026-08-15,Portuguesa,Trujillanos,1,0,1.32,0.38
+2026-08-15,Academia Puerto Cabello,Rayo Zuliano,2,0,0.98,0.17
+2026-08-16,Deportivo Táchira,Monagas,3,2,1.23,1.61
+2026-08-16,Deportivo La Guaira,Zamora,6,1,2.63,0.67
+2026-08-16,Carabobo,Metropolitanos,1,0,0.99,0.72
+2026-08-21,Anzoátegui,Trujillanos,0,0,0.88,3.14
+2026-08-21,Caracas,Carabobo,1,1,0.54,1.57
+2026-08-22,Rayo Zuliano,Deportivo La Guaira,1,4,0.83,2.61
+2026-08-22,Zamora,UCV,2,0,1.05,0.83
+2026-08-22,Estudiantes de Mérida,Academia Puerto Cabello,1,1,0.57,0.97
+2026-08-22,Metropolitanos,Deportivo Táchira,3,1,2.12,0.71
+2026-08-23,Monagas,Portuguesa,0,0,0.52,1.24
+2026-08-30,Trujillanos,Monagas,3,1,1.98,1.23
+2026-08-30,Deportivo Táchira,Caracas,0,0,0.39,0.72
+2026-08-30,Portuguesa,Metropolitanos,2,2,1.47,1.14
+2026-08-30,Carabobo,Zamora,0,0,0.80,0.64
+2026-08-30,Deportivo La Guaira,Estudiantes de Mérida,1,2,0.40,1.37
+2026-08-31,UCV,Rayo Zuliano,4,1,3.89,0.28
+2026-08-31,Academia Puerto Cabello,Anzoátegui,3,0,3.19,1.22
+2026-09-02,Zamora,Deportivo Táchira,2,5,1.88,1.74
+2026-09-02,Caracas,Portuguesa,1,1,0.27,1.39
+2026-09-03,Rayo Zuliano,Carabobo,4,3,3.13,3.96
+2026-09-03,Anzoátegui,Monagas,1,3,0.73,1.67
+2026-09-03,Estudiantes de Mérida,UCV,1,1,1.06,0.86
+2026-09-03,Academia Puerto Cabello,Deportivo La Guaira,1,1,1.87,0.86
+2026-09-03,Metropolitanos,Trujillanos,4,1,1.58,0.50
+2026-09-05,Portuguesa,Zamora,1,1,3.21,1.39
+2026-09-06,Monagas,Metropolitanos,0,1,1.62,1.96
+2026-09-06,Trujillanos,Caracas,0,1,0.92,1.46
+2026-09-06,Deportivo Táchira,Rayo Zuliano,3,1,3.96,0.27
+2026-09-06,Deportivo La Guaira,Anzoátegui,2,0,1.59,0.42
+2026-09-07,Carabobo,Estudiantes de Mérida,1,0,0.93,1.85
+2026-09-07,UCV,Academia Puerto Cabello,0,0,0.36,1.34
+2026-09-12,Anzoátegui,Metropolitanos,0,2,1.00,2.30
+2026-09-12,Estudiantes de Mérida,Deportivo Táchira,2,0,1.86,0.32
+2026-09-12,Deportivo La Guaira,UCV,0,2,0.66,1.82
+2026-09-12,Academia Puerto Cabello,Carabobo,0,2,1.67,1.24
+2026-09-13,Rayo Zuliano,Portuguesa,1,1,1.20,0.58
+2026-09-13,Zamora,Trujillanos,1,2,1.71,1.42
+2026-09-13,Caracas,Monagas,0,1,0.69,1.41
+2026-09-15,Carabobo,Deportivo La Guaira,1,0,0.54,0.31
+2026-09-15,Deportivo Táchira,Academia Puerto Cabello,1,1,1.07,1.20
+2026-09-15,UCV,Anzoátegui,1,0,0.46,0.51
+2026-09-16,Portuguesa,Estudiantes de Mérida,2,1,0.42,1.30
+2026-09-16,Monagas,Zamora,1,0,2.16,0.42
+2026-09-16,Trujillanos,Rayo Zuliano,2,4,1.61,1.68
+2026-09-16,Metropolitanos,Caracas,3,0,2.01,1.35
+2026-09-19,Rayo Zuliano,Monagas,1,1,0.56,0.44
+2026-09-19,UCV,Carabobo,1,1,0.87,1.55
+2026-09-19,Academia Puerto Cabello,Portuguesa,2,1,1.76,1.63
+2026-09-20,Deportivo La Guaira,Deportivo Táchira,2,4,1.72,1.80
+2026-09-20,Zamora,Metropolitanos,1,3,1.54,2.08
+2026-09-20,Anzoátegui,Caracas,1,1,0.44,1.78
+2026-09-20,Estudiantes de Mérida,Trujillanos,1,1,1.20,1.35
+2026-10-10,Portuguesa,Deportivo La Guaira,0,0,1.13,0.31
+2026-10-10,Deportivo Táchira,UCV,4,1,2.65,1.37
+2026-10-10,Metropolitanos,Rayo Zuliano,4,0,2.24,0.72
+2026-10-11,Trujillanos,Academia Puerto Cabello,0,1,0.31,0.86
+2026-10-11,Anzoátegui,Carabobo,0,1,0.91,2.52
+2026-10-11,Caracas,Zamora,4,1,1.49,1.43
+2026-10-11,Monagas,Estudiantes de Mérida,2,1,0.44,1.18
+2026-10-17,Deportivo La Guaira,Trujillanos,1,2,2.09,1.53
+2026-10-17,Zamora,Anzoátegui,1,2,1.02,2.57
+2026-10-17,Carabobo,Deportivo Táchira,2,2,1.50,0.45
+2026-10-18,Academia Puerto Cabello,Monagas,3,3,1.92,1.75
+2026-10-18,Estudiantes de Mérida,Metropolitanos,2,2,1.46,0.69
+2026-10-18,Rayo Zuliano,Caracas,1,2,0.56,2.28
+2026-10-18,UCV,Portuguesa,0,0,1.43,0.38
+2026-10-24,Monagas,Academia Puerto Cabello,1,2,1.93,2.45
+2026-10-24,Caracas,Deportivo Táchira,1,2,1.17,1.46
+2026-10-25,Portuguesa,Carabobo,1,3,1.03,3.22
+2026-10-25,Deportivo La Guaira,Metropolitanos,2,2,0.32,2.36
+2026-10-27,Academia Puerto Cabello,Caracas,0,1,1.10,0.74
+2026-10-27,Deportivo Táchira,Monagas,2,0,1.87,0.56
+2026-10-28,Metropolitanos,Portuguesa,0,0,1.24,0.28
+2026-10-28,Carabobo,Deportivo La Guaira,3,1,2.15,1.07
+2026-10-31,Academia Puerto Cabello,Deportivo Táchira,0,1,0.73,0.55
+2026-10-31,Caracas,Monagas,2,3,1.97,1.49
+2026-11-01,Deportivo La Guaira,Portuguesa,2,2,2.49,2.61
+2026-11-01,Carabobo,Metropolitanos,1,1,0.43,0.90
+2026-11-03,Monagas,Caracas,0,2,0.35,1.49
+2026-11-03,Deportivo Táchira,Academia Puerto Cabello,3,2,1.39,1.44
+2026-11-04,Portuguesa,Deportivo La Guaira,0,3,1.40,2.58
+2026-11-04,Metropolitanos,Carabobo,0,2,1.06,0.70
+2026-11-07,Caracas,Academia Puerto Cabello,1,2,1.33,0.99
+2026-11-07,Monagas,Deportivo Táchira,0,2,0.77,1.90
+2026-11-08,Portuguesa,Metropolitanos,2,2,1.31,0.92
+2026-11-08,Deportivo La Guaira,Carabobo,0,0,1.77,0.54
+2026-11-12,Academia Puerto Cabello,Monagas,0,1,0.87,1.28
+2026-11-21,Carabobo,Portuguesa,1,1,1.27,0.33
+2026-11-21,Deportivo Táchira,Caracas,2,1,1.57,1.10
+2026-11-22,Metropolitanos,Deportivo La Guaira,1,5,1.73,2.74

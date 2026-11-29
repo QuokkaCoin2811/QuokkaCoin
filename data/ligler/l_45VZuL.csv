@@ -1,0 +1,508 @@
+tarih,ev,deplasman,ev_gol,dep_gol,ev_xg,dep_xg
+2026-01-22,Aldosivi,Defensa y Justicia,0,0,0.43,0.56
+2026-01-22,Unión,Club Atlético Platense,0,0,1.14,0.59
+2026-01-22,Banfield,Huracán,1,1,0.86,1.31
+2026-01-23,Instituto,Vélez Sarsfield,0,1,0.70,0.46
+2026-01-23,Central Córdoba de Santiago,Gimnasia Mendoza,0,1,1.45,0.69
+2026-01-23,San Lorenzo,Lanús,2,3,1.55,1.97
+2026-01-23,Independiente,Estudiantes,1,1,0.89,1.33
+2026-01-24,Talleres,Newell's Old Boys,2,1,2.43,1.05
+2026-01-24,Independiente Rivadavia,Atlético Tucumán,2,1,0.83,1.29
+2026-01-24,Barracas Central,River Plate,0,1,0.64,2.23
+2026-01-24,Gimnasia LP,Racing Club,2,1,1.63,1.68
+2026-01-25,Rosario Central,Belgrano,1,2,1.82,0.94
+2026-01-25,Boca Juniors,Deportivo Riestra,1,0,0.99,0.14
+2026-01-26,Tigre,Estudiantes de Río Cuarto,2,0,1.00,0.40
+2026-01-26,Argentinos Juniors,Sarmiento,1,0,2.05,0.13
+2026-01-26,Club Atlético Platense,Instituto,2,1,1.29,1.21
+2026-01-27,Vélez Sarsfield,Talleres,2,1,0.74,1.51
+2026-01-27,Gimnasia Mendoza,San Lorenzo,0,1,0.71,0.99
+2026-01-27,Huracán,Independiente Rivadavia,1,2,1.27,0.71
+2026-01-28,Newell's Old Boys,Independiente,1,1,0.63,0.17
+2026-01-28,Atlético Tucumán,Central Córdoba de Santiago,0,0,1.39,0.27
+2026-01-28,Aldosivi,Barracas Central,0,0,0.40,0.40
+2026-01-28,Racing Club,Rosario Central,1,2,1.13,0.73
+2026-01-28,River Plate,Gimnasia LP,2,0,1.71,0.41
+2026-01-29,Estudiantes,Boca Juniors,2,1,2.13,1.26
+2026-01-29,Deportivo Riestra,Defensa y Justicia,0,1,1.26,0.69
+2026-01-29,Belgrano,Tigre,1,1,0.59,0.35
+2026-01-29,Lanús,Unión,2,1,1.68,1.04
+2026-01-30,Sarmiento,Banfield,1,0,2.54,0.57
+2026-01-30,Estudiantes de Río Cuarto,Argentinos Juniors,0,0,0.34,1.30
+2026-01-31,San Lorenzo,Central Córdoba de Santiago,1,0,1.49,0.25
+2026-01-31,Independiente,Vélez Sarsfield,1,1,0.84,1.63
+2026-02-01,Atlético Tucumán,Huracán,1,1,1.93,1.25
+2026-02-01,Talleres,Club Atlético Platense,1,2,0.70,0.90
+2026-02-01,Barracas Central,Deportivo Riestra,1,1,0.98,1.62
+2026-02-01,Boca Juniors,Newell's Old Boys,2,0,1.39,0.51
+2026-02-02,Rosario Central,River Plate,0,0,1.01,1.41
+2026-02-02,Gimnasia LP,Aldosivi,3,1,2.24,1.92
+2026-02-02,Defensa y Justicia,Estudiantes,0,0,1.56,0.36
+2026-02-02,Tigre,Racing Club,3,1,1.54,1.01
+2026-02-03,Unión,Gimnasia Mendoza,4,0,2.49,0.14
+2026-02-03,Argentinos Juniors,Belgrano,0,0,2.00,0.80
+2026-02-03,Banfield,Estudiantes de Río Cuarto,2,1,1.40,1.67
+2026-02-04,Instituto,Lanús,2,2,1.23,1.57
+2026-02-04,Independiente Rivadavia,Sarmiento,2,1,2.67,1.67
+2026-02-07,Central Córdoba de Santiago,Unión,1,0,0.60,0.83
+2026-02-07,Aldosivi,Rosario Central,1,1,1.04,1.14
+2026-02-07,Racing Club,Argentinos Juniors,2,1,1.49,1.24
+2026-02-07,River Plate,Tigre,1,4,0.62,1.53
+2026-02-08,Belgrano,Banfield,1,0,1.40,0.41
+2026-02-08,Newell's Old Boys,Defensa y Justicia,2,3,1.57,1.67
+2026-02-08,Club Atlético Platense,Independiente,0,1,0.18,1.64
+2026-02-08,Sarmiento,Atlético Tucumán,2,1,1.93,1.13
+2026-02-08,Huracán,San Lorenzo,1,0,0.47,0.20
+2026-02-09,Gimnasia Mendoza,Instituto,1,0,0.92,1.49
+2026-02-09,Vélez Sarsfield,Boca Juniors,2,1,1.61,0.34
+2026-02-09,Barracas Central,Gimnasia LP,2,0,0.81,0.51
+2026-02-09,Estudiantes,Deportivo Riestra,1,0,0.77,0.52
+2026-02-09,Lanús,Talleres,1,1,1.07,0.64
+2026-02-10,Estudiantes de Río Cuarto,Independiente Rivadavia,0,1,0.66,0.59
+2026-02-12,Tigre,Aldosivi,1,0,1.13,0.63
+2026-02-13,Argentinos Juniors,River Plate,1,0,0.77,0.66
+2026-02-13,Independiente,Lanús,2,0,1.74,0.18
+2026-02-14,Unión,San Lorenzo,0,0,2.84,0.79
+2026-02-14,Defensa y Justicia,Vélez Sarsfield,1,1,0.35,0.90
+2026-02-14,Banfield,Racing Club,0,2,0.73,1.73
+2026-02-14,Huracán,Sarmiento,1,0,0.75,0.07
+2026-02-14,Talleres,Gimnasia Mendoza,2,1,0.99,1.15
+2026-02-15,Atlético Tucumán,Estudiantes de Río Cuarto,4,0,2.89,0.42
+2026-02-15,Independiente Rivadavia,Belgrano,0,1,1.41,1.03
+2026-02-15,Gimnasia LP,Estudiantes,0,0,0.77,1.54
+2026-02-15,Boca Juniors,Club Atlético Platense,0,0,0.92,0.59
+2026-02-16,Rosario Central,Barracas Central,2,0,3.01,0.07
+2026-02-16,Instituto,Central Córdoba de Santiago,2,0,2.42,0.35
+2026-02-16,Deportivo Riestra,Newell's Old Boys,1,1,1.76,1.14
+2026-02-20,Defensa y Justicia,Belgrano,1,1,1.34,1.31
+2026-02-20,Estudiantes,Sarmiento,1,0,0.61,0.70
+2026-02-20,Boca Juniors,Racing Club,0,0,0.33,0.47
+2026-02-20,Instituto,Atlético Tucumán,2,1,1.94,0.89
+2026-02-21,Rosario Central,Talleres,0,1,1.09,0.36
+2026-02-21,Gimnasia Mendoza,Gimnasia LP,0,1,1.61,0.75
+2026-02-21,Independiente Rivadavia,Independiente,3,2,1.53,1.22
+2026-02-21,Club Atlético Platense,Barracas Central,1,0,2.32,0.41
+2026-02-21,Banfield,Newell's Old Boys,3,0,1.85,0.66
+2026-02-21,Deportivo Riestra,Huracán,0,0,0.44,0.29
+2026-02-22,Central Córdoba de Santiago,Tigre,0,0,0.35,0.80
+2026-02-22,San Lorenzo,Estudiantes de Río Cuarto,2,0,0.65,0.51
+2026-02-22,Vélez Sarsfield,River Plate,1,0,0.88,1.01
+2026-02-23,Unión,Aldosivi,1,0,1.82,0.59
+2026-02-24,Club Atlético Platense,Defensa y Justicia,0,0,0.41,0.67
+2026-02-24,San Lorenzo,Instituto,1,1,0.58,1.10
+2026-02-24,Central Córdoba de Santiago,Talleres,2,0,0.28,0.71
+2026-02-25,Belgrano,Atlético Tucumán,3,1,1.39,1.18
+2026-02-25,Gimnasia Mendoza,Independiente,1,1,0.17,0.49
+2026-02-25,Gimnasia LP,Rosario Central,1,2,1.92,1.82
+2026-02-25,Barracas Central,Tigre,2,1,0.78,0.90
+2026-02-25,Newell's Old Boys,Estudiantes,0,2,0.93,2.75
+2026-02-25,Vélez Sarsfield,Deportivo Riestra,0,0,0.49,0.56
+2026-02-26,Racing Club,Independiente Rivadavia,1,1,0.48,0.77
+2026-02-26,Sarmiento,Unión,1,3,1.88,1.22
+2026-02-26,River Plate,Banfield,3,1,2.18,0.62
+2026-02-26,Estudiantes de Río Cuarto,Huracán,2,0,2.20,0.92
+2026-02-28,Boca Juniors,Gimnasia Mendoza,1,1,1.38,0.32
+2026-02-28,Independiente,Central Córdoba de Santiago,2,0,1.65,0.35
+2026-03-01,Talleres,San Lorenzo,0,0,1.27,0.63
+2026-03-01,Newell's Old Boys,Rosario Central,0,2,0.41,1.66
+2026-03-01,Argentinos Juniors,Barracas Central,1,1,1.43,0.34
+2026-03-01,Instituto,Unión,1,2,0.75,1.07
+2026-03-02,Tigre,Gimnasia LP,2,2,1.60,0.75
+2026-03-02,Defensa y Justicia,Lanús,1,1,0.63,0.65
+2026-03-02,Estudiantes,Vélez Sarsfield,0,1,0.65,0.67
+2026-03-02,Deportivo Riestra,Club Atlético Platense,0,0,1.23,0.88
+2026-03-03,Independiente Rivadavia,River Plate,1,1,0.70,0.60
+2026-03-03,Banfield,Aldosivi,2,0,1.11,0.37
+2026-03-03,Sarmiento,Estudiantes de Río Cuarto,1,0,1.26,0.50
+2026-03-03,Huracán,Belgrano,3,1,1.64,1.00
+2026-03-04,Atlético Tucumán,Racing Club,0,3,1.00,1.46
+2026-03-05,Lanús,Boca Juniors,0,3,0.48,0.85
+2026-03-10,Independiente,Unión,4,4,2.11,2.19
+2026-03-10,Tigre,Vélez Sarsfield,1,1,0.98,1.20
+2026-03-11,Sarmiento,Racing Club,0,0,0.35,0.32
+2026-03-11,Newell's Old Boys,Club Atlético Platense,1,1,0.90,1.96
+2026-03-11,Argentinos Juniors,Rosario Central,0,0,0.67,1.35
+2026-03-11,Banfield,Gimnasia LP,1,2,1.29,1.36
+2026-03-11,Boca Juniors,San Lorenzo,1,1,1.10,0.63
+2026-03-12,Atlético Tucumán,Aldosivi,1,1,1.80,0.28
+2026-03-12,Independiente Rivadavia,Barracas Central,1,2,1.37,0.50
+2026-03-12,Deportivo Riestra,Gimnasia Mendoza,0,0,0.97,0.32
+2026-03-12,Defensa y Justicia,Central Córdoba de Santiago,1,1,1.33,1.43
+2026-03-12,Estudiantes de Río Cuarto,Belgrano,0,1,0.61,1.16
+2026-03-12,Talleres,Instituto,2,0,0.98,0.86
+2026-03-13,Huracán,River Plate,1,2,1.66,3.21
+2026-03-13,Estudiantes,Lanús,0,1,0.59,0.89
+2026-03-14,Club Atlético Platense,Vélez Sarsfield,0,2,1.17,1.16
+2026-03-15,Rosario Central,Banfield,2,1,1.40,0.96
+2026-03-15,Gimnasia LP,Independiente Rivadavia,2,3,0.42,0.84
+2026-03-15,Belgrano,Talleres,0,0,0.52,0.51
+2026-03-15,River Plate,Sarmiento,2,0,3.39,0.09
+2026-03-16,Unión,Boca Juniors,1,1,0.81,1.32
+2026-03-16,Tigre,Argentinos Juniors,1,1,0.93,1.54
+2026-03-16,Aldosivi,Huracán,0,0,0.47,0.77
+2026-03-16,Barracas Central,Atlético Tucumán,2,1,0.45,0.41
+2026-03-16,San Lorenzo,Defensa y Justicia,2,5,1.87,2.76
+2026-03-16,Racing Club,Estudiantes de Río Cuarto,2,0,3.10,0.07
+2026-03-17,Instituto,Independiente,2,1,1.56,0.57
+2026-03-17,Lanús,Newell's Old Boys,5,0,2.96,0.16
+2026-03-18,Central Córdoba de Santiago,Deportivo Riestra,1,0,0.22,1.17
+2026-03-18,Gimnasia Mendoza,Estudiantes,1,2,0.87,0.96
+2026-03-21,Banfield,Tigre,1,0,0.98,1.60
+2026-03-21,Atlético Tucumán,Gimnasia LP,1,0,0.75,0.59
+2026-03-21,Vélez Sarsfield,Lanús,0,1,0.47,1.09
+2026-03-21,Newell's Old Boys,Gimnasia Mendoza,1,0,1.34,0.70
+2026-03-21,Defensa y Justicia,Unión,2,0,1.61,0.97
+2026-03-21,Independiente,Talleres,1,2,1.75,1.91
+2026-03-22,Belgrano,Racing Club,1,2,2.08,1.81
+2026-03-22,Sarmiento,Aldosivi,2,0,1.81,0.72
+2026-03-22,Estudiantes de Río Cuarto,River Plate,0,2,0.18,1.85
+2026-03-22,Boca Juniors,Instituto,2,0,2.15,1.07
+2026-03-23,Argentinos Juniors,Club Atlético Platense,1,0,2.26,0.41
+2026-03-23,Independiente Rivadavia,Rosario Central,2,0,0.84,0.63
+2026-03-23,Estudiantes,Central Córdoba de Santiago,5,0,3.67,0.15
+2026-03-24,Huracán,Barracas Central,0,0,0.68,0.97
+2026-03-25,Deportivo Riestra,San Lorenzo,1,1,0.83,0.93
+2026-03-27,Argentinos Juniors,Lanús,2,1,2.50,0.78
+2026-03-31,Aldosivi,Argentinos Juniors,0,2,0.33,1.02
+2026-04-01,Lanús,Club Atlético Platense,0,0,0.84,0.07
+2026-04-02,Barracas Central,Sarmiento,1,2,1.81,0.97
+2026-04-02,Tigre,Independiente Rivadavia,0,2,2.03,0.87
+2026-04-02,Talleres,Boca Juniors,0,1,0.62,1.22
+2026-04-03,Gimnasia Mendoza,Vélez Sarsfield,3,2,1.17,1.94
+2026-04-03,Unión,Deportivo Riestra,2,0,2.59,0.47
+2026-04-03,San Lorenzo,Estudiantes,1,0,0.86,1.38
+2026-04-04,Aldosivi,Estudiantes de Río Cuarto,0,0,0.73,1.36
+2026-04-04,Independiente,Racing Club,1,0,0.80,1.30
+2026-04-05,Rosario Central,Atlético Tucumán,2,1,2.36,1.60
+2026-04-05,Gimnasia LP,Huracán,0,3,1.67,1.40
+2026-04-05,River Plate,Belgrano,3,0,2.44,0.68
+2026-04-05,Central Córdoba de Santiago,Newell's Old Boys,1,3,0.63,1.44
+2026-04-06,Argentinos Juniors,Banfield,3,2,1.09,0.69
+2026-04-07,Instituto,Defensa y Justicia,2,0,1.33,0.40
+2026-04-11,Belgrano,Aldosivi,1,0,0.76,0.59
+2026-04-11,Deportivo Riestra,Instituto,0,1,1.04,2.06
+2026-04-11,Independiente Rivadavia,Argentinos Juniors,3,1,1.10,0.17
+2026-04-11,Estudiantes,Unión,2,1,0.93,0.79
+2026-04-11,Boca Juniors,Independiente,1,1,2.32,1.18
+2026-04-12,Estudiantes de Río Cuarto,Barracas Central,1,2,1.87,0.51
+2026-04-12,Club Atlético Platense,Gimnasia Mendoza,1,1,0.96,0.71
+2026-04-12,Newell's Old Boys,San Lorenzo,0,0,0.56,0.42
+2026-04-12,Atlético Tucumán,Tigre,0,0,0.44,1.18
+2026-04-12,Huracán,Rosario Central,3,1,2.52,0.74
+2026-04-12,Racing Club,River Plate,0,2,0.77,2.37
+2026-04-13,Defensa y Justicia,Talleres,1,2,1.02,0.92
+2026-04-13,Sarmiento,Gimnasia LP,1,2,1.19,1.75
+2026-04-13,Lanús,Banfield,1,0,1.04,0.55
+2026-04-14,Vélez Sarsfield,Central Córdoba de Santiago,1,0,3.45,1.37
+2026-04-17,Unión,Newell's Old Boys,2,3,2.28,0.90
+2026-04-18,Gimnasia LP,Estudiantes de Río Cuarto,1,0,1.69,1.50
+2026-04-18,Instituto,Estudiantes,0,1,0.88,0.16
+2026-04-18,Independiente,Defensa y Justicia,3,1,1.76,1.03
+2026-04-19,Argentinos Juniors,Atlético Tucumán,1,0,0.87,0.69
+2026-04-19,Aldosivi,Racing Club,1,1,0.42,1.87
+2026-04-19,River Plate,Boca Juniors,0,1,0.57,1.61
+2026-04-19,Rosario Central,Sarmiento,2,1,1.74,0.20
+2026-04-19,Talleres,Deportivo Riestra,2,0,0.97,0.47
+2026-04-20,Barracas Central,Belgrano,0,0,0.47,0.78
+2026-04-20,Central Córdoba de Santiago,Club Atlético Platense,4,3,0.61,1.57
+2026-04-20,Banfield,Independiente Rivadavia,0,0,1.28,1.29
+2026-04-20,San Lorenzo,Vélez Sarsfield,0,0,0.54,0.67
+2026-04-21,Gimnasia Mendoza,Lanús,1,0,1.73,0.47
+2026-04-21,Tigre,Huracán,1,1,0.88,0.15
+2026-04-23,Defensa y Justicia,Boca Juniors,0,4,0.34,2.98
+2026-04-24,Deportivo Riestra,Independiente,2,0,0.69,0.63
+2026-04-24,Lanús,Central Córdoba de Santiago,0,0,1.71,0.69
+2026-04-24,Estudiantes de Río Cuarto,Rosario Central,1,2,1.40,1.55
+2026-04-25,Club Atlético Platense,San Lorenzo,0,1,1.10,0.78
+2026-04-25,Racing Club,Barracas Central,1,1,0.12,1.01
+2026-04-25,Estudiantes,Talleres,0,0,1.06,0.39
+2026-04-25,Sarmiento,Tigre,1,0,0.87,0.49
+2026-04-26,River Plate,Aldosivi,3,1,3.36,0.80
+2026-04-26,Independiente Rivadavia,Gimnasia Mendoza,5,1,2.75,0.69
+2026-04-26,Newell's Old Boys,Instituto,1,1,0.83,0.28
+2026-04-26,Belgrano,Gimnasia LP,0,1,0.79,0.40
+2026-04-26,Atlético Tucumán,Banfield,1,1,2.17,1.67
+2026-04-27,Vélez Sarsfield,Unión,2,2,2.33,1.29
+2026-04-28,Huracán,Argentinos Juniors,1,2,0.54,0.62
+2026-05-02,Barracas Central,Banfield,1,2,0.97,1.39
+2026-05-02,Lanús,Deportivo Riestra,0,0,0.90,0.24
+2026-05-02,Central Córdoba de Santiago,Boca Juniors,1,2,1.43,2.08
+2026-05-02,San Lorenzo,Independiente,1,2,1.95,1.79
+2026-05-02,Unión,Talleres,1,1,2.15,0.46
+2026-05-03,Club Atlético Platense,Estudiantes,0,2,0.69,2.19
+2026-05-03,Aldosivi,Independiente Rivadavia,1,1,2.05,0.94
+2026-05-03,Racing Club,Huracán,0,0,0.65,0.13
+2026-05-03,Gimnasia LP,Argentinos Juniors,2,0,1.71,1.00
+2026-05-03,Rosario Central,Tigre,1,1,1.93,1.31
+2026-05-03,Belgrano,Sarmiento,4,0,2.47,0.70
+2026-05-03,River Plate,Atlético Tucumán,0,1,1.76,0.70
+2026-05-04,Gimnasia Mendoza,Defensa y Justicia,2,1,0.98,0.72
+2026-05-04,Vélez Sarsfield,Newell's Old Boys,1,1,1.27,1.39
+2026-05-05,Estudiantes de Río Cuarto,Instituto,0,2,0.59,2.51
+2026-05-09,Talleres,Belgrano,0,1,0.45,1.11
+2026-05-09,Boca Juniors,Huracán,2,3,3.30,1.87
+2026-05-10,Independiente Rivadavia,Unión,1,2,1.40,1.85
+2026-05-10,Argentinos Juniors,Lanús,2,0,0.65,0.45
+2026-05-10,Rosario Central,Independiente,3,1,1.96,0.90
+2026-05-10,Estudiantes,Racing Club,0,1,0.83,1.06
+2026-05-10,River Plate,San Lorenzo,2,2,1.45,0.68
+2026-05-11,Vélez Sarsfield,Gimnasia LP,0,1,1.37,0.99
+2026-05-12,Belgrano,Unión,2,0,1.06,0.56
+2026-05-13,Argentinos Juniors,Huracán,1,0,1.02,1.00
+2026-05-13,Rosario Central,Racing Club,2,1,2.55,0.68
+2026-05-14,River Plate,Gimnasia LP,2,0,1.48,0.83
+2026-05-16,River Plate,Rosario Central,1,0,2.10,0.35
+2026-05-17,Argentinos Juniors,Belgrano,1,1,2.66,0.63
+2026-05-24,River Plate,Belgrano,2,3,1.42,1.55
+2026-07-23,Belgrano,Rosario Central,2,1,1.50,1.39
+2026-07-23,Sarmiento,Argentinos Juniors,2,3,1.50,1.42
+2026-07-24,Defensa y Justicia,Aldosivi,1,1,1.06,0.59
+2026-07-24,Gimnasia Mendoza,Central Córdoba de Santiago,1,0,1.62,1.43
+2026-07-24,Vélez Sarsfield,Instituto,1,0,0.99,2.58
+2026-07-24,Racing Club,Gimnasia LP,2,1,1.42,1.89
+2026-07-25,Club Atlético Platense,Unión,2,2,1.44,1.33
+2026-07-25,Huracán,Banfield,1,0,2.00,0.47
+2026-07-25,Estudiantes de Río Cuarto,Tigre,1,0,0.67,1.04
+2026-07-25,Newell's Old Boys,Talleres,1,0,1.89,1.13
+2026-07-25,River Plate,Barracas Central,0,1,0.56,0.47
+2026-07-26,Lanús,San Lorenzo,1,0,1.92,0.97
+2026-07-26,Atlético Tucumán,Independiente Rivadavia,0,0,0.26,0.70
+2026-07-26,Estudiantes,Independiente,0,2,1.78,1.40
+2026-07-26,Deportivo Riestra,Boca Juniors,3,0,1.38,0.70
+2026-07-28,San Lorenzo,Gimnasia Mendoza,1,0,1.15,1.02
+2026-07-28,Banfield,Sarmiento,3,2,2.00,2.65
+2026-07-29,Rosario Central,Racing Club,0,0,0.93,0.58
+2026-07-29,Argentinos Juniors,Estudiantes de Río Cuarto,3,0,2.30,0.72
+2026-07-29,Barracas Central,Aldosivi,1,0,0.50,0.41
+2026-07-29,Defensa y Justicia,Deportivo Riestra,2,1,1.80,1.13
+2026-07-29,Gimnasia LP,River Plate,1,0,2.04,0.30
+2026-07-30,Instituto,Club Atlético Platense,2,1,2.43,0.70
+2026-07-30,Independiente Rivadavia,Huracán,2,1,2.36,1.15
+2026-07-30,Talleres,Vélez Sarsfield,1,3,1.77,1.05
+2026-07-31,Central Córdoba de Santiago,Atlético Tucumán,0,2,0.41,0.65
+2026-07-31,Independiente,Newell's Old Boys,1,0,0.59,0.11
+2026-08-01,Estudiantes de Río Cuarto,Banfield,0,0,0.44,1.01
+2026-08-01,Gimnasia Mendoza,Unión,2,0,1.71,1.43
+2026-08-01,Belgrano,Argentinos Juniors,0,1,0.51,1.04
+2026-08-01,Estudiantes,Defensa y Justicia,3,0,1.99,1.54
+2026-08-01,Racing Club,Tigre,1,3,0.53,0.78
+2026-08-02,Deportivo Riestra,Barracas Central,0,1,0.67,1.11
+2026-08-02,Aldosivi,Gimnasia LP,1,2,0.86,0.91
+2026-08-02,Newell's Old Boys,Boca Juniors,2,2,0.54,1.62
+2026-08-02,River Plate,Rosario Central,0,1,2.08,0.59
+2026-08-03,Lanús,Instituto,0,1,0.71,1.19
+2026-08-04,Central Córdoba de Santiago,San Lorenzo,1,0,0.82,0.74
+2026-08-04,Huracán,Atlético Tucumán,0,0,0.90,1.42
+2026-08-05,Boca Juniors,Estudiantes,1,0,0.77,0.37
+2026-08-06,Tigre,Belgrano,0,0,1.92,0.75
+2026-08-06,Unión,Lanús,2,1,0.49,1.10
+2026-08-07,Rosario Central,Aldosivi,2,1,2.19,0.77
+2026-08-08,Independiente Rivadavia,Estudiantes de Río Cuarto,2,1,2.58,0.53
+2026-08-08,Deportivo Riestra,Estudiantes,2,0,1.83,0.24
+2026-08-08,Atlético Tucumán,Sarmiento,1,2,0.64,1.41
+2026-08-08,Tigre,River Plate,1,0,0.62,0.38
+2026-08-08,Boca Juniors,Vélez Sarsfield,1,1,2.18,0.72
+2026-08-09,Instituto,Gimnasia Mendoza,1,0,2.28,0.30
+2026-08-09,Independiente,Club Atlético Platense,0,1,0.95,0.78
+2026-08-09,San Lorenzo,Huracán,0,2,0.69,1.22
+2026-08-09,Gimnasia LP,Barracas Central,2,0,1.20,0.39
+2026-08-09,Defensa y Justicia,Newell's Old Boys,2,1,1.65,0.62
+2026-08-09,Argentinos Juniors,Racing Club,2,1,2.85,1.03
+2026-08-10,Banfield,Belgrano,0,2,1.93,1.70
+2026-08-11,Unión,Central Córdoba de Santiago,1,2,1.81,0.48
+2026-08-12,Talleres,Lanús,0,3,0.86,2.37
+2026-08-14,Racing Club,Banfield,0,1,2.15,0.40
+2026-08-15,Aldosivi,Tigre,0,0,1.05,1.08
+2026-08-15,San Lorenzo,Unión,1,0,1.08,0.19
+2026-08-15,Estudiantes,Gimnasia LP,4,0,2.40,0.53
+2026-08-15,Belgrano,Independiente Rivadavia,2,0,0.60,0.48
+2026-08-15,Newell's Old Boys,Deportivo Riestra,2,0,0.37,0.60
+2026-08-16,Club Atlético Platense,Boca Juniors,1,1,0.84,1.95
+2026-08-16,Sarmiento,Huracán,2,0,1.56,0.19
+2026-08-16,River Plate,Argentinos Juniors,2,0,1.58,0.70
+2026-08-16,Central Córdoba de Santiago,Instituto,0,1,0.56,1.48
+2026-08-17,Barracas Central,Rosario Central,0,1,1.78,0.58
+2026-08-17,Estudiantes de Río Cuarto,Atlético Tucumán,0,1,0.31,0.34
+2026-08-17,Lanús,Independiente,1,3,1.92,1.16
+2026-08-17,Vélez Sarsfield,Defensa y Justicia,1,1,0.85,1.29
+2026-08-18,Gimnasia Mendoza,Talleres,3,1,2.46,1.45
+2026-08-21,Aldosivi,Unión,1,3,0.36,1.54
+2026-08-21,Estudiantes de Río Cuarto,San Lorenzo,0,0,0.46,0.51
+2026-08-22,Gimnasia LP,Gimnasia Mendoza,2,3,1.55,2.01
+2026-08-22,Atlético Tucumán,Instituto,0,0,0.29,0.69
+2026-08-22,Independiente,Independiente Rivadavia,0,0,0.88,0.68
+2026-08-23,Huracán,Deportivo Riestra,0,0,0.49,0.96
+2026-08-23,Newell's Old Boys,Banfield,2,1,1.43,1.61
+2026-08-23,Barracas Central,Club Atlético Platense,1,2,1.60,2.67
+2026-08-23,Sarmiento,Estudiantes,2,0,1.57,1.64
+2026-08-23,Belgrano,Defensa y Justicia,1,2,1.26,1.25
+2026-08-23,River Plate,Vélez Sarsfield,2,2,0.55,0.96
+2026-08-24,Racing Club,Boca Juniors,1,1,1.28,0.96
+2026-08-24,Tigre,Central Córdoba de Santiago,2,1,2.40,1.45
+2026-08-25,Talleres,Rosario Central,2,2,1.67,2.64
+2026-08-25,Lanús,Argentinos Juniors,1,1,1.50,0.58
+2026-08-28,Unión,Sarmiento,4,1,1.28,0.49
+2026-08-29,Boca Juniors,Lanús,1,0,1.16,0.91
+2026-08-29,Deportivo Riestra,Vélez Sarsfield,1,1,0.63,0.55
+2026-08-29,Rosario Central,Gimnasia LP,1,2,0.58,0.38
+2026-08-29,Huracán,Estudiantes de Río Cuarto,1,1,1.58,0.95
+2026-08-30,Talleres,Central Córdoba de Santiago,0,0,0.98,1.20
+2026-08-30,Atlético Tucumán,Belgrano,0,0,0.62,0.53
+2026-08-30,Banfield,River Plate,2,3,1.17,3.42
+2026-08-30,Argentinos Juniors,Aldosivi,2,1,2.00,0.95
+2026-08-30,Independiente,Gimnasia Mendoza,0,3,0.89,0.65
+2026-08-31,Independiente Rivadavia,Racing Club,3,1,3.10,0.77
+2026-08-31,Defensa y Justicia,Club Atlético Platense,1,0,1.08,0.53
+2026-08-31,Estudiantes,Newell's Old Boys,0,0,2.31,1.07
+2026-09-01,Tigre,Barracas Central,0,0,0.27,0.61
+2026-09-01,Instituto,San Lorenzo,1,0,1.59,0.28
+2026-09-04,Estudiantes de Río Cuarto,Sarmiento,0,2,0.93,1.36
+2026-09-04,Club Atlético Platense,Deportivo Riestra,1,1,0.63,0.32
+2026-09-04,Belgrano,Huracán,1,1,3.59,0.96
+2026-09-05,Aldosivi,Banfield,3,1,0.93,1.72
+2026-09-05,Gimnasia LP,Tigre,2,1,2.77,1.22
+2026-09-05,Gimnasia Mendoza,Boca Juniors,2,2,1.80,1.78
+2026-09-05,San Lorenzo,Talleres,1,0,1.75,1.14
+2026-09-06,Vélez Sarsfield,Estudiantes,1,0,1.51,0.39
+2026-09-06,Rosario Central,Newell's Old Boys,1,1,0.42,0.50
+2026-09-06,Lanús,Defensa y Justicia,1,0,1.14,0.83
+2026-09-06,Central Córdoba de Santiago,Independiente,0,1,1.36,1.78
+2026-09-06,River Plate,Independiente Rivadavia,3,1,1.90,1.23
+2026-09-07,Racing Club,Atlético Tucumán,1,2,1.48,2.33
+2026-09-07,Barracas Central,Argentinos Juniors,0,0,0.37,0.29
+2026-09-08,Unión,Instituto,3,2,0.95,0.65
+2026-09-11,Newell's Old Boys,Vélez Sarsfield,1,1,2.16,0.42
+2026-09-11,Defensa y Justicia,Gimnasia Mendoza,2,0,1.06,0.76
+2026-09-12,Boca Juniors,Central Córdoba de Santiago,3,1,1.74,1.06
+2026-09-12,Independiente Rivadavia,Aldosivi,4,3,2.61,2.10
+2026-09-12,Estudiantes,Club Atlético Platense,2,1,1.08,0.78
+2026-09-12,Atlético Tucumán,River Plate,1,2,0.62,1.01
+2026-09-12,Talleres,Unión,2,1,2.17,0.75
+2026-09-13,Tigre,Rosario Central,0,1,1.37,2.02
+2026-09-13,Sarmiento,Belgrano,1,1,1.53,2.18
+2026-09-13,Argentinos Juniors,Gimnasia LP,1,1,0.68,1.65
+2026-09-13,Independiente,San Lorenzo,1,1,1.16,0.43
+2026-09-14,Huracán,Racing Club,2,1,3.17,1.30
+2026-09-14,Huracán,Racing Club,2,1,3.17,1.30
+2026-09-14,Deportivo Riestra,Lanús,0,3,1.83,1.67
+2026-09-14,Deportivo Riestra,Lanús,0,3,1.83,1.67
+2026-09-14,Banfield,Barracas Central,1,1,0.53,1.28
+2026-09-14,Banfield,Barracas Central,1,1,0.53,1.28
+2026-09-15,Instituto,Estudiantes de Río Cuarto,2,1,0.62,0.92
+2026-09-15,Instituto,Estudiantes de Río Cuarto,2,1,0.62,0.92
+2026-09-18,Central Córdoba de Santiago,Defensa y Justicia,2,2,1.60,2.00
+2026-09-19,Racing Club,Sarmiento,3,1,1.64,0.63
+2026-09-19,Gimnasia LP,Banfield,2,2,3.54,0.51
+2026-09-19,Gimnasia Mendoza,Deportivo Riestra,0,0,0.79,0.38
+2026-09-19,Unión,Independiente,1,2,1.33,0.34
+2026-09-19,River Plate,Huracán,1,2,1.62,0.23
+2026-09-20,Instituto,Talleres,3,1,1.22,0.43
+2026-09-20,San Lorenzo,Boca Juniors,0,2,0.21,2.15
+2026-09-20,Club Atlético Platense,Newell's Old Boys,0,1,0.24,0.91
+2026-09-20,Rosario Central,Argentinos Juniors,1,0,0.78,0.40
+2026-09-20,Belgrano,Estudiantes de Río Cuarto,2,1,1.01,1.17
+2026-09-21,Vélez Sarsfield,Tigre,3,2,1.32,1.54
+2026-09-21,Aldosivi,Atlético Tucumán,1,0,1.06,0.67
+2026-09-21,Barracas Central,Independiente Rivadavia,0,1,0.19,1.09
+2026-09-22,Lanús,Estudiantes,2,1,1.21,1.59
+2026-09-22,Lanús,Estudiantes,2,1,1.21,1.59
+2026-10-02,Independiente,Instituto,1,4,0.44,1.56
+2026-10-03,Boca Juniors,Unión,3,0,3.02,0.17
+2026-10-03,Independiente Rivadavia,Gimnasia LP,1,1,1.61,1.69
+2026-10-03,Defensa y Justicia,San Lorenzo,3,0,2.79,0.64
+2026-10-03,Atlético Tucumán,Barracas Central,2,3,0.70,1.35
+2026-10-03,Newell's Old Boys,Lanús,0,0,0.61,0.67
+2026-10-04,Huracán,Aldosivi,1,0,1.51,0.81
+2026-10-04,Talleres,Belgrano,0,1,0.74,0.75
+2026-10-04,Argentinos Juniors,Tigre,2,1,0.66,1.68
+2026-10-05,Estudiantes de Río Cuarto,Racing Club,1,2,0.71,1.44
+2026-10-05,Deportivo Riestra,Central Córdoba de Santiago,1,1,0.30,0.49
+2026-10-05,Estudiantes,Gimnasia Mendoza,3,0,2.82,1.05
+2026-10-05,Vélez Sarsfield,Club Atlético Platense,2,2,1.39,2.64
+2026-10-06,Banfield,Rosario Central,1,1,1.58,0.91
+2026-10-09,Aldosivi,Sarmiento,1,3,0.79,1.71
+2026-10-09,Gimnasia LP,Atlético Tucumán,1,1,1.78,0.30
+2026-10-09,Instituto,Boca Juniors,2,2,0.72,1.72
+2026-10-10,Unión,Defensa y Justicia,0,2,2.29,2.03
+2026-10-10,Barracas Central,Huracán,2,0,1.29,0.35
+2026-10-10,Central Córdoba de Santiago,Estudiantes,2,2,2.93,2.41
+2026-10-10,Tigre,Banfield,1,2,2.42,0.64
+2026-10-11,River Plate,Estudiantes de Río Cuarto,1,0,1.78,0.04
+2026-10-11,San Lorenzo,Deportivo Riestra,1,0,1.43,1.40
+2026-10-11,Rosario Central,Independiente Rivadavia,5,0,3.30,0.36
+2026-10-11,Club Atlético Platense,Argentinos Juniors,1,1,1.55,0.41
+2026-10-11,Racing Club,Belgrano,0,2,1.24,1.44
+2026-10-12,Talleres,Independiente,0,0,0.32,0.78
+2026-10-12,Lanús,Vélez Sarsfield,2,0,1.57,0.56
+2026-10-12,Gimnasia Mendoza,Newell's Old Boys,1,0,0.29,2.33
+2026-10-14,Sarmiento,River Plate,1,1,1.24,1.78
+2026-10-15,Huracán,Gimnasia LP,1,2,1.90,1.33
+2026-10-16,Defensa y Justicia,Instituto,0,1,1.67,0.34
+2026-10-17,Boca Juniors,Talleres,2,1,0.92,0.39
+2026-10-17,Banfield,Argentinos Juniors,0,1,0.75,1.98
+2026-10-17,Club Atlético Platense,Lanús,0,1,1.29,1.08
+2026-10-17,Independiente Rivadavia,Tigre,2,2,1.01,1.08
+2026-10-17,Vélez Sarsfield,Gimnasia Mendoza,1,0,1.50,0.73
+2026-10-17,Atlético Tucumán,Rosario Central,2,3,1.39,0.75
+2026-10-18,Racing Club,Independiente,1,1,1.24,1.06
+2026-10-18,Estudiantes,San Lorenzo,1,2,0.97,0.92
+2026-10-18,Estudiantes de Río Cuarto,Aldosivi,2,1,2.12,1.23
+2026-10-18,Belgrano,River Plate,0,3,1.04,1.14
+2026-10-19,Newell's Old Boys,Central Córdoba de Santiago,2,1,1.89,0.38
+2026-10-19,Sarmiento,Barracas Central,1,1,0.74,2.70
+2026-10-20,Deportivo Riestra,Unión,1,1,0.80,0.68
+2026-10-23,Gimnasia LP,Sarmiento,2,0,0.98,0.86
+2026-10-23,Gimnasia Mendoza,Club Atlético Platense,1,2,1.46,2.40
+2026-10-24,Tigre,Atlético Tucumán,0,1,1.30,1.01
+2026-10-24,Banfield,Lanús,1,1,0.67,0.82
+2026-10-24,Talleres,Defensa y Justicia,1,2,0.77,0.78
+2026-10-24,San Lorenzo,Newell's Old Boys,0,0,0.52,1.00
+2026-10-25,Rosario Central,Huracán,2,0,2.07,0.45
+2026-10-25,Aldosivi,Belgrano,1,0,0.91,1.27
+2026-10-25,Independiente,Boca Juniors,0,1,1.52,1.61
+2026-10-25,River Plate,Racing Club,1,0,1.56,0.46
+2026-10-26,Barracas Central,Estudiantes de Río Cuarto,2,1,1.26,0.72
+2026-10-26,Central Córdoba de Santiago,Vélez Sarsfield,0,5,0.57,3.24
+2026-10-26,Unión,Estudiantes,3,1,1.93,0.49
+2026-10-27,Instituto,Deportivo Riestra,1,0,1.85,0.13
+2026-10-27,Argentinos Juniors,Independiente Rivadavia,1,0,1.28,0.62
+2026-10-30,Estudiantes de Río Cuarto,Gimnasia LP,1,2,1.60,1.20
+2026-10-30,Huracán,Tigre,0,2,0.88,0.74
+2026-10-31,Sarmiento,Rosario Central,1,2,0.80,1.51
+2026-10-31,Racing Club,Aldosivi,2,1,2.30,1.76
+2026-10-31,Deportivo Riestra,Talleres,0,3,0.91,0.22
+2026-10-31,Vélez Sarsfield,San Lorenzo,2,2,1.20,1.00
+2026-11-01,Estudiantes,Instituto,3,3,1.97,1.10
+2026-11-01,Boca Juniors,River Plate,1,0,1.19,0.11
+2026-11-01,Newell's Old Boys,Unión,1,1,0.35,1.23
+2026-11-01,Belgrano,Barracas Central,2,2,1.53,1.14
+2026-11-01,Lanús,Gimnasia Mendoza,1,1,1.12,0.68
+2026-11-02,Defensa y Justicia,Independiente,1,1,0.95,1.65
+2026-11-02,Club Atlético Platense,Central Córdoba de Santiago,2,0,1.15,0.88
+2026-11-03,Atlético Tucumán,Argentinos Juniors,1,2,1.15,0.33
+2026-11-03,Independiente Rivadavia,Banfield,3,1,0.60,0.48
+2026-11-05,Aldosivi,River Plate,0,2,0.03,2.71
+2026-11-05,Gimnasia LP,Belgrano,2,1,1.35,1.58
+2026-11-06,Barracas Central,Racing Club,2,0,2.43,0.57
+2026-11-06,Independiente,Deportivo Riestra,2,1,1.07,1.31
+2026-11-06,Unión,Vélez Sarsfield,2,0,1.87,0.44
+2026-11-06,San Lorenzo,Club Atlético Platense,0,2,0.73,1.38
+2026-11-07,Tigre,Sarmiento,1,0,1.04,1.00
+2026-11-07,Banfield,Atlético Tucumán,2,2,0.65,0.37
+2026-11-07,Gimnasia Mendoza,Independiente Rivadavia,1,1,0.48,0.76
+2026-11-07,Talleres,Estudiantes,1,1,1.06,0.25
+2026-11-07,Argentinos Juniors,Huracán,0,2,0.76,1.64
+2026-11-07,Rosario Central,Estudiantes de Río Cuarto,2,0,1.05,0.03
+2026-11-07,Boca Juniors,Defensa y Justicia,1,0,1.70,0.38
+2026-11-08,Instituto,Newell's Old Boys,2,2,1.44,1.02
+2026-11-08,Central Córdoba de Santiago,Lanús,1,1,0.43,1.86
+2026-11-20,Vélez Sarsfield,Belgrano,2,2,1.85,1.62
+2026-11-21,Defensa y Justicia,Barracas Central,0,1,0.90,0.88
+2026-11-21,Argentinos Juniors,Independiente,1,2,1.66,2.40
+2026-11-22,Rosario Central,Gimnasia Mendoza,3,1,1.83,1.34
+2026-11-22,River Plate,Lanús,3,1,2.59,1.08
+2026-11-23,Instituto,Huracán,2,1,1.01,1.66
+2026-11-23,Gimnasia LP,Newell's Old Boys,4,2,1.07,2.67
+2026-11-26,Boca Juniors,Independiente Rivadavia,2,0,3.11,0.42
+2026-11-28,Vélez Sarsfield,Independiente,1,1,1.25,2.60
+2026-11-29,Instituto,River Plate,0,1,0.19,4.32

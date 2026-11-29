@@ -29,6 +29,7 @@ class Match:
     away_goals: int
     home_xg: float
     away_xg: float
+    date: str = ""
 
 
 def load_matches(path: str) -> list[Match]:
@@ -36,7 +37,8 @@ def load_matches(path: str) -> list[Match]:
         rows = list(csv.DictReader(f))
     matches = [
         Match(
-            week=int(r["hafta"]),
+            week=int(r.get("hafta") or 0),
+            date=(r.get("tarih") or "").strip(),
             home=r["ev"].strip(),
             away=r["deplasman"].strip(),
             home_goals=int(r["ev_gol"]),
@@ -46,7 +48,7 @@ def load_matches(path: str) -> list[Match]:
         )
         for r in rows
     ]
-    return sorted(matches, key=lambda m: m.week)
+    return sorted(matches, key=lambda m: (m.week, m.date))
 
 
 @dataclass

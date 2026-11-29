@@ -1,0 +1,96 @@
+tarih,ev,deplasman,ev_gol,dep_gol,ev_xg,dep_xg
+2026-08-10,Santa Clara,Nacional,2,2,1.42,1.23
+2026-08-14,Sporting CP,Vitória de Guimarães,3,2,1.12,1.12
+2026-08-15,Alverca,Estrela da Amadora,2,2,1.75,1.29
+2026-08-15,Académico Viseu,Santa Clara,0,1,0.69,1.26
+2026-08-15,Rio Ave,FC Porto,0,2,0.58,1.97
+2026-08-16,Nacional,Estoril,2,0,2.08,0.82
+2026-08-16,Arouca,Moreirense,4,0,2.14,0.49
+2026-08-16,Famalicão,Marítimo,1,2,0.59,1.61
+2026-08-17,Casa Pia AC,Benfica,0,7,0.12,3.04
+2026-08-22,Marítimo,Académico Viseu,2,2,1.28,1.84
+2026-08-22,Estoril,Rio Ave,0,2,1.16,0.70
+2026-08-22,Sporting CP,Alverca,3,1,2.12,0.41
+2026-08-23,Vitória de Guimarães,Nacional,1,0,3.14,0.42
+2026-08-23,Santa Clara,Famalicão,1,0,1.36,1.05
+2026-08-23,FC Porto,Arouca,2,0,3.00,0.54
+2026-08-24,Gil Vicente,Casa Pia AC,2,0,1.74,0.76
+2026-08-28,Rio Ave,Sporting CP,0,4,0.47,1.88
+2026-08-29,Arouca,Marítimo,2,1,1.65,0.67
+2026-08-29,Alverca,Santa Clara,1,1,0.41,1.41
+2026-08-29,Académico Viseu,FC Porto,0,3,0.80,1.47
+2026-08-30,Nacional,Estrela da Amadora,2,3,0.83,2.10
+2026-08-30,Casa Pia AC,Moreirense,0,1,0.77,0.28
+2026-08-30,Famalicão,Gil Vicente,0,0,0.23,0.28
+2026-08-31,Benfica,Estoril,2,1,2.03,0.36
+2026-08-31,Braga,Vitória de Guimarães,1,0,0.83,0.23
+2026-09-04,FC Porto,Moreirense,2,1,2.90,0.85
+2026-09-05,Estrela da Amadora,Famalicão,2,2,0.94,1.80
+2026-09-05,Marítimo,Benfica,0,3,0.12,1.31
+2026-09-05,Alverca,Braga,1,2,1.08,2.27
+2026-09-05,Sporting CP,Nacional,2,0,3.00,0.08
+2026-09-06,Santa Clara,Rio Ave,4,0,1.80,0.32
+2026-09-06,Vitória de Guimarães,Casa Pia AC,0,0,2.48,0.21
+2026-09-06,Gil Vicente,Académico Viseu,0,1,1.88,0.33
+2026-09-07,Estoril,Arouca,0,0,0.86,1.07
+2026-09-09,Moreirense,Benfica,0,4,0.39,2.99
+2026-09-10,Estrela da Amadora,Braga,2,1,0.57,0.61
+2026-09-12,Nacional,Alverca,1,3,2.20,1.16
+2026-09-12,Casa Pia AC,FC Porto,1,4,1.59,2.60
+2026-09-12,Académico Viseu,Vitória de Guimarães,2,1,1.83,2.10
+2026-09-13,Arouca,Santa Clara,1,2,0.72,1.16
+2026-09-13,Benfica,Gil Vicente,3,1,2.90,1.11
+2026-09-13,Famalicão,Sporting CP,1,1,0.35,2.28
+2026-09-14,Rio Ave,Estrela da Amadora,3,3,1.23,1.87
+2026-09-14,Moreirense,Marítimo,3,1,2.00,0.76
+2026-09-14,Braga,Estoril,1,0,1.79,0.75
+2026-09-19,Nacional,Famalicão,0,4,1.23,1.45
+2026-09-19,Gil Vicente,Marítimo,1,1,1.20,0.86
+2026-09-19,Alverca,Rio Ave,1,0,3.30,0.29
+2026-09-19,Sporting CP,Arouca,2,2,1.29,2.08
+2026-09-20,Estrela da Amadora,Académico Viseu,0,2,0.84,2.54
+2026-09-20,Vitória de Guimarães,Moreirense,1,1,1.07,0.52
+2026-09-20,Estoril,Casa Pia AC,1,2,0.95,2.17
+2026-09-20,Santa Clara,Braga,0,0,1.04,0.50
+2026-09-20,FC Porto,Benfica,3,1,1.30,0.84
+2026-10-09,Moreirense,Gil Vicente,0,1,1.09,1.49
+2026-10-09,Braga,Sporting CP,1,3,1.50,0.95
+2026-10-10,Marítimo,FC Porto,1,2,0.19,2.13
+2026-10-10,Casa Pia AC,Santa Clara,0,1,0.43,0.61
+2026-10-10,Académico Viseu,Estoril,2,1,0.73,1.36
+2026-10-11,Rio Ave,Nacional,3,2,1.66,1.21
+2026-10-11,Benfica,Vitória de Guimarães,2,0,2.76,0.43
+2026-10-11,Arouca,Estrela da Amadora,1,0,0.74,1.45
+2026-10-12,Famalicão,Alverca,1,4,0.36,2.89
+2026-10-19,Braga,Gil Vicente,1,2,1.35,1.52
+2026-10-23,Vitória de Guimarães,Marítimo,5,0,1.78,0.52
+2026-10-24,Estrela da Amadora,Casa Pia AC,0,2,1.69,0.79
+2026-10-24,Alverca,Arouca,0,1,0.39,2.04
+2026-10-24,Gil Vicente,FC Porto,0,1,0.35,1.08
+2026-10-25,Estoril,Moreirense,1,3,2.01,1.33
+2026-10-25,Rio Ave,Famalicão,0,4,0.58,1.65
+2026-10-25,Nacional,Braga,1,0,0.48,1.67
+2026-10-25,Sporting CP,Académico Viseu,1,2,1.98,0.80
+2026-10-26,Santa Clara,Benfica,1,2,1.56,1.81
+2026-10-30,Casa Pia AC,Sporting CP,0,2,0.31,2.65
+2026-10-31,Moreirense,Estrela da Amadora,2,1,0.44,0.68
+2026-10-31,FC Porto,Estoril,4,0,3.10,0.63
+2026-11-01,Arouca,Nacional,1,0,0.70,0.31
+2026-11-01,Académico Viseu,Rio Ave,2,1,0.86,1.08
+2026-11-01,Marítimo,Santa Clara,0,2,2.06,0.82
+2026-11-01,Braga,Famalicão,3,0,1.15,0.17
+2026-11-02,Gil Vicente,Vitória de Guimarães,0,0,0.65,0.42
+2026-11-02,Benfica,Alverca,1,0,1.60,0.56
+2026-11-06,Famalicão,Arouca,1,0,0.74,0.35
+2026-11-07,Alverca,Casa Pia AC,1,1,0.72,0.95
+2026-11-07,Sporting CP,Moreirense,1,0,2.00,0.49
+2026-11-08,Santa Clara,Gil Vicente,1,2,0.75,1.19
+2026-11-08,Nacional,Académico Viseu,1,0,1.13,0.63
+2026-11-08,Vitória de Guimarães,FC Porto,1,2,0.69,1.62
+2026-11-08,Rio Ave,Braga,0,1,0.18,1.85
+2026-11-08,Estrela da Amadora,Benfica,2,3,1.32,1.06
+2026-11-27,Marítimo,Nacional,1,2,0.95,0.54
+2026-11-28,Moreirense,Santa Clara,0,2,0.90,0.49
+2026-11-28,Arouca,Rio Ave,0,0,1.27,0.45
+2026-11-28,Académico Viseu,Alverca,1,2,2.23,1.90
+2026-11-28,Vitória de Guimarães,Estrela da Amadora,1,1,0.90,1.07
