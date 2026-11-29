@@ -1,0 +1,109 @@
+hafta,ev,deplasman,ev_gol,dep_gol,ev_xg,dep_xg
+1,Gaziantep FK,Antalyaspor,2,1,0.71,0.82
+1,Başakşehir,Beşiktaş,0,2,0.68,1.12
+1,Konyaspor,Rizespor,2,1,1.65,0.54
+1,Karagümrük,Gençlerbirliği,1,2,1.04,1.61
+1,Kasımpaşa,Galatasaray,0,2,1.10,1.23
+1,Fenerbahçe,Göztepe,4,4,2.27,1.15
+1,Alanyaspor,Eyüpspor,0,0,1.19,0.38
+1,Kocaelispor,Trabzonspor,0,1,0.52,0.82
+1,Kayserispor,Samsunspor,1,4,1.06,2.67
+2,Başakşehir,Gaziantep FK,1,0,1.05,0.75
+2,Antalyaspor,Rizespor,2,1,1.34,1.38
+2,Karagümrük,Beşiktaş,1,2,1.78,3.09
+2,Konyaspor,Galatasaray,0,0,0.51,1.20
+2,Fenerbahçe,Gençlerbirliği,2,0,1.29,0.77
+2,Kasımpaşa,Eyüpspor,2,0,1.20,0.70
+2,Kocaelispor,Göztepe,0,0,0.59,0.92
+2,Alanyaspor,Samsunspor,3,0,0.74,0.46
+2,Kayserispor,Trabzonspor,0,1,0.71,1.67
+3,Gaziantep FK,Rizespor,2,0,2.28,1.71
+3,Karagümrük,Başakşehir,3,1,0.88,1.99
+3,Antalyaspor,Galatasaray,2,2,0.74,1.34
+3,Fenerbahçe,Beşiktaş,1,4,1.81,1.84
+3,Konyaspor,Eyüpspor,0,0,1.20,1.62
+3,Kocaelispor,Gençlerbirliği,4,0,2.75,0.64
+3,Kasımpaşa,Samsunspor,1,0,1.38,1.34
+3,Kayserispor,Göztepe,0,0,0.85,1.53
+3,Alanyaspor,Trabzonspor,0,1,1.22,1.54
+4,Karagümrük,Gaziantep FK,0,1,0.25,0.81
+4,Rizespor,Galatasaray,0,5,1.14,2.26
+4,Fenerbahçe,Başakşehir,3,3,2.18,1.15
+4,Antalyaspor,Eyüpspor,0,0,1.38,0.69
+4,Kocaelispor,Beşiktaş,0,2,0.44,2.21
+4,Konyaspor,Samsunspor,4,1,2.30,0.94
+4,Kayserispor,Gençlerbirliği,0,1,1.11,0.95
+4,Kasımpaşa,Trabzonspor,0,3,0.41,1.87
+4,Alanyaspor,Göztepe,0,3,0.91,1.86
+5,Gaziantep FK,Galatasaray,0,0,0.64,2.16
+5,Fenerbahçe,Karagümrük,2,1,2.92,0.41
+5,Rizespor,Eyüpspor,2,1,2.33,1.06
+5,Kocaelispor,Başakşehir,0,0,0.65,0.56
+5,Antalyaspor,Samsunspor,1,1,1.68,1.42
+5,Kayserispor,Beşiktaş,1,2,1.26,1.07
+5,Konyaspor,Trabzonspor,5,1,2.08,1.54
+5,Alanyaspor,Gençlerbirliği,0,0,0.85,1.52
+5,Kasımpaşa,Göztepe,1,1,2.17,1.71
+6,Fenerbahçe,Gaziantep FK,1,3,1.99,2.50
+6,Galatasaray,Eyüpspor,1,0,1.84,0.95
+6,Kocaelispor,Karagümrük,1,2,0.74,0.83
+6,Rizespor,Samsunspor,2,0,2.25,1.19
+6,Kayserispor,Başakşehir,1,4,1.94,1.75
+6,Antalyaspor,Trabzonspor,0,0,1.34,1.98
+6,Alanyaspor,Beşiktaş,1,1,0.59,0.80
+6,Konyaspor,Göztepe,1,1,1.21,1.99
+6,Kasımpaşa,Gençlerbirliği,2,1,2.19,0.56
+7,Gaziantep FK,Eyüpspor,2,0,1.11,1.55
+7,Kocaelispor,Fenerbahçe,0,0,0.78,1.34
+7,Galatasaray,Samsunspor,1,1,1.45,1.37
+7,Kayserispor,Karagümrük,1,0,0.79,0.77
+7,Rizespor,Trabzonspor,2,1,1.99,1.54
+7,Alanyaspor,Başakşehir,3,1,1.37,0.78
+7,Antalyaspor,Göztepe,1,1,1.15,1.05
+7,Kasımpaşa,Beşiktaş,2,0,1.53,0.91
+7,Konyaspor,Gençlerbirliği,1,0,1.31,1.27
+8,Kocaelispor,Gaziantep FK,0,0,0.71,0.86
+8,Eyüpspor,Samsunspor,5,1,1.23,1.10
+8,Kayserispor,Fenerbahçe,1,2,1.41,2.66
+8,Galatasaray,Trabzonspor,1,1,1.65,1.63
+8,Alanyaspor,Karagümrük,2,2,1.41,0.66
+8,Rizespor,Göztepe,0,0,0.70,0.70
+8,Kasımpaşa,Başakşehir,1,3,1.03,2.79
+8,Antalyaspor,Gençlerbirliği,2,0,1.07,0.66
+8,Konyaspor,Beşiktaş,2,0,0.73,1.47
+9,Gaziantep FK,Samsunspor,0,3,1.56,1.35
+9,Kayserispor,Kocaelispor,2,2,0.66,1.26
+9,Eyüpspor,Trabzonspor,1,0,0.47,0.99
+9,Alanyaspor,Fenerbahçe,0,3,0.84,2.26
+9,Galatasaray,Göztepe,4,0,2.17,0.79
+9,Kasımpaşa,Karagümrük,1,2,1.33,1.17
+9,Rizespor,Gençlerbirliği,0,2,0.54,1.11
+9,Konyaspor,Başakşehir,0,0,0.87,1.12
+9,Antalyaspor,Beşiktaş,3,1,1.38,1.04
+10,Kayserispor,Gaziantep FK,2,3,1.16,2.30
+10,Samsunspor,Trabzonspor,0,0,1.73,1.12
+10,Alanyaspor,Kocaelispor,2,1,1.05,0.95
+10,Eyüpspor,Göztepe,2,0,1.01,0.43
+10,Kasımpaşa,Fenerbahçe,1,2,0.55,1.38
+10,Galatasaray,Gençlerbirliği,0,2,1.72,0.71
+10,Konyaspor,Karagümrük,1,3,1.11,2.85
+10,Rizespor,Beşiktaş,1,3,1.55,2.68
+10,Antalyaspor,Başakşehir,0,1,0.82,1.05
+11,Gaziantep FK,Trabzonspor,0,1,0.59,1.54
+11,Alanyaspor,Kayserispor,1,2,1.79,1.52
+11,Samsunspor,Göztepe,0,0,1.16,0.74
+11,Kasımpaşa,Kocaelispor,4,1,2.73,0.98
+11,Eyüpspor,Gençlerbirliği,0,1,1.41,1.76
+11,Konyaspor,Fenerbahçe,0,2,0.74,2.00
+11,Galatasaray,Beşiktaş,2,0,2.34,0.64
+11,Antalyaspor,Karagümrük,0,0,1.00,1.30
+11,Rizespor,Başakşehir,0,2,1.05,0.98
+12,Alanyaspor,Gaziantep FK,0,0,0.77,1.23
+12,Trabzonspor,Göztepe,3,0,1.92,0.87
+12,Kasımpaşa,Kayserispor,2,2,2.86,1.00
+12,Samsunspor,Gençlerbirliği,0,1,1.48,0.94
+12,Konyaspor,Kocaelispor,1,1,1.61,1.17
+12,Eyüpspor,Beşiktaş,2,1,0.98,0.82
+12,Antalyaspor,Fenerbahçe,3,2,2.16,2.76
+12,Galatasaray,Başakşehir,1,1,1.79,0.79
+12,Rizespor,Karagümrük,0,1,0.59,0.65
