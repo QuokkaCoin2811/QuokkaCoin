@@ -124,3 +124,59 @@ def mac_analizi(mac: dict, kaynak: dict[str, dict], bahisciler: list[str], refer
                 }
             )
     return satirlar
+
+
+def _ana_cizgi(kayitlar: dict, tur: str):
+    """Bir bahisçinin bir pazar türündeki ana çizgisini döndürür: (Pazar, oranlar)."""
+    adaylar = [(p, k) for p, k in kayitlar.items() if p.tur == tur and k["ana"]]
+    if not adaylar:
+        return None
+    # Birden fazla "ana" işaretli çizgi varsa oranları en dengeli olanı seç
+    p, k = min(adaylar, key=lambda x: abs(max(x[1]["oranlar"].values()) - min(x[1]["oranlar"].values())))
+    return p, k["oranlar"]
+
+
+def site_karari(kayitlar: dict, tur: str, ev: str, dep: str):
+    """Bir sitenin bir pazardaki eğilimini döndürür: (karar metni, açıklama) ya da None."""
+    if tur in ("MS", "İY"):
+        p = next((p for p in kayitlar if p.tur == tur), None)
+        if not p:
+            return None
+        o = kayitlar[p]["oranlar"]
+        fav = min(o, key=o.get)
+        ad = {"1": ev, "2": dep, "X": "Beraberlik"}.get(fav, fav)
+        return ad, f"{fav} @ {o[fav]:g}"
+    cizgi = _ana_cizgi(kayitlar, tur)
+    if not cizgi:
+        return None
+    p, o = cizgi
+    if tur.endswith("AH"):
+        if p.cizgi < 0:
+            fav = ev
+        elif p.cizgi > 0:
+            fav = dep
+        else:
+            fav = ev if o.get("1", 9) < o.get("2", 9) else dep
+        return fav, f"ev {p.cizgi:+g} ({o.get('1', 0):g} / {o.get('2', 0):g})"
+    if tur.endswith("A/Ü"):
+        ust, alt = o.get("Over", 9), o.get("Under", 9)
+        yon = "Dengeli" if ust == alt else ("Üst" if ust < alt else "Alt")
+        return yon, f"{p.cizgi:g} gol: Ü {ust:g} / A {alt:g}"
+    return None
+
+
+def ortak_kararlar(mac: dict, kaynak: dict[str, dict], bahisciler: list[str]):
+    """Tüm bahisçilerin aynı tarafı favori gördüğü pazarları listeler."""
+    sonuc = []
+    for tur in ("MS", "AH", "A/Ü", "İY"):
+        kararlar = {bm: site_karari(kaynak.get(bm, {}), tur, mac["ev"], mac["dep"]) for bm in bahisciler}
+        if any(k is None for k in kararlar.values()):
+            continue
+        metinler = {k[0] for k in kararlar.values()}
+        sonuc.append({
+            "tur": tur,
+            "ortak": len(metinler) == 1 and "Dengeli" not in metinler,
+            "karar": next(iter(metinler)) if len(metinler) == 1 else " / ".join(sorted(metinler)),
+            "ayrinti": {bm: k[1] for bm, k in kararlar.items()},
+        })
+    return sonuc

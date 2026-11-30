@@ -11,7 +11,7 @@ import json
 import sys
 from datetime import datetime, timedelta, timezone
 
-from .analiz import mac_analizi, oranlari_cikar, pazar_tablosu
+from .analiz import mac_analizi, oranlari_cikar, ortak_kararlar, pazar_tablosu
 from .api import VERI, ApiHatasi, OddsPapi
 
 TR = timezone(timedelta(hours=3))
@@ -30,15 +30,24 @@ def calistir(argv: list[str] | None = None) -> int:
     ap.add_argument("--esik", type=float, default=0.0, help="değerli sayılacak en düşük beklenen kâr, %% (varsayılan 0)")
     ap.add_argument("--hepsi", action="store_true", help="yalnız ana çizgileri değil tüm çizgileri göster")
     ap.add_argument("--tek-site", action="store_true", help="sadece bir sitede oranı olan maçları da göster")
+    ap.add_argument("--gun", help="tek bir günün bülteni (Türkiye saati): 'bugun', 'yarin' ya da YYYY-AA-GG")
+    ap.add_argument("--ortak", action="store_true",
+                    help="iki sitenin aynı tarafı favori gördüğü bahisleri listele (referans site kullanılmaz)")
     a = ap.parse_args(argv)
 
     bahisciler = [b.strip() for b in a.bahisciler.split(",") if b.strip()]
-    referans = None if a.referans.lower() in ("yok", "none", "") else a.referans
+    referans = None if a.referans.lower() in ("yok", "none", "") or a.ortak else a.referans
 
     try:
         api = OddsPapi()
         simdi = datetime.now(timezone.utc)
         bitis = simdi + timedelta(hours=a.saat)
+        if a.gun:
+            bugun = datetime.now(TR).date()
+            gun = {"bugun": bugun, "yarin": bugun + timedelta(days=1)}.get(a.gun.lower())
+            gun = gun or datetime.strptime(a.gun, "%Y-%m-%d").date()
+            bas = datetime(gun.year, gun.month, gun.day, tzinfo=TR)
+            simdi, bitis = max(simdi, bas.astimezone(timezone.utc)), (bas + timedelta(days=1)).astimezone(timezone.utc)
         fmt = "%Y-%m-%dT%H:%M:%SZ"
         maclar = [
             m for m in api.maclar(simdi.strftime(fmt), bitis.strftime(fmt))
@@ -61,6 +70,9 @@ def calistir(argv: list[str] | None = None) -> int:
     except ApiHatasi as h:
         print(f"Hata: {h}", file=sys.stderr)
         return 1
+
+    if a.ortak:
+        return ortak_raporu(mac_idleri, kaynak, bahisciler, api)
 
     rapor, degerliler = [], []
     for fid, m in sorted(mac_idleri.items(), key=lambda x: x[1]["startTime"]):
@@ -106,6 +118,44 @@ def calistir(argv: list[str] | None = None) -> int:
     VERI.mkdir(exist_ok=True)
     dosya = VERI / f"oranlar_{datetime.now(TR):%Y%m%d_%H%M}.json"
     dosya.write_text(json.dumps(rapor, ensure_ascii=False, indent=1, default=str), encoding="utf-8")
+    print(f"Ayrıntılar: {dosya.relative_to(VERI.parent)}")
+    return 0
+
+
+def _mac_bilgisi(fid: str, m: dict) -> dict:
+    return {
+        "id": fid,
+        "saat": _zaman(m["startTime"]).astimezone(TR).strftime("%d.%m %H:%M"),
+        "lig": f"{m.get('categoryName', '')} - {m.get('tournamentName', '')}",
+        "ev": m["participant1Name"].strip(),
+        "dep": m["participant2Name"].strip(),
+    }
+
+
+def ortak_raporu(mac_idleri: dict, kaynak: dict, bahisciler: list[str], api: OddsPapi) -> int:
+    rapor = []
+    ortak_say = 0
+    for fid, m in sorted(mac_idleri.items(), key=lambda x: x[1]["startTime"]):
+        k = kaynak.get(fid, {})
+        if not all(bm in k for bm in bahisciler):
+            continue
+        mac = _mac_bilgisi(fid, m)
+        kararlar = ortak_kararlar(mac, k, bahisciler)
+        if not kararlar:
+            continue
+        rapor.append({**mac, "kararlar": kararlar})
+        print(f"\n{mac['saat']}  {mac['ev']} - {mac['dep']}   ({mac['lig']})")
+        for c in kararlar:
+            isaret = "✅ ORTAK" if c["ortak"] else "❌ ayrı "
+            ortak_say += c["ortak"]
+            ayr = "  ".join(f"{bm}: {v}" for bm, v in c["ayrinti"].items())
+            print(f"   {isaret} {c['tur']:<4} {c['karar']:<34} {ayr}")
+    print("\n" + "=" * 70)
+    print(f"İki sitede ortak {len(rapor)} maç, {ortak_say} ortak karar.")
+    print(f"Bu çalışma {api.istek_sayisi} API isteği harcadı.")
+    VERI.mkdir(exist_ok=True)
+    dosya = VERI / f"ortak_{datetime.now(TR):%Y%m%d_%H%M}.json"
+    dosya.write_text(json.dumps(rapor, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Ayrıntılar: {dosya.relative_to(VERI.parent)}")
     return 0
 

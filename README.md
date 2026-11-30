@@ -65,6 +65,8 @@ python -m oranlar --saat 6        # önümüzdeki 6 saat
 python -m oranlar --tek-site      # tek sitede oranı olan maçları da göster
 python -m oranlar --hepsi         # ana çizgiler dışındaki tüm çizgiler
 python -m oranlar --esik 2        # yalnız beklenen kârı %2'den büyük olanları işaretle
+python -m oranlar --gun yarin --ortak   # yarının bülteni: iki sitenin aynı tarafı favori gördüğü bahisler
+python -m oranlar --gun 2026-12-01      # belirli bir günün bülteni (Türkiye saati)
 ```
 
 Çıktıdaki kısaltmalar: **MS** maç sonucu, **İY** ilk yarı, **AH** Asya handikapı (ev sahibine göre), **A/Ü** alt/üst gol, **İY/MS** ilk yarı/maç sonucu, **BD** beklenen değer (1 birimlik bahiste ortalama kâr/zarar). Sonuçlar `data/oranlar_*.json` dosyasına da yazılır.
