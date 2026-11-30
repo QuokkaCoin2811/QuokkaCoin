@@ -1,0 +1,115 @@
+tarih,ev,deplasman,ev_gol,dep_gol,ev_xg,dep_xg
+2026-08-14,Galatasaray,Çorum FK,2,2,2.90,0.61
+2026-08-15,Konyaspor,Rizespor,0,1,0.49,1.50
+2026-08-15,Kasımpaşa,Trabzonspor,1,1,1.70,0.79
+2026-08-15,Gaziantep FK,Alanyaspor,1,1,1.19,1.34
+2026-08-15,Gençlerbirliği,Fenerbahçe,2,1,1.18,3.09
+2026-08-16,Başakşehir,Kocaelispor,2,0,1.96,0.50
+2026-08-16,Beşiktaş,Eyüpspor,1,0,1.17,0.07
+2026-08-16,Amed Sportif,Erzurumspor FK,3,0,1.15,0.32
+2026-08-17,Samsunspor,Göztepe,3,3,2.74,1.89
+2026-08-21,Erzurumspor FK,Galatasaray,0,4,0.49,2.56
+2026-08-22,Rizespor,Samsunspor,0,2,1.85,0.33
+2026-08-22,Çorum FK,Kasımpaşa,0,1,0.92,0.31
+2026-08-22,Fenerbahçe,Konyaspor,4,2,2.39,1.96
+2026-08-23,Eyüpspor,Gaziantep FK,0,1,0.40,0.95
+2026-08-23,Trabzonspor,Başakşehir,2,1,2.04,1.81
+2026-08-23,Göztepe,Gençlerbirliği,0,1,2.00,1.52
+2026-08-23,Alanyaspor,Beşiktaş,1,0,0.41,0.70
+2026-08-24,Kocaelispor,Amed Sportif,2,0,1.31,0.60
+2026-08-28,Gençlerbirliği,Erzurumspor FK,1,1,0.80,0.97
+2026-08-29,Konyaspor,Kocaelispor,1,2,0.85,0.76
+2026-08-29,Galatasaray,Göztepe,3,2,2.91,0.64
+2026-08-29,Gaziantep FK,Rizespor,1,2,0.80,0.93
+2026-08-30,Eyüpspor,Alanyaspor,2,1,1.48,0.66
+2026-08-30,Başakşehir,Kasımpaşa,1,1,0.76,1.59
+2026-08-30,Samsunspor,Fenerbahçe,0,2,0.46,1.56
+2026-08-31,Amed Sportif,Trabzonspor,2,1,2.39,0.84
+2026-08-31,Beşiktaş,Çorum FK,6,2,2.86,0.59
+2026-09-04,Başakşehir,Galatasaray,2,3,1.99,2.12
+2026-09-05,Erzurumspor FK,Konyaspor,1,0,1.24,1.56
+2026-09-05,Fenerbahçe,Beşiktaş,1,2,0.49,1.66
+2026-09-06,Çorum FK,Eyüpspor,3,0,1.85,0.66
+2026-09-06,Kasımpaşa,Amed Sportif,2,2,1.04,1.11
+2026-09-06,Kocaelispor,Samsunspor,1,0,1.23,1.59
+2026-09-06,Trabzonspor,Gençlerbirliği,5,0,3.21,0.86
+2026-09-07,Rizespor,Alanyaspor,0,1,1.29,2.05
+2026-09-07,Göztepe,Gaziantep FK,2,4,3.05,1.23
+2026-09-11,Beşiktaş,Erzurumspor FK,3,0,2.27,0.41
+2026-09-12,Samsunspor,Çorum FK,1,5,0.91,1.52
+2026-09-12,Eyüpspor,Rizespor,0,2,1.41,1.85
+2026-09-12,Konyaspor,Trabzonspor,1,0,1.01,0.83
+2026-09-12,Alanyaspor,Göztepe,2,2,1.70,1.74
+2026-09-13,Gençlerbirliği,Kasımpaşa,1,2,1.13,1.20
+2026-09-13,Galatasaray,Kocaelispor,1,0,2.42,0.74
+2026-09-13,Amed Sportif,Başakşehir,5,0,3.86,0.32
+2026-09-14,Gaziantep FK,Fenerbahçe,0,0,0.57,1.30
+2026-09-18,Kasımpaşa,Konyaspor,0,0,0.56,1.15
+2026-09-19,Kocaelispor,Gaziantep FK,2,0,1.16,0.88
+2026-09-19,Çorum FK,Alanyaspor,1,2,1.14,1.16
+2026-09-19,Trabzonspor,Galatasaray,4,0,2.28,0.86
+2026-09-19,Başakşehir,Gençlerbirliği,4,0,2.78,0.46
+2026-09-20,Fenerbahçe,Eyüpspor,8,0,5.14,0.72
+2026-09-20,Erzurumspor FK,Samsunspor,1,0,0.77,0.40
+2026-09-20,Amed Sportif,Beşiktaş,3,2,1.47,2.13
+2026-09-20,Göztepe,Rizespor,2,2,2.65,0.70
+2026-10-09,Galatasaray,Kasımpaşa,3,1,2.40,0.51
+2026-10-10,Gençlerbirliği,Amed Sportif,2,2,0.50,2.16
+2026-10-10,Samsunspor,Trabzonspor,0,3,1.37,1.98
+2026-10-10,Alanyaspor,Erzurumspor FK,0,0,0.89,1.41
+2026-10-10,Rizespor,Fenerbahçe,0,3,1.52,0.96
+2026-10-11,Konyaspor,Başakşehir,0,0,0.42,1.08
+2026-10-11,Gaziantep FK,Çorum FK,0,3,0.88,2.42
+2026-10-11,Beşiktaş,Kocaelispor,2,1,2.21,1.65
+2026-10-16,Çorum FK,Rizespor,2,1,0.66,0.81
+2026-10-17,Erzurumspor FK,Eyüpspor,2,0,1.23,0.44
+2026-10-17,Amed Sportif,Konyaspor,1,0,1.28,0.22
+2026-10-17,Gençlerbirliği,Galatasaray,0,1,1.16,1.81
+2026-10-17,Fenerbahçe,Alanyaspor,3,0,3.77,0.99
+2026-10-18,Kasımpaşa,Samsunspor,4,1,2.41,1.07
+2026-10-18,Kocaelispor,Göztepe,1,2,1.58,0.90
+2026-10-18,Başakşehir,Gaziantep FK,2,1,2.03,1.13
+2026-10-19,Trabzonspor,Beşiktaş,2,0,2.35,1.19
+2026-10-23,Alanyaspor,Kocaelispor,1,2,0.50,1.54
+2026-10-24,Eyüpspor,Kasımpaşa,0,1,0.43,0.59
+2026-10-24,Gaziantep FK,Erzurumspor FK,1,3,1.15,1.09
+2026-10-24,Samsunspor,Amed Sportif,1,2,0.91,1.54
+2026-10-25,Konyaspor,Gençlerbirliği,2,0,2.27,1.16
+2026-10-25,Göztepe,Çorum FK,2,0,1.91,0.74
+2026-10-26,Rizespor,Trabzonspor,3,4,1.81,2.63
+2026-10-26,Beşiktaş,Başakşehir,2,0,1.88,0.38
+2026-10-26,Galatasaray,Fenerbahçe,2,1,2.27,0.31
+2026-10-30,Konyaspor,Galatasaray,0,4,1.31,2.66
+2026-10-31,Erzurumspor FK,Çorum FK,1,3,0.59,1.22
+2026-10-31,Kocaelispor,Rizespor,0,0,0.62,1.17
+2026-10-31,Fenerbahçe,Göztepe,1,2,1.66,1.20
+2026-11-01,Amed Sportif,Eyüpspor,5,1,4.95,0.98
+2026-11-01,Başakşehir,Samsunspor,5,2,3.89,0.99
+2026-11-01,Trabzonspor,Gaziantep FK,2,0,1.23,0.67
+2026-11-01,Kasımpaşa,Beşiktaş,2,2,1.20,1.28
+2026-11-02,Gençlerbirliği,Alanyaspor,5,0,1.91,0.50
+2026-11-06,Gaziantep FK,Kasımpaşa,0,2,0.88,1.96
+2026-11-07,Eyüpspor,Kocaelispor,0,2,0.58,1.14
+2026-11-07,Samsunspor,Konyaspor,1,0,0.66,0.96
+2026-11-07,Galatasaray,Amed Sportif,4,3,1.73,1.39
+2026-11-07,Göztepe,Başakşehir,1,2,1.55,1.35
+2026-11-08,Rizespor,Erzurumspor FK,2,1,3.30,0.88
+2026-11-08,Çorum FK,Fenerbahçe,0,5,2.00,1.30
+2026-11-08,Alanyaspor,Trabzonspor,0,2,2.04,2.61
+2026-11-08,Beşiktaş,Gençlerbirliği,3,0,4.09,0.18
+2026-11-21,Gençlerbirliği,Gaziantep FK,1,0,0.49,0.96
+2026-11-21,Galatasaray,Samsunspor,2,1,1.70,0.88
+2026-11-21,Amed Sportif,Rizespor,0,2,0.58,0.94
+2026-11-21,Kocaelispor,Fenerbahçe,2,2,1.48,0.65
+2026-11-22,Erzurumspor FK,Göztepe,0,1,0.95,2.01
+2026-11-22,Kasımpaşa,Alanyaspor,2,1,1.98,1.27
+2026-11-22,Konyaspor,Beşiktaş,2,4,0.58,1.51
+2026-11-22,Trabzonspor,Eyüpspor,1,0,2.27,1.08
+2026-11-23,Başakşehir,Çorum FK,4,2,1.83,1.33
+2026-11-27,Alanyaspor,Konyaspor,1,2,0.47,1.73
+2026-11-27,Rizespor,Kasımpaşa,3,2,2.26,1.25
+2026-11-28,Samsunspor,Gençlerbirliği,3,1,1.94,0.91
+2026-11-28,Gaziantep FK,Amed Sportif,1,2,1.64,1.34
+2026-11-29,Çorum FK,Kocaelispor,0,1,0.42,2.60
+2026-11-29,Eyüpspor,Başakşehir,1,5,0.59,1.90
+2026-11-29,Fenerbahçe,Erzurumspor FK,3,0,3.41,0.07

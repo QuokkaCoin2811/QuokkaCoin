@@ -1,0 +1,96 @@
+tarih,ev,deplasman,ev_gol,dep_gol,ev_xg,dep_xg
+2026-07-24,Viborg,OB,1,0,2.04,1.72
+2026-07-25,AGF,Brøndby IF,1,1,1.91,0.81
+2026-07-26,Sønderjyske,FC Midtjylland,2,3,1.09,0.82
+2026-07-26,FC København,Lyngby,3,2,1.56,2.34
+2026-07-26,AC Horsens,Nordsjælland,1,1,1.50,2.66
+2026-07-27,Randers FC,Silkeborg,1,1,0.60,1.09
+2026-08-01,Lyngby,AGF,2,2,3.37,1.35
+2026-08-02,FC Midtjylland,AC Horsens,2,1,1.66,0.34
+2026-08-02,Nordsjælland,Randers FC,1,0,3.56,0.74
+2026-08-02,Brøndby IF,Viborg,1,0,1.34,1.95
+2026-08-02,Silkeborg,FC København,1,3,1.52,1.20
+2026-08-03,OB,Sønderjyske,1,0,2.12,0.59
+2026-08-07,Sønderjyske,Viborg,0,0,0.59,1.53
+2026-08-09,Randers FC,Lyngby,2,0,1.61,1.61
+2026-08-09,AC Horsens,Brøndby IF,0,2,0.45,0.68
+2026-08-10,Silkeborg,OB,1,0,1.73,1.09
+2026-08-14,Viborg,AGF,2,1,0.84,1.90
+2026-08-16,Nordsjælland,Silkeborg,1,0,2.70,0.22
+2026-08-16,OB,AC Horsens,1,2,1.37,1.58
+2026-08-16,Lyngby,FC Midtjylland,1,1,0.49,1.05
+2026-08-16,Randers FC,FC København,0,4,0.52,1.21
+2026-08-17,Brøndby IF,Sønderjyske,3,2,1.38,0.82
+2026-08-23,Sønderjyske,Nordsjælland,0,3,1.28,1.97
+2026-08-23,AGF,OB,2,2,1.88,0.81
+2026-08-23,FC Midtjylland,Randers FC,1,0,1.28,1.03
+2026-08-23,AC Horsens,Lyngby,2,1,0.70,2.73
+2026-08-23,Viborg,FC København,4,0,1.32,0.37
+2026-08-24,Brøndby IF,Silkeborg,3,1,2.15,0.87
+2026-08-28,AC Horsens,Viborg,2,3,0.80,1.78
+2026-08-30,Lyngby,OB,1,1,1.97,1.88
+2026-08-30,Silkeborg,FC Midtjylland,1,1,1.37,2.56
+2026-08-30,Randers FC,AGF,2,1,1.10,1.97
+2026-08-30,Nordsjælland,Brøndby IF,3,1,3.21,1.45
+2026-08-31,FC København,Sønderjyske,3,1,2.43,0.78
+2026-09-02,AGF,FC Midtjylland,0,2,1.08,1.39
+2026-09-03,FC København,Nordsjælland,2,0,1.45,0.62
+2026-09-04,Viborg,Lyngby,0,2,1.52,1.55
+2026-09-05,AGF,Silkeborg,2,2,2.06,1.17
+2026-09-06,Sønderjyske,AC Horsens,2,5,0.62,2.42
+2026-09-06,OB,FC København,0,5,2.18,2.84
+2026-09-06,Brøndby IF,Randers FC,0,3,1.32,0.57
+2026-09-07,FC Midtjylland,Nordsjælland,2,2,1.54,1.86
+2026-09-11,FC København,AC Horsens,2,0,1.21,0.59
+2026-09-13,Lyngby,Sønderjyske,1,1,1.87,1.80
+2026-09-13,Silkeborg,Viborg,1,1,0.91,0.71
+2026-09-13,Randers FC,OB,1,2,1.68,1.14
+2026-09-13,Nordsjælland,AGF,2,0,2.79,1.26
+2026-09-14,FC Midtjylland,Brøndby IF,4,1,1.33,0.67
+2026-09-18,Lyngby,Silkeborg,0,4,0.30,0.95
+2026-09-19,OB,FC Midtjylland,1,1,1.78,0.60
+2026-09-20,Brøndby IF,FC København,0,1,0.71,2.27
+2026-09-20,Sønderjyske,Randers FC,4,2,1.36,1.57
+2026-09-20,AC Horsens,AGF,2,2,1.01,0.95
+2026-09-20,Viborg,Nordsjælland,4,1,2.35,1.40
+2026-10-09,Nordsjælland,OB,0,0,2.01,0.39
+2026-10-11,Randers FC,Viborg,0,2,1.16,2.12
+2026-10-11,Silkeborg,AC Horsens,3,3,2.18,3.37
+2026-10-11,Brøndby IF,Lyngby,5,2,2.34,0.75
+2026-10-11,FC Midtjylland,FC København,2,1,1.62,1.73
+2026-10-12,AGF,Sønderjyske,3,0,1.15,1.42
+2026-10-16,AC Horsens,Randers FC,0,0,0.50,1.88
+2026-10-18,Lyngby,Nordsjælland,3,3,2.21,2.61
+2026-10-18,Sønderjyske,Silkeborg,4,0,1.97,0.49
+2026-10-18,OB,Brøndby IF,2,1,0.93,2.55
+2026-10-18,FC København,AGF,1,1,1.98,0.82
+2026-10-19,Viborg,FC Midtjylland,1,2,1.47,0.74
+2026-10-23,Randers FC,Brøndby IF,1,3,1.31,3.19
+2026-10-25,Silkeborg,Nordsjælland,1,1,0.75,0.97
+2026-10-25,FC Midtjylland,Lyngby,3,2,2.43,0.72
+2026-10-25,AC Horsens,Sønderjyske,5,1,3.74,1.28
+2026-10-25,AGF,Viborg,2,1,2.10,0.78
+2026-10-26,FC København,OB,1,1,2.23,0.45
+2026-10-30,Lyngby,Randers FC,2,1,2.72,2.23
+2026-11-01,OB,Silkeborg,4,1,2.27,0.43
+2026-11-01,Viborg,AC Horsens,1,0,2.85,1.09
+2026-11-01,Nordsjælland,FC Midtjylland,2,3,3.67,2.16
+2026-11-01,Brøndby IF,AGF,2,0,2.68,0.95
+2026-11-02,Sønderjyske,FC København,0,2,0.23,1.32
+2026-11-06,Silkeborg,Lyngby,1,0,0.88,0.17
+2026-11-07,OB,Viborg,1,2,1.32,1.72
+2026-11-08,FC København,Brøndby IF,1,0,0.96,0.07
+2026-11-08,AGF,AC Horsens,2,0,2.24,0.64
+2026-11-08,Randers FC,Nordsjælland,1,6,0.28,2.90
+2026-11-08,FC Midtjylland,Sønderjyske,2,2,2.79,1.02
+2026-11-20,AGF,Lyngby,2,1,2.09,1.28
+2026-11-22,Viborg,Randers FC,0,0,2.08,0.59
+2026-11-22,AC Horsens,Silkeborg,3,1,2.52,0.41
+2026-11-22,Sønderjyske,OB,1,2,1.97,1.56
+2026-11-22,Nordsjælland,FC København,5,0,1.31,0.48
+2026-11-23,Brøndby IF,FC Midtjylland,0,2,0.64,1.11
+2026-11-27,Sønderjyske,Brøndby IF,1,1,0.94,2.03
+2026-11-29,Randers FC,AC Horsens,1,0,2.50,0.58
+2026-11-29,Lyngby,Viborg,2,4,1.84,1.47
+2026-11-29,FC København,FC Midtjylland,0,0,0.74,1.53
+2026-11-29,Silkeborg,AGF,0,3,0.67,1.92
