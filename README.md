@@ -61,6 +61,9 @@ Oransal hata ile tahmin 2,78'e çıktı. Varsayılanlar: `error="ratio"`, `learn
 `goal_weight=0.4`, `max_err=1.0`, `league_rate=0.2`.
 
 ### İlk yarı golü
+`python bulten.py --ust25 0.65` 2,5 üst olasılığı %65 ve üstü olan maçları listeler (doğrulamada
+tahmini %65 ve üstü olan 168 maçın %68'i 2,5 üst bitti; genel ortalama %53).
+
 `python bulten.py --iy-gol 0.75` ilk yarıda gol olasılığı %75 ve üstü olan maçları listeler.
 591 maçta (gol dakikaları PitchAPI olaylarından) gollerin %43,3'ü ilk yarıda atılmış, bu
 yüzden `first_half_share=0.43`. Poisson modeli ilk yarı golünü yine ~5 puan düşük tahmin

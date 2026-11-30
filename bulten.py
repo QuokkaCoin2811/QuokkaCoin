@@ -57,6 +57,8 @@ def main():
                     help="2/1 veya 1/2 adil oranı bu değerin altındaki maçları listele")
     ap.add_argument("--iy-gol", type=float, metavar="ESIK",
                     help="Sadece ilk yarıda gol olasılığı bu değer ve üstü olan maçları yaz (ör. 0.75)")
+    ap.add_argument("--ust25", type=float, metavar="ESIK",
+                    help="Sadece 2,5 üst olasılığı bu değer ve üstü olan maçları yaz (ör. 0.65)")
     ap.add_argument("--hepsi", action="store_true", help="Başlama saati geçenleri de dahil et")
     a = ap.parse_args()
 
@@ -87,14 +89,17 @@ def main():
         r = simulate(h, w, lam_h, lam_a, a.sim)
         low = min(model.games.get(h, 0), model.games.get(w, 0)) < LOW_GAMES
         results.append((m, lg, r, low))
-        if a.iy_gol is not None:
+        if a.iy_gol is not None or a.ust25 is not None:
             continue
         print(f"{tsi(m)} {lg['country_code']} {lg['name']:<18} {h} - {w}")
         print(f"      xG {r.xg_home:.2f} - {r.xg_away:.2f} | 1 {pct(r.p_home)}  X {pct(r.p_draw)}  2 {pct(r.p_away)}"
               f" | 2.5Ü {pct(r.over25)} KG {pct(r.btts)} | {r.top_scores[0][0]}{'  (düşük güven)' if low else ''}")
 
-    if a.iy_gol is not None:
-        iy_gol_listesi(results, a.iy_gol)
+    if a.iy_gol is not None or a.ust25 is not None:
+        if a.iy_gol is not None:
+            iy_gol_listesi(results, a.iy_gol)
+        if a.ust25 is not None:
+            ust25_listesi(results, a.ust25)
         return
     write_report(results, a.tarih, a.sim, a.rapor)
     print(f"\nRapor: {a.rapor}")
@@ -121,6 +126,16 @@ def iy_gol_listesi(results, esik):
         print(f"  {tsi(m)} {lg['name']:<18} {r.home} - {r.away}  |  İY 0,5 Ü %{p * 100:.0f}"
               f" (adil oran {1 / p:.2f})  İY 1,5 Ü %{r.ht_over15 * 100:.0f}"
               f"  (xG {r.xg_home:.2f}-{r.xg_away:.2f}){'  düşük güven' if low else ''}")
+
+
+def ust25_listesi(results, esik):
+    """2,5 üst olasılığı doğrulamada kalibre çıktı (1.205 maç: tahmin %51,8, gerçek %52,8)."""
+    rows = sorted((r for r in results if r[2].over25 >= esik), key=lambda r: -r[2].over25)
+    print(f"\n2,5 üst olasılığı %{esik * 100:.0f} ve üstü: {len(rows)} maç")
+    for m, lg, r, low in rows:
+        print(f"  {tsi(m)} {lg['name']:<18} {r.home} - {r.away}  |  2,5 Ü %{r.over25 * 100:.0f}"
+              f" (adil oran {1 / r.over25:.2f})  KG var %{r.btts * 100:.0f}"
+              f"  (gol beklentisi {r.xg_home:.2f}-{r.xg_away:.2f}){'  düşük güven' if low else ''}")
 
 
 def iyms_listesi(results, esik):
