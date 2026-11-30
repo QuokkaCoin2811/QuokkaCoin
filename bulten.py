@@ -52,6 +52,8 @@ def main():
     ap.add_argument("--sim", type=int, default=100_000)
     ap.add_argument("--rapor", default="bulten.html")
     ap.add_argument("--veri-klasoru", default="data/ligler")
+    ap.add_argument("--iyms-esik", type=float, default=18.0,
+                    help="2/1 veya 1/2 adil oranı bu değerin altındaki maçları listele")
     ap.add_argument("--hepsi", action="store_true", help="Başlama saati geçenleri de dahil et")
     a = ap.parse_args()
 
@@ -88,6 +90,23 @@ def main():
 
     write_report(results, a.tarih, a.sim, a.rapor)
     print(f"\nRapor: {a.rapor}")
+    iyms_listesi(results, a.iyms_esik)
+
+
+def iyms_listesi(results, esik):
+    """Modelin İY/MS 2/1 veya 1/2 adil oranı (1/olasılık) eşiğin altında olan maçlar."""
+    def oran(p):
+        return 1 / p if p > 0 else float("inf")
+
+    rows = []
+    for m, lg, r, low in results:
+        o21, o12 = oran(r.htft["2/1"]), oran(r.htft["1/2"])
+        if min(o21, o12) < esik:
+            rows.append((min(o21, o12), m, lg, r, o21, o12, low))
+    print(f"\nİY/MS 2/1 veya 1/2 adil oranı {esik:.2f} altında: {len(rows)} maç")
+    for _, m, lg, r, o21, o12, low in sorted(rows, key=lambda x: x[0]):
+        print(f"  {tsi(m)} {lg['name']:<18} {r.home} - {r.away}  |  2/1: {o21:.2f}  1/2: {o12:.2f}"
+              f"  (xG {r.xg_home:.2f}-{r.xg_away:.2f}){'  düşük güven' if low else ''}")
 
 
 def write_report(results, date, n, path):

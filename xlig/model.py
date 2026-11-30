@@ -131,13 +131,26 @@ class SimResult:
     top_scores: list[tuple[str, float]]
     mean_home: float
     mean_away: float
+    htft: dict[str, float] = field(default_factory=dict)  # İY/MS, ör. "2/1"
 
 
 def simulate(home: str, away: str, lam_h: float, lam_a: float,
-             n: int = 100_000, seed: int | None = None) -> SimResult:
+             n: int = 100_000, seed: int | None = None,
+             first_half_share: float = 0.45) -> SimResult:
+    """Goller iki devre için ayrı çekilir (ilk yarı ~%45) — İY/MS için."""
     rng = np.random.default_rng(seed)
-    gh = rng.poisson(lam_h, n)
-    ga = rng.poisson(lam_a, n)
+    f = first_half_share
+    h1, a1 = rng.poisson(lam_h * f, n), rng.poisson(lam_a * f, n)
+    gh = h1 + rng.poisson(lam_h * (1 - f), n)
+    ga = a1 + rng.poisson(lam_a * (1 - f), n)
+
+    def res(x, y):
+        return np.where(x > y, 1, np.where(x == y, 0, 2))  # 1 / X(0) / 2
+
+    ht, ft = res(h1, a1), res(gh, ga)
+    lab = {1: "1", 0: "X", 2: "2"}
+    htft = {f"{lab[i]}/{lab[j]}": float(np.mean((ht == i) & (ft == j)))
+            for i in (1, 0, 2) for j in (1, 0, 2)}
 
     scores, counts = np.unique(gh * 100 + ga, return_counts=True)
     order = np.argsort(-counts)[:6]
@@ -153,4 +166,5 @@ def simulate(home: str, away: str, lam_h: float, lam_a: float,
         top_scores=top,
         mean_home=float(gh.mean()),
         mean_away=float(ga.mean()),
+        htft=htft,
     )

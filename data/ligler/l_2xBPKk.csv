@@ -1,0 +1,119 @@
+tarih,ev,deplasman,ev_gol,dep_gol,ev_xg,dep_xg
+2026-07-17,Železničar Pančevo,Radnički Niš,2,1,1.14,0.83
+2026-07-17,FK Crvena Zvezda,Mačva Šabac,5,0,4.26,0.03
+2026-07-18,Zemun,Partizan Beograd,2,2,1.40,1.60
+2026-07-18,Novi Pazar,Radnički 1923,1,0,0.70,1.36
+2026-07-19,Radnik Surdulica,Mladost Lučani,1,1,2.07,0.41
+2026-07-19,Vojvodina,OFK Beograd,4,0,2.70,0.18
+2026-07-19,Čukarički,IMT,0,1,2.02,0.93
+2026-07-25,Radnički Niš,Čukarički,0,2,1.46,1.13
+2026-07-25,OFK Beograd,Radnik Surdulica,0,0,0.69,0.50
+2026-07-25,IMT,Zemun,4,0,3.70,0.00
+2026-07-26,FK Crvena Zvezda,Vojvodina,3,1,3.67,0.96
+2026-07-26,Mladost Lučani,Novi Pazar,0,0,0.84,1.25
+2026-07-26,Mačva Šabac,Partizan Beograd,1,3,0.88,2.80
+2026-08-01,Novi Pazar,OFK Beograd,1,4,3.06,1.83
+2026-08-01,Čukarički,Radnički 1923,3,0,2.84,1.65
+2026-08-02,Zemun,Radnički Niš,0,1,0.69,2.91
+2026-08-02,Partizan Beograd,IMT,1,2,0.83,2.17
+2026-08-03,Vojvodina,Mačva Šabac,2,0,1.75,0.80
+2026-08-03,Železničar Pančevo,Mladost Lučani,0,0,1.60,0.44
+2026-08-08,FK Crvena Zvezda,Novi Pazar,2,0,2.13,1.48
+2026-08-08,Radnički 1923,Zemun,3,0,3.07,1.05
+2026-08-09,Vojvodina,Radnik Surdulica,2,1,1.55,1.81
+2026-08-09,Mačva Šabac,IMT,1,0,0.58,1.95
+2026-08-09,OFK Beograd,Železničar Pančevo,2,2,1.32,1.00
+2026-08-09,Mladost Lučani,Čukarički,2,2,1.52,0.45
+2026-08-15,Radnik Surdulica,Mačva Šabac,2,1,0.92,1.11
+2026-08-15,Čukarički,OFK Beograd,2,0,1.64,0.48
+2026-08-16,IMT,Radnički Niš,0,0,2.47,0.49
+2026-08-16,Partizan Beograd,Radnički 1923,0,1,2.72,0.65
+2026-08-16,Zemun,Mladost Lučani,0,1,1.09,0.80
+2026-08-17,Novi Pazar,Vojvodina,2,0,2.48,3.09
+2026-08-22,Mačva Šabac,Radnički Niš,1,0,0.94,1.23
+2026-08-22,Radnički 1923,IMT,2,1,1.83,0.28
+2026-08-22,OFK Beograd,Zemun,1,0,2.33,0.17
+2026-08-23,Radnik Surdulica,Novi Pazar,1,0,0.78,1.02
+2026-08-23,FK Crvena Zvezda,Čukarički,4,0,3.54,1.05
+2026-08-23,Vojvodina,Železničar Pančevo,1,0,2.11,0.19
+2026-08-23,Mladost Lučani,Partizan Beograd,3,1,1.00,1.12
+2026-08-29,Železničar Pančevo,Radnik Surdulica,5,1,5.15,0.35
+2026-08-29,Radnički Niš,Radnički 1923,1,1,0.84,0.52
+2026-08-29,Čukarički,Vojvodina,0,5,1.07,2.45
+2026-08-29,Novi Pazar,Mačva Šabac,1,1,2.21,0.94
+2026-08-30,Zemun,FK Crvena Zvezda,0,2,1.00,2.39
+2026-08-30,IMT,Mladost Lučani,2,0,0.78,0.10
+2026-08-31,Partizan Beograd,OFK Beograd,3,1,2.96,2.07
+2026-09-04,Novi Pazar,Železničar Pančevo,2,0,1.11,0.50
+2026-09-05,Radnik Surdulica,Čukarički,3,1,2.06,2.21
+2026-09-05,Mačva Šabac,Radnički 1923,0,0,0.36,2.48
+2026-09-05,Mladost Lučani,Radnički Niš,1,0,1.16,1.68
+2026-09-06,FK Crvena Zvezda,Partizan Beograd,2,1,3.28,0.95
+2026-09-06,Vojvodina,Zemun,2,1,5.80,0.97
+2026-09-07,OFK Beograd,IMT,1,1,0.92,2.62
+2026-09-10,Radnik Surdulica,FK Crvena Zvezda,0,0,0.13,1.19
+2026-09-11,Železničar Pančevo,Mačva Šabac,2,0,4.11,0.12
+2026-09-12,Čukarički,Novi Pazar,1,1,0.72,0.29
+2026-09-12,Radnički 1923,Mladost Lučani,5,0,3.25,0.27
+2026-09-13,Radnički Niš,OFK Beograd,3,1,1.54,1.10
+2026-09-13,Partizan Beograd,Vojvodina,2,3,1.82,1.23
+2026-09-13,IMT,FK Crvena Zvezda,0,1,0.28,0.75
+2026-09-14,Zemun,Radnik Surdulica,1,1,0.26,1.50
+2026-09-17,Železničar Pančevo,FK Crvena Zvezda,1,2,0.92,0.55
+2026-09-19,Vojvodina,IMT,1,1,0.86,0.96
+2026-09-19,Novi Pazar,Zemun,2,2,2.43,0.52
+2026-09-19,Radnik Surdulica,Partizan Beograd,4,4,2.32,1.77
+2026-09-19,OFK Beograd,Radnički 1923,3,5,2.00,1.70
+2026-09-20,Mačva Šabac,Mladost Lučani,1,2,1.50,1.02
+2026-09-20,FK Crvena Zvezda,Radnički Niš,3,0,3.04,0.41
+2026-09-20,Železničar Pančevo,Čukarički,2,1,1.89,0.34
+2026-10-10,IMT,Radnik Surdulica,1,0,1.23,0.94
+2026-10-10,Čukarički,Mačva Šabac,2,2,1.00,0.78
+2026-10-10,Radnički 1923,FK Crvena Zvezda,0,3,1.14,1.97
+2026-10-11,Radnički Niš,Vojvodina,1,4,1.15,2.33
+2026-10-11,Partizan Beograd,Novi Pazar,1,0,0.37,1.55
+2026-10-11,Zemun,Železničar Pančevo,0,3,0.79,3.02
+2026-10-12,Mladost Lučani,OFK Beograd,0,0,0.31,0.61
+2026-10-16,Radnik Surdulica,Radnički Niš,3,0,2.60,0.18
+2026-10-17,Čukarički,Zemun,3,0,2.28,0.50
+2026-10-17,Vojvodina,Radnički 1923,2,0,1.63,0.44
+2026-10-17,Mačva Šabac,OFK Beograd,1,1,1.08,1.03
+2026-10-18,Novi Pazar,IMT,1,2,0.89,0.98
+2026-10-18,FK Crvena Zvezda,Mladost Lučani,5,1,5.81,0.46
+2026-10-18,Železničar Pančevo,Partizan Beograd,1,0,0.72,0.47
+2026-10-23,Zemun,Mačva Šabac,1,0,0.37,0.45
+2026-10-23,IMT,Železničar Pančevo,0,1,0.58,0.87
+2026-10-23,Radnički Niš,Novi Pazar,0,2,1.16,0.85
+2026-10-23,Radnički 1923,Radnik Surdulica,1,0,1.87,0.74
+2026-10-24,Partizan Beograd,Čukarički,0,2,1.91,1.61
+2026-10-24,Mladost Lučani,Vojvodina,1,1,0.99,2.09
+2026-10-25,OFK Beograd,FK Crvena Zvezda,0,1,0.59,1.23
+2026-10-28,Radnički 1923,Železničar Pančevo,1,2,2.04,2.86
+2026-10-28,Radnički Niš,Partizan Beograd,2,3,0.58,2.21
+2026-10-31,Mačva Šabac,FK Crvena Zvezda,2,4,0.81,2.28
+2026-11-01,IMT,Čukarički,0,0,0.73,0.99
+2026-11-01,OFK Beograd,Vojvodina,0,2,0.75,1.77
+2026-11-01,Radnički 1923,Novi Pazar,2,0,1.53,1.17
+2026-11-01,Partizan Beograd,Zemun,3,0,2.43,0.71
+2026-11-02,Mladost Lučani,Radnik Surdulica,0,1,0.70,0.87
+2026-11-07,Zemun,IMT,1,1,0.49,1.20
+2026-11-07,Čukarički,Radnički Niš,2,1,1.03,0.39
+2026-11-07,Železničar Pančevo,Radnički 1923,3,1,4.69,0.88
+2026-11-08,Radnik Surdulica,OFK Beograd,2,1,1.26,0.79
+2026-11-08,Novi Pazar,Mladost Lučani,2,0,2.28,1.07
+2026-11-08,Partizan Beograd,Mačva Šabac,1,2,0.99,1.51
+2026-11-08,Vojvodina,FK Crvena Zvezda,0,1,0.59,1.89
+2026-11-21,Radnički Niš,Zemun,1,0,1.44,0.54
+2026-11-21,FK Crvena Zvezda,Radnik Surdulica,2,0,2.48,0.55
+2026-11-21,Mladost Lučani,Železničar Pančevo,0,4,0.06,1.18
+2026-11-21,OFK Beograd,Novi Pazar,0,2,0.25,0.72
+2026-11-22,Radnički 1923,Čukarički,1,3,1.13,3.15
+2026-11-22,IMT,Partizan Beograd,2,1,1.79,1.38
+2026-11-22,Mačva Šabac,Vojvodina,1,5,1.09,1.96
+2026-11-25,Radnički Niš,Železničar Pančevo,0,2,0.80,1.80
+2026-11-27,IMT,Mačva Šabac,2,1,1.68,0.56
+2026-11-28,Radnik Surdulica,Vojvodina,1,2,1.15,3.02
+2026-11-28,Čukarički,Mladost Lučani,3,1,3.11,0.83
+2026-11-28,Partizan Beograd,Radnički Niš,1,0,1.00,0.44
+2026-11-29,Novi Pazar,FK Crvena Zvezda,0,3,0.21,1.95
+2026-11-29,Železničar Pančevo,OFK Beograd,2,0,1.37,0.26
