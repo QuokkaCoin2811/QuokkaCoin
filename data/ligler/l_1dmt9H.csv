@@ -1,0 +1,298 @@
+tarih,ev,deplasman,ev_gol,dep_gol,ev_xg,dep_xg
+2026-02-21,Orense,LDU Quito,1,2,1.35,1.20
+2026-02-21,Aucas,Mushuc Runa,1,1,1.29,1.47
+2026-02-21,Barcelona,Técnico Universitario,1,0,0.99,0.24
+2026-02-22,Macará,Leones,0,0,1.04,0.12
+2026-02-22,Delfín,Deportivo Cuenca,1,0,1.49,0.48
+2026-02-22,Independiente Valle,Guayaquil City,2,0,2.77,0.40
+2026-02-24,Libertad,Manta,1,0,1.06,0.43
+2026-02-28,Técnico Universitario,Orense,1,1,0.58,1.18
+2026-02-28,Leones,Libertad,1,1,1.83,1.24
+2026-02-28,Guayaquil City,Aucas,1,1,0.35,2.72
+2026-03-01,Emelec,Delfín,1,1,0.42,0.98
+2026-03-01,LDU Quito,Macará,0,2,0.92,1.31
+2026-03-01,Mushuc Runa,Universidad Católica,0,0,0.87,0.45
+2026-03-01,Deportivo Cuenca,Barcelona,2,1,0.66,1.03
+2026-03-03,Manta,Independiente Valle,0,2,1.54,2.69
+2026-03-07,Delfín,Guayaquil City,1,0,1.11,0.82
+2026-03-07,Barcelona,Emelec,1,0,1.83,0.79
+2026-03-07,Independiente Valle,Mushuc Runa,3,1,1.33,0.20
+2026-03-08,Libertad,LDU Quito,2,1,1.42,1.30
+2026-03-08,Aucas,Deportivo Cuenca,0,1,1.09,0.33
+2026-03-08,Macará,Técnico Universitario,1,1,0.56,0.56
+2026-03-08,Universidad Católica,Leones,3,0,2.66,0.24
+2026-03-10,Orense,Manta,1,1,0.90,2.19
+2026-03-13,Técnico Universitario,Libertad,2,1,2.16,0.98
+2026-03-14,Deportivo Cuenca,Leones,1,1,1.57,0.63
+2026-03-14,Independiente Valle,Aucas,2,2,1.63,1.33
+2026-03-14,Delfín,Manta,0,1,1.20,0.09
+2026-03-15,LDU Quito,Universidad Católica,1,1,0.81,1.25
+2026-03-15,Mushuc Runa,Macará,0,0,0.73,1.09
+2026-03-15,Emelec,Orense,2,1,1.05,0.30
+2026-03-15,Guayaquil City,Barcelona,0,0,1.98,1.22
+2026-03-17,Universidad Católica,Deportivo Cuenca,1,0,1.57,0.78
+2026-03-18,Leones,LDU Quito,0,2,0.97,3.12
+2026-03-18,Macará,Delfín,1,0,2.60,0.39
+2026-03-18,Manta,Guayaquil City,0,1,0.52,0.54
+2026-03-19,Libertad,Barcelona,0,0,0.60,0.74
+2026-03-19,Aucas,Técnico Universitario,0,1,0.46,0.25
+2026-03-19,Orense,Mushuc Runa,3,2,1.41,1.34
+2026-03-20,Emelec,Independiente Valle,2,0,1.26,0.50
+2026-03-21,Delfín,Libertad,0,0,3.16,0.56
+2026-03-21,Deportivo Cuenca,Macará,1,1,1.11,1.21
+2026-03-22,LDU Quito,Manta,1,0,0.94,0.15
+2026-03-22,Técnico Universitario,Independiente Valle,1,2,0.88,2.20
+2026-03-22,Barcelona,Universidad Católica,1,1,1.32,1.06
+2026-03-22,Mushuc Runa,Emelec,2,0,2.11,0.65
+2026-03-23,Guayaquil City,Leones,0,0,1.04,0.23
+2026-03-24,Aucas,Orense,3,2,1.99,1.18
+2026-04-04,LDU Quito,Barcelona,0,2,1.30,0.85
+2026-04-04,Independiente Valle,Orense,2,0,1.47,0.11
+2026-04-04,Universidad Católica,Guayaquil City,4,1,1.53,0.31
+2026-04-05,Emelec,Deportivo Cuenca,0,2,0.99,2.20
+2026-04-05,Leones,Delfín,1,0,0.82,0.35
+2026-04-05,Manta,Técnico Universitario,0,2,0.75,0.71
+2026-04-05,Macará,Aucas,0,1,0.56,2.43
+2026-04-07,Libertad,Mushuc Runa,2,2,1.28,1.35
+2026-04-09,Universidad Católica,Emelec,1,1,1.57,0.76
+2026-04-11,Barcelona,Leones,2,1,3.08,0.41
+2026-04-11,Delfín,LDU Quito,1,0,1.21,0.36
+2026-04-11,Mushuc Runa,Manta,1,0,1.13,0.73
+2026-04-12,Orense,Libertad,2,1,1.37,0.57
+2026-04-12,Técnico Universitario,Universidad Católica,0,2,1.65,1.24
+2026-04-12,Deportivo Cuenca,Independiente Valle,2,3,1.86,3.93
+2026-04-12,Guayaquil City,Macará,2,1,0.47,0.92
+2026-04-12,Aucas,Emelec,2,0,1.53,0.32
+2026-04-17,Leones,Aucas,0,1,0.32,0.42
+2026-04-18,Emelec,Guayaquil City,1,3,2.74,2.02
+2026-04-18,Mushuc Runa,Técnico Universitario,1,0,0.29,0.60
+2026-04-18,Universidad Católica,Libertad,2,0,2.40,0.51
+2026-04-19,Orense,Delfín,0,0,0.46,0.15
+2026-04-19,Manta,Deportivo Cuenca,0,1,1.09,0.63
+2026-04-19,Independiente Valle,LDU Quito,0,2,1.69,1.10
+2026-04-19,Macará,Barcelona,3,1,1.73,0.79
+2026-04-21,Libertad,Guayaquil City,0,1,0.47,1.84
+2026-04-22,Técnico Universitario,Emelec,0,1,0.64,1.45
+2026-04-22,Leones,Manta,3,0,1.86,0.94
+2026-04-22,Delfín,Independiente Valle,0,1,0.33,1.09
+2026-04-22,Deportivo Cuenca,Orense,1,3,1.73,1.75
+2026-04-22,Barcelona,Mushuc Runa,2,1,1.38,0.38
+2026-04-23,LDU Quito,Aucas,0,0,0.40,1.73
+2026-04-24,Universidad Católica,Macará,4,0,3.37,0.35
+2026-04-25,Mushuc Runa,Deportivo Cuenca,4,1,1.79,1.24
+2026-04-25,Independiente Valle,Leones,2,1,2.52,0.61
+2026-04-25,Emelec,LDU Quito,1,0,1.17,1.00
+2026-04-26,Macará,Libertad,3,0,1.63,0.83
+2026-04-26,Guayaquil City,Técnico Universitario,1,0,0.83,1.17
+2026-04-26,Orense,Barcelona,1,1,1.42,0.91
+2026-04-27,Manta,Universidad Católica,1,0,1.08,0.63
+2026-04-28,Aucas,Delfín,1,0,0.60,0.19
+2026-05-01,Universidad Católica,Independiente Valle,2,3,1.44,0.49
+2026-05-02,Libertad,Aucas,3,2,0.43,1.55
+2026-05-02,Deportivo Cuenca,Técnico Universitario,2,1,1.46,1.46
+2026-05-02,LDU Quito,Guayaquil City,1,0,3.31,0.59
+2026-05-03,Barcelona,Manta,1,1,1.55,1.06
+2026-05-03,Macará,Orense,1,2,1.51,0.81
+2026-05-03,Delfín,Mushuc Runa,1,0,1.66,0.49
+2026-05-03,Leones,Emelec,2,0,2.35,1.00
+2026-05-09,Orense,Leones,2,0,3.27,0.16
+2026-05-09,Técnico Universitario,Delfín,4,0,1.73,0.55
+2026-05-09,Guayaquil City,Deportivo Cuenca,0,1,0.85,0.50
+2026-05-09,Aucas,Universidad Católica,2,1,0.74,0.19
+2026-05-10,Independiente Valle,Barcelona,1,0,1.03,0.31
+2026-05-10,Emelec,Libertad,1,1,1.78,0.53
+2026-05-10,Manta,Macará,0,1,0.70,0.52
+2026-05-12,Mushuc Runa,LDU Quito,1,3,1.76,2.54
+2026-05-15,LDU Quito,Técnico Universitario,2,1,2.20,0.99
+2026-05-16,Libertad,Deportivo Cuenca,0,1,0.68,0.90
+2026-05-16,Macará,Independiente Valle,0,3,1.41,2.05
+2026-05-16,Universidad Católica,Delfín,2,2,1.58,1.36
+2026-05-17,Barcelona,Aucas,3,0,2.64,0.54
+2026-05-17,Leones,Mushuc Runa,3,1,2.30,0.74
+2026-05-17,Manta,Emelec,0,0,0.89,0.78
+2026-05-19,Guayaquil City,Orense,0,1,0.62,0.34
+2026-05-23,Independiente Valle,Libertad,2,3,3.29,1.65
+2026-05-23,Mushuc Runa,Guayaquil City,2,2,2.14,0.30
+2026-05-23,Orense,Universidad Católica,1,2,2.34,1.61
+2026-05-24,Deportivo Cuenca,LDU Quito,1,1,2.54,0.51
+2026-05-24,Técnico Universitario,Leones,2,1,3.58,0.65
+2026-05-24,Emelec,Macará,2,0,0.94,0.74
+2026-05-24,Delfín,Barcelona,1,2,1.08,0.74
+2026-05-26,Aucas,Manta,3,1,1.93,0.28
+2026-05-30,Manta,Libertad,2,1,3.19,1.02
+2026-05-31,Deportivo Cuenca,Delfín,1,0,1.09,0.48
+2026-05-31,Mushuc Runa,Aucas,0,0,1.18,0.55
+2026-05-31,Guayaquil City,Independiente Valle,2,4,1.14,3.22
+2026-05-31,Emelec,Universidad Católica,1,0,0.94,0.78
+2026-06-01,Leones,Macará,1,1,0.74,0.74
+2026-06-02,Técnico Universitario,Barcelona,1,0,0.35,1.27
+2026-07-01,LDU Quito,Orense,3,0,1.64,0.16
+2026-07-04,Independiente Valle,Manta,4,0,4.68,0.07
+2026-07-04,Libertad,Leones,1,3,0.35,2.87
+2026-07-05,Barcelona,Deportivo Cuenca,2,0,1.61,1.14
+2026-07-05,Macará,LDU Quito,1,0,1.24,0.90
+2026-07-05,Delfín,Emelec,1,1,1.35,1.50
+2026-07-06,Universidad Católica,Mushuc Runa,2,3,1.86,2.56
+2026-07-07,Orense,Técnico Universitario,1,2,2.14,0.71
+2026-07-08,Aucas,Guayaquil City,1,0,1.61,0.49
+2026-07-10,Leones,Universidad Católica,1,0,0.65,2.17
+2026-07-11,Técnico Universitario,Macará,0,2,1.02,1.62
+2026-07-11,Manta,Orense,0,0,1.23,0.58
+2026-07-11,Mushuc Runa,Independiente Valle,1,4,1.37,3.03
+2026-07-11,Guayaquil City,Delfín,2,1,1.66,1.19
+2026-07-12,LDU Quito,Libertad,0,0,1.98,0.30
+2026-07-12,Deportivo Cuenca,Aucas,0,1,0.45,2.01
+2026-07-13,Emelec,Barcelona,0,0,2.06,0.33
+2026-07-14,Macará,Mushuc Runa,2,1,1.37,1.45
+2026-07-15,Manta,Delfín,0,1,0.66,0.83
+2026-07-15,Libertad,Técnico Universitario,1,0,1.13,0.37
+2026-07-15,Leones,Deportivo Cuenca,1,1,1.16,0.89
+2026-07-15,Universidad Católica,LDU Quito,1,0,0.68,0.88
+2026-07-16,Barcelona,Guayaquil City,1,1,1.40,0.39
+2026-07-16,Aucas,Independiente Valle,0,3,0.44,2.56
+2026-07-17,Orense,Emelec,0,2,0.34,1.23
+2026-07-18,Delfín,Macará,2,1,1.27,0.38
+2026-07-18,Deportivo Cuenca,Universidad Católica,0,2,0.97,1.49
+2026-07-18,LDU Quito,Leones,0,1,0.88,1.64
+2026-07-19,Barcelona,Libertad,1,0,1.81,1.32
+2026-07-19,Técnico Universitario,Aucas,0,1,0.46,1.17
+2026-07-19,Guayaquil City,Manta,1,0,1.18,0.29
+2026-07-20,Independiente Valle,Emelec,6,1,3.82,0.49
+2026-07-20,Mushuc Runa,Orense,2,1,2.13,0.63
+2026-07-21,Libertad,Delfín,1,0,0.95,1.90
+2026-07-22,Universidad Católica,Barcelona,2,1,2.37,0.54
+2026-07-22,Macará,Deportivo Cuenca,3,0,2.35,0.97
+2026-07-22,Independiente Valle,Técnico Universitario,3,0,1.63,0.63
+2026-07-23,Manta,LDU Quito,1,1,1.62,1.28
+2026-07-23,Leones,Guayaquil City,1,1,2.60,1.18
+2026-07-23,Orense,Aucas,2,1,1.23,1.27
+2026-07-24,Emelec,Mushuc Runa,1,1,1.45,1.06
+2026-07-26,Técnico Universitario,Manta,1,0,1.13,0.33
+2026-07-26,Aucas,Macará,1,4,0.97,2.79
+2026-07-26,Delfín,Leones,0,1,2.08,0.72
+2026-07-26,Orense,Independiente Valle,2,3,1.44,1.73
+2026-07-27,Barcelona,LDU Quito,0,1,1.88,1.67
+2026-07-27,Mushuc Runa,Libertad,0,2,1.74,1.08
+2026-07-27,Guayaquil City,Universidad Católica,0,0,0.86,0.42
+2026-07-28,Deportivo Cuenca,Emelec,2,1,1.27,0.46
+2026-08-01,Libertad,Orense,3,0,2.08,0.71
+2026-08-01,Manta,Mushuc Runa,1,2,1.45,1.85
+2026-08-01,Universidad Católica,Técnico Universitario,5,0,2.13,0.72
+2026-08-02,Emelec,Aucas,0,2,0.65,0.75
+2026-08-02,Independiente Valle,Deportivo Cuenca,1,0,1.63,0.05
+2026-08-02,Macará,Guayaquil City,2,1,2.53,0.86
+2026-08-02,Leones,Barcelona,1,1,1.16,0.53
+2026-08-04,LDU Quito,Delfín,2,1,3.06,0.57
+2026-08-08,LDU Quito,Independiente Valle,0,2,0.47,0.70
+2026-08-08,Aucas,Leones,3,0,2.14,0.52
+2026-08-09,Barcelona,Macará,1,2,1.22,1.39
+2026-08-09,Delfín,Orense,1,1,0.91,0.85
+2026-08-10,Guayaquil City,Emelec,0,0,0.37,0.75
+2026-08-10,Técnico Universitario,Mushuc Runa,0,3,0.45,2.50
+2026-08-10,Libertad,Universidad Católica,2,1,1.45,1.36
+2026-08-11,Deportivo Cuenca,Manta,1,2,3.15,0.26
+2026-08-15,Independiente Valle,Delfín,3,2,2.93,1.19
+2026-08-15,Manta,Leones,0,2,1.81,1.18
+2026-08-15,Guayaquil City,Libertad,2,2,1.63,1.36
+2026-08-16,Mushuc Runa,Barcelona,0,0,0.73,0.69
+2026-08-16,Orense,Deportivo Cuenca,2,0,1.35,0.73
+2026-08-16,Emelec,Técnico Universitario,2,1,2.83,1.32
+2026-08-17,Aucas,LDU Quito,0,1,1.10,0.38
+2026-08-18,Macará,Universidad Católica,1,1,0.70,2.57
+2026-08-22,Deportivo Cuenca,Mushuc Runa,0,0,0.38,0.48
+2026-08-22,Leones,Independiente Valle,2,3,1.91,2.69
+2026-08-22,Universidad Católica,Manta,5,1,4.03,0.27
+2026-08-22,Técnico Universitario,Guayaquil City,2,3,2.80,0.99
+2026-08-23,Barcelona,Orense,3,0,3.73,1.51
+2026-08-23,Delfín,Aucas,0,1,0.86,0.27
+2026-08-24,LDU Quito,Emelec,2,0,2.45,0.69
+2026-08-25,Libertad,Macará,1,0,2.01,0.53
+2026-08-28,Mushuc Runa,Delfín,1,0,0.69,0.40
+2026-08-29,Técnico Universitario,Deportivo Cuenca,3,1,1.03,1.39
+2026-08-29,Independiente Valle,Universidad Católica,2,2,1.71,1.89
+2026-08-29,Guayaquil City,LDU Quito,2,1,1.32,1.78
+2026-08-30,Manta,Barcelona,2,0,1.49,0.84
+2026-08-30,Aucas,Libertad,1,0,1.17,0.25
+2026-08-30,Orense,Macará,1,2,1.55,2.45
+2026-08-30,Emelec,Leones,2,1,1.28,0.61
+2026-09-01,Delfín,Técnico Universitario,1,0,1.67,0.70
+2026-09-02,LDU Quito,Mushuc Runa,0,0,0.24,0.71
+2026-09-02,Macará,Manta,4,3,2.47,2.69
+2026-09-02,Deportivo Cuenca,Guayaquil City,1,0,1.67,0.13
+2026-09-03,Barcelona,Independiente Valle,2,1,1.77,1.03
+2026-09-03,Universidad Católica,Aucas,1,1,1.81,0.57
+2026-09-03,Leones,Orense,1,0,1.88,0.09
+2026-09-04,Libertad,Emelec,1,1,1.99,0.64
+2026-09-05,Técnico Universitario,LDU Quito,1,3,0.37,1.49
+2026-09-05,Independiente Valle,Macará,3,1,2.65,0.66
+2026-09-06,Delfín,Universidad Católica,0,1,0.76,1.64
+2026-09-07,Deportivo Cuenca,Libertad,0,1,2.09,0.47
+2026-09-07,Aucas,Barcelona,1,1,1.46,1.21
+2026-09-08,Mushuc Runa,Leones,1,1,1.29,1.08
+2026-09-08,Emelec,Manta,1,0,1.80,0.55
+2026-09-08,Orense,Guayaquil City,4,3,2.58,1.74
+2026-09-12,Manta,Aucas,0,0,0.72,0.26
+2026-09-12,Guayaquil City,Mushuc Runa,3,1,1.35,0.60
+2026-09-13,LDU Quito,Deportivo Cuenca,1,1,1.99,0.40
+2026-09-13,Leones,Técnico Universitario,0,1,0.91,0.84
+2026-09-13,Macará,Emelec,1,0,1.13,0.99
+2026-09-13,Barcelona,Delfín,1,1,0.62,1.00
+2026-09-13,Libertad,Independiente Valle,2,3,1.42,1.75
+2026-09-15,Universidad Católica,Orense,2,1,0.97,0.15
+2026-09-19,Aucas,Macará,1,2,1.56,0.47
+2026-09-19,Guayaquil City,Leones,1,1,1.32,1.45
+2026-09-20,Emelec,Libertad,1,2,1.67,0.49
+2026-09-20,Técnico Universitario,Delfín,1,1,0.71,1.36
+2026-09-20,Deportivo Cuenca,Mushuc Runa,1,1,1.59,0.74
+2026-09-20,LDU Quito,Universidad Católica,2,1,1.81,1.24
+2026-09-21,Manta,Orense,2,1,2.03,1.65
+2026-10-09,Libertad,Leones,3,0,2.19,0.97
+2026-10-09,Delfín,Mushuc Runa,3,2,1.69,0.90
+2026-10-10,Independiente Valle,Aucas,2,1,0.43,0.79
+2026-10-10,Manta,Técnico Universitario,1,0,0.74,1.03
+2026-10-10,Guayaquil City,Emelec,3,2,2.38,1.51
+2026-10-11,Universidad Católica,Macará,0,1,1.12,0.28
+2026-10-11,Orense,Deportivo Cuenca,0,0,0.88,0.18
+2026-10-16,Deportivo Cuenca,Técnico Universitario,2,1,1.50,0.80
+2026-10-17,Libertad,Guayaquil City,4,0,1.82,0.72
+2026-10-17,Macará,Independiente Valle,1,0,0.94,1.25
+2026-10-17,Aucas,LDU Quito,1,1,1.07,1.93
+2026-10-18,Delfín,Manta,4,2,2.27,1.50
+2026-10-18,Leones,Emelec,1,3,0.45,1.70
+2026-10-18,Barcelona,Universidad Católica,1,1,0.00,0.12
+2026-10-19,Mushuc Runa,Orense,1,1,1.44,0.72
+2026-10-23,Independiente Valle,Universidad Católica,0,0,0.79,0.35
+2026-10-24,Manta,Deportivo Cuenca,0,2,1.73,0.70
+2026-10-24,Orense,Delfín,4,0,0.56,0.33
+2026-10-24,LDU Quito,Macará,1,2,1.29,1.08
+2026-10-25,Leones,Libertad,4,1,2.20,1.79
+2026-10-25,Emelec,Guayaquil City,0,1,2.43,1.36
+2026-10-25,Aucas,Barcelona,0,4,0.69,0.97
+2026-10-26,Técnico Universitario,Mushuc Runa,3,0,2.34,0.65
+2026-10-31,Delfín,Deportivo Cuenca,3,1,1.88,0.47
+2026-10-31,Emelec,Leones,0,2,1.02,1.05
+2026-10-31,Macará,Barcelona,3,0,2.24,0.37
+2026-11-01,Universidad Católica,Aucas,1,2,0.47,0.80
+2026-11-01,Independiente Valle,LDU Quito,2,0,1.03,0.50
+2026-11-01,Guayaquil City,Libertad,0,0,0.61,0.43
+2026-11-02,Orense,Técnico Universitario,1,1,0.94,0.55
+2026-11-03,Mushuc Runa,Manta,2,3,2.63,1.97
+2026-11-07,Libertad,Emelec,0,1,0.68,2.26
+2026-11-07,Leones,Guayaquil City,1,1,1.52,0.57
+2026-11-08,Macará,Universidad Católica,2,2,0.89,1.52
+2026-11-08,Deportivo Cuenca,Orense,2,0,0.81,0.89
+2026-11-08,Aucas,Independiente Valle,2,4,0.70,0.92
+2026-11-08,Barcelona,LDU Quito,1,1,0.11,1.15
+2026-11-09,Mushuc Runa,Delfín,2,1,1.74,0.23
+2026-11-09,Técnico Universitario,Manta,1,2,0.41,1.33
+2026-11-20,Independiente Valle,Macará,0,1,2.35,0.62
+2026-11-21,Técnico Universitario,Deportivo Cuenca,2,0,0.58,0.56
+2026-11-21,Universidad Católica,Barcelona,0,1,0.82,0.22
+2026-11-22,Manta,Delfín,2,2,1.62,1.84
+2026-11-22,Orense,Mushuc Runa,2,3,1.89,0.74
+2026-11-26,Barcelona,Independiente Valle,1,1,1.22,0.70
+2026-11-27,Delfín,Orense,0,3,1.74,1.44
+2026-11-27,Deportivo Cuenca,Manta,3,0,2.16,0.51
+2026-11-28,Universidad Católica,Independiente Valle,1,1,1.26,0.91
+2026-11-28,Macará,LDU Quito,0,2,1.10,0.61
+2026-11-28,Barcelona,Aucas,1,3,1.41,1.79
