@@ -54,7 +54,8 @@ def load_matches(path: str) -> list[Match]:
 @dataclass
 class RatingModel:
     learning_rate: float = 0.10   # her maçta notun ne kadar değişeceği
-    goal_weight: float = 0.0      # 0 = sadece xG, 1 = sadece gerçek gol
+    goal_weight: float = 0.2      # 0 = sadece xG, 1 = sadece gerçek gol (backtest: 0.2 en iyi)
+    league_rate: float = 0.2      # lig ortalaması / ev avantajı öğrenme hızı (notlara göre oran)
     mu: float = math.log(1.30)    # lig ortalaması (deplasman gol beklentisi)
     home_adv: float = math.log(1.15)
     attack: dict[str, float] = field(default_factory=dict)
@@ -90,8 +91,8 @@ class RatingModel:
         self.defense[m.home] -= lr * err_a
 
         # Lig seviyesi parametreler daha yavaş öğrenir
-        self.mu += lr * 0.05 * (err_h + err_a) / 2
-        self.home_adv += lr * 0.05 * (err_h - err_a) / 2
+        self.mu += lr * self.league_rate * (err_h + err_a) / 2
+        self.home_adv += lr * self.league_rate * (err_h - err_a) / 2
 
         # Notları ortalama 0'da tut (seviye μ'de kalsın)
         for d in (self.attack, self.defense):
@@ -134,37 +135,68 @@ class SimResult:
     htft: dict[str, float] = field(default_factory=dict)  # İY/MS, ör. "2/1"
 
 
+def dc_tau(gh, ga, lam_h, lam_a, rho):
+    """Dixon-Coles düzeltmesi: düşük skorlu sonuçları (0-0, 1-0, 0-1, 1-1) yeniden
+    ağırlıklar. rho < 0 olunca 0-0 ve 1-1 (beraberlik) olasılığı artar."""
+    gh, ga = np.asarray(gh), np.asarray(ga)
+    t = np.ones(np.broadcast(gh, ga).shape)
+    t = np.where((gh == 0) & (ga == 0), 1 - lam_h * lam_a * rho, t)
+    t = np.where((gh == 0) & (ga == 1), 1 + lam_h * rho, t)
+    t = np.where((gh == 1) & (ga == 0), 1 + lam_a * rho, t)
+    t = np.where((gh == 1) & (ga == 1), 1 - rho, t)
+    return np.clip(t, 0, None)
+
+
+def score_matrix(lam_h: float, lam_a: float, rho: float = 0.0, max_goals: int = 10) -> np.ndarray:
+    """M[i][j] = ev i, deplasman j gol atar olasılığı (Dixon-Coles düzeltmeli)."""
+    k = np.arange(max_goals + 1)
+    fact = np.array([math.factorial(int(x)) for x in k], dtype=float)
+    ph = np.exp(-lam_h) * lam_h ** k / fact
+    pa = np.exp(-lam_a) * lam_a ** k / fact
+    M = np.outer(ph, pa) * dc_tau(k[:, None], k[None, :], lam_h, lam_a, rho)
+    return M / M.sum()
+
+
 def simulate(home: str, away: str, lam_h: float, lam_a: float,
              n: int = 100_000, seed: int | None = None,
-             first_half_share: float = 0.45) -> SimResult:
-    """Goller iki devre için ayrı çekilir (ilk yarı ~%45) — İY/MS için."""
+             first_half_share: float = 0.45, rho: float = 0.0) -> SimResult:
+    """Goller iki devre için ayrı çekilir (ilk yarı ~%45) — İY/MS için.
+    rho != 0 ise her simülasyon maç sonu skoruna göre Dixon-Coles ağırlığı alır."""
     rng = np.random.default_rng(seed)
     f = first_half_share
     h1, a1 = rng.poisson(lam_h * f, n), rng.poisson(lam_a * f, n)
     gh = h1 + rng.poisson(lam_h * (1 - f), n)
     ga = a1 + rng.poisson(lam_a * (1 - f), n)
 
+    w = dc_tau(gh, ga, lam_h, lam_a, rho) if rho else np.ones(n)
+    w = w / w.sum()
+
+    def P(mask):
+        return float(np.sum(w[mask]))
+
     def res(x, y):
         return np.where(x > y, 1, np.where(x == y, 0, 2))  # 1 / X(0) / 2
 
     ht, ft = res(h1, a1), res(gh, ga)
     lab = {1: "1", 0: "X", 2: "2"}
-    htft = {f"{lab[i]}/{lab[j]}": float(np.mean((ht == i) & (ft == j)))
+    htft = {f"{lab[i]}/{lab[j]}": P((ht == i) & (ft == j))
             for i in (1, 0, 2) for j in (1, 0, 2)}
 
-    scores, counts = np.unique(gh * 100 + ga, return_counts=True)
-    order = np.argsort(-counts)[:6]
-    top = [(f"{s // 100}-{s % 100}", c / n) for s, c in zip(scores[order], counts[order])]
+    codes = gh * 100 + ga
+    scores, inv = np.unique(codes, return_inverse=True)
+    probs = np.bincount(inv, weights=w)
+    order = np.argsort(-probs)[:6]
+    top = [(f"{s // 100}-{s % 100}", float(p)) for s, p in zip(scores[order], probs[order])]
 
     return SimResult(
         home=home, away=away, xg_home=lam_h, xg_away=lam_a, n=n,
-        p_home=float(np.mean(gh > ga)),
-        p_draw=float(np.mean(gh == ga)),
-        p_away=float(np.mean(gh < ga)),
-        over25=float(np.mean(gh + ga > 2)),
-        btts=float(np.mean((gh > 0) & (ga > 0))),
+        p_home=P(gh > ga),
+        p_draw=P(gh == ga),
+        p_away=P(gh < ga),
+        over25=P(gh + ga > 2),
+        btts=P((gh > 0) & (ga > 0)),
         top_scores=top,
-        mean_home=float(gh.mean()),
-        mean_away=float(ga.mean()),
+        mean_home=float(np.sum(w * gh)),
+        mean_away=float(np.sum(w * ga)),
         htft=htft,
     )

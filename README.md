@@ -40,3 +40,20 @@ hafta,ev,deplasman,ev_gol,dep_gol,ev_xg,dep_xg
 > ⚠️ Repodaki `data/maclar.csv` **sentetik örnek veridir** (`data/ornek_veri_uret.py`
 > ile üretildi), gerçek sonuçlar değildir. Gerçek analiz için kendi xG verinle değiştir
 > (FBref, Sofascore, FotMob vb.).
+
+## Geriye dönük test
+```bash
+python -m xlig.backtest          # mevcut ayarların skoru
+python -m xlig.backtest --ara    # parametre araması
+```
+Her maç yalnızca kendinden önceki maçlarla tahmin edilir. Ayarlar 15 Ekim 2026 öncesi
+maçlarda seçildi, sonrası (1.205 maç) doğrulama için ayrıldı.
+
+| | Logloss | Brier | Favori isabeti |
+|---|---|---|---|
+| Eski ayarlar (doğrulama) | 0,9949 | 0,5935 | %51,0 |
+| Yeni ayarlar (doğrulama) | 0,9903 | 0,5900 | %52,1 |
+
+Yeni varsayılanlar: `goal_weight=0.2` (gerçek skora %20 ağırlık), `league_rate=0.2`.
+Dixon-Coles beraberlik düzeltmesi (`rho`) eklendi ama test edildiğinde iyileştirme
+sağlamadı (model beraberliği zaten ortalamada doğru tahmin ediyor), bu yüzden varsayılanı 0.

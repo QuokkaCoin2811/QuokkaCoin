@@ -93,7 +93,7 @@ def main():
     ap.add_argument("--hafta", type=int, help="Bu haftadan önceki maçlarla modeli eğit")
     ap.add_argument("--sim", type=int, default=100_000)
     ap.add_argument("--ogrenme", type=float, default=0.10, help="Not güncelleme hızı")
-    ap.add_argument("--gol-agirligi", type=float, default=0.0, help="0=sadece xG, 1=sadece skor")
+    ap.add_argument("--gol-agirligi", type=float, default=0.2, help="0=sadece xG, 1=sadece skor")
     ap.add_argument("--seed", type=int, default=None)
     ap.add_argument("--kart", help="HTML kart çıktısı (ör. kart.html)")
     a = ap.parse_args()
