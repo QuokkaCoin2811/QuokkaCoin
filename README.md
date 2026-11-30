@@ -52,6 +52,28 @@ python -m quokka.main --report
 
 Tüm kararlar gerekçeleriyle birlikte `data/decisions.jsonl` dosyasına, portföy ise `data/portfolio.json` dosyasına yazılır.
 
+## Oran karşılaştırma aracı (Singbet / SBOBET)
+
+`oranlar/` klasöründeki araç, önümüzdeki saatlerde başlayacak futbol maçları için Singbet ve SBOBET oranlarını [OddsPapi](https://oddspapi.io) üzerinden çeker, iki siteyi karşılaştırır ve Pinnacle'ı ölçü alarak **adil orandan yüksek** (beklenen kârı pozitif) oranları işaretler. Ek paket gerektirmez.
+
+```bash
+# .env dosyasına anahtarı ekleyin (bu dosya GitHub'a gönderilmez)
+echo "ODDSPAPI_KEY=anahtarınız" >> .env
+
+python -m oranlar                 # önümüzdeki 12 saat, iki sitede ortak maçlar
+python -m oranlar --saat 6        # önümüzdeki 6 saat
+python -m oranlar --tek-site      # tek sitede oranı olan maçları da göster
+python -m oranlar --hepsi         # ana çizgiler dışındaki tüm çizgiler
+python -m oranlar --esik 2        # yalnız beklenen kârı %2'den büyük olanları işaretle
+```
+
+Çıktıdaki kısaltmalar: **MS** maç sonucu, **İY** ilk yarı, **AH** Asya handikapı (ev sahibine göre), **A/Ü** alt/üst gol, **İY/MS** ilk yarı/maç sonucu, **BD** beklenen değer (1 birimlik bahiste ortalama kâr/zarar). Sonuçlar `data/oranlar_*.json` dosyasına da yazılır.
+
+Notlar:
+- Ücretsiz OddsPapi planı ayda 250 istek verir ve canlı (oynanan maç) oranlarını kapsamaz. Bir çalıştırma genelde 5–15 istek harcar; çıktının sonunda sayısı yazar.
+- Pinnacle'da karşılığı olmayan pazarlarda (ör. İY/MS) adil oran hesaplanamaz.
+- Hiçbir oran kazancı garanti etmez. "DEĞERLİ" işareti yalnızca oranın piyasa ortalamasına göre yüksek olduğunu gösterir.
+
 ## Maliyet
 
 Varsayılan model `claude-opus-5-5`, efor `medium`. Her aday için 5, tarayıcı için 1 çağrı yapılır. Döngü başına en fazla yaklaşık 16 çağrı eder. Saatlik çalışmada token maliyetini ilk günlerde takip edin. Model ve efor `quokka/config.py` içinden değiştirilebilir.
