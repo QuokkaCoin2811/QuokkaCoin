@@ -53,8 +53,10 @@ def load_matches(path: str) -> list[Match]:
 
 @dataclass
 class RatingModel:
-    learning_rate: float = 0.10   # her maçta notun ne kadar değişeceği
-    goal_weight: float = 0.2      # 0 = sadece xG, 1 = sadece gerçek gol (backtest: 0.2 en iyi)
+    learning_rate: float = 0.12   # her maçta notun ne kadar değişeceği
+    goal_weight: float = 0.4      # 0 = sadece xG, 1 = sadece gerçek gol (backtest: 0.4 en iyi)
+    error: str = "ratio"          # "ratio" (yansız) veya "log" (eski)
+    max_err: float = 1.0          # tek maçın etkisine üst sınır
     league_rate: float = 0.2      # lig ortalaması / ev avantajı öğrenme hızı (notlara göre oran)
     mu: float = math.log(1.30)    # lig ortalaması (deplasman gol beklentisi)
     home_adv: float = math.log(1.15)
@@ -80,9 +82,15 @@ class RatingModel:
         w = self.goal_weight
         obs_h = (1 - w) * m.home_xg + w * m.home_goals
         obs_a = (1 - w) * m.away_xg + w * m.away_goals
-        eps = 0.1  # 0 xG'de log patlamasın
-        err_h = math.log((obs_h + eps) / (lam_h + eps))
-        err_a = math.log((obs_a + eps) / (lam_a + eps))
+        if self.error == "log":
+            eps = 0.1  # 0 xG'de log patlamasın
+            err_h = math.log((obs_h + eps) / (lam_h + eps))
+            err_a = math.log((obs_a + eps) / (lam_a + eps))
+        else:
+            # Oransal hata: ortalaması ancak λ = E[xG] iken sıfırdır, yani yanlılık yok.
+            # (log hatası çarpık xG dağılımında λ'yı sistematik olarak aşağı çeker.)
+            err_h = min((obs_h - lam_h) / lam_h, self.max_err)
+            err_a = min((obs_a - lam_a) / lam_a, self.max_err)
         lr = self.learning_rate
 
         self.attack[m.home] += lr * err_h
@@ -133,6 +141,8 @@ class SimResult:
     mean_home: float
     mean_away: float
     htft: dict[str, float] = field(default_factory=dict)  # İY/MS, ör. "2/1"
+    ht_goal: float = 0.0     # ilk yarıda en az 1 gol (İY 0,5 üst)
+    ht_over15: float = 0.0   # ilk yarıda en az 2 gol
 
 
 def dc_tau(gh, ga, lam_h, lam_a, rho):
@@ -159,7 +169,7 @@ def score_matrix(lam_h: float, lam_a: float, rho: float = 0.0, max_goals: int = 
 
 def simulate(home: str, away: str, lam_h: float, lam_a: float,
              n: int = 100_000, seed: int | None = None,
-             first_half_share: float = 0.45, rho: float = 0.0) -> SimResult:
+             first_half_share: float = 0.43, rho: float = 0.0) -> SimResult:
     """Goller iki devre için ayrı çekilir (ilk yarı ~%45) — İY/MS için.
     rho != 0 ise her simülasyon maç sonu skoruna göre Dixon-Coles ağırlığı alır."""
     rng = np.random.default_rng(seed)
@@ -199,4 +209,6 @@ def simulate(home: str, away: str, lam_h: float, lam_a: float,
         mean_home=float(np.sum(w * gh)),
         mean_away=float(np.sum(w * ga)),
         htft=htft,
+        ht_goal=P(h1 + a1 > 0),
+        ht_over15=P(h1 + a1 > 1),
     )

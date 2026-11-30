@@ -52,8 +52,19 @@ maçlarda seçildi, sonrası (1.205 maç) doğrulama için ayrıldı.
 | | Logloss | Brier | Favori isabeti |
 |---|---|---|---|
 | Eski ayarlar (doğrulama) | 0,9949 | 0,5935 | %51,0 |
-| Yeni ayarlar (doğrulama) | 0,9903 | 0,5900 | %52,1 |
+| Ayar turu 1 (doğrulama) | 0,9903 | 0,5900 | %52,1 |
+| **Oransal hata + ayar (doğrulama)** | **0,9838** | **0,5854** | **%52,2** |
 
-Yeni varsayılanlar: `goal_weight=0.2` (gerçek skora %20 ağırlık), `league_rate=0.2`.
+Eski güncelleme hatayı log ölçeğinde hesaplıyordu; çarpık xG dağılımında bu, gol
+beklentisini sistematik olarak düşürüyordu (maç başı toplam tahmin 2,49, gerçek 2,82).
+Oransal hata ile tahmin 2,78'e çıktı. Varsayılanlar: `error="ratio"`, `learning_rate=0.12`,
+`goal_weight=0.4`, `max_err=1.0`, `league_rate=0.2`.
+
+### İlk yarı golü
+`python bulten.py --iy-gol 0.75` ilk yarıda gol olasılığı %75 ve üstü olan maçları listeler.
+591 maçta (gol dakikaları PitchAPI olaylarından) gollerin %43,3'ü ilk yarıda atılmış, bu
+yüzden `first_half_share=0.43`. Poisson modeli ilk yarı golünü yine ~5 puan düşük tahmin
+ettiği için gösterilen olasılığa log-odds düzeltmesi (`HT_LOGIT_SHIFT`) uygulanır.
+Ham tahmini %70 ve üstü olan maçların %78'inde ilk yarıda gol oldu (genel ortalama %74).
 Dixon-Coles beraberlik düzeltmesi (`rho`) eklendi ama test edildiğinde iyileştirme
 sağlamadı (model beraberliği zaten ortalamada doğru tahmin ediyor), bu yüzden varsayılanı 0.
