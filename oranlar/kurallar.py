@@ -1,8 +1,10 @@
-"""Beş kurallı gol bahsi süzgeci (iddaa Alt/Üst 1.5 / 2.5 / 3.5).
+"""Beş kurallı iddaa süzgeci: gol (Alt/Üst 1.5 / 2.5 / 3.5) ve maç sonucu (MS, çifte şans).
 
-1. Ana çizgi: keskin sitelerde Üst ve Alt oranının birbirine en yakın olduğu gol çizgisi.
-2. Uzaklık: iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı; ana çizgi büyükse Üst,
-   küçükse Alt oynanır.
+1. Ana çizgi: keskin sitelerde iki tarafın oranının birbirine en yakın olduğu çizgi.
+   Gol için Alt/Üst çizgisi, maç sonucu için Asya handikabı.
+2. Uzaklık: gol için iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı; ana çizgi büyükse
+   Üst, küçükse Alt oynanır. Maç sonucu için favori net olmalı: handikap en az 0,75 ise
+   MS ve çifte şans, 0,25–0,5 ise yalnız çifte şans (beraberlik riski), 0 ise maç geçilir.
 3. Yön: bahsin adil olasılığı ilk ölçümden bu yana düşmemiş olmalı (oklar ters değil).
 4. Değer: iddaa oranı × adil olasılık − 1, en az −%12 olmalı.
 5. Kupon: tekli ya da en fazla 2 maç.
@@ -31,6 +33,28 @@ def ana_cizgi(kayit: dict) -> tuple[float, float] | None:
     c = min(au, key=lambda x: abs(au[x]["Over"] - au[x]["Under"]))
     p_ust = deger._payi_cikar(au[c])["Over"]
     return c, deger._lambda(c, p_ust)
+
+
+def ah_ana_cizgi(kayit: dict) -> float | None:
+    """Bir sitenin Asya handikabı ana çizgisi (ev sahibine göre; -1.5 = ev 1.5 gol favori)."""
+    ah = {p.cizgi: k["oranlar"] for p, k in kayit.items()
+          if p.tur == "AH" and "1" in k["oranlar"] and "2" in k["oranlar"]}
+    if not ah:
+        return None
+    return min(ah, key=lambda x: abs(ah[x]["1"] - ah[x]["2"]))
+
+
+def ms_adaylari(ah: float) -> list[str]:
+    """Kural 2 (maç sonucu): favori net değilse aday yok."""
+    if ah <= -0.75:
+        return ["MS 1", "ÇŞ 1-X"]
+    if ah <= -0.25:
+        return ["ÇŞ 1-X"]
+    if ah >= 0.75:
+        return ["MS 2", "ÇŞ X-2"]
+    if ah >= 0.25:
+        return ["ÇŞ X-2"]
+    return []
 
 
 def adaylar(ana: float) -> list[str]:
@@ -86,38 +110,52 @@ class Olcumler:
         self.dosya.write_text(json.dumps(self.veri, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def mac_degerlendir(e: dict, site_kayitlari: dict, ilk: dict | None, simdi: datetime, en_az_site: int):
-    """Bir iddaa maçını beş kurala göre değerlendirir.
-
-    Dönüş: (durum, ayrıntı). durum: 'veri yok' | 'kural2' | 'kural3' | 'kural4' | 'geçti'
-    """
-    anlar = [x for x in (ana_cizgi(k) for k in site_kayitlari.values()) if x]
-    if len(anlar) < en_az_site:
-        return "veri yok", None
-    ana = median(c for c, _ in anlar)
-    gol = mean(l for _, l in anlar)
-
-    olas = [deger.site_olasiliklari(k) for k in site_kayitlari.values()]
-    p_ort = {b: mean(o[b] for o in olas if b in o) for b in olas[0]} if olas else {}
-    iddaa = deger.iddaa_oranlari(e)
-
-    gecenler, en_iyi_durum = [], "kural2"
-    for bahis in adaylar(ana):
+def _suz(aday: list[str], p_ort: dict, iddaa: dict, ilk, simdi, ek: dict):
+    """Adaylara kural 3 ve 4'ü uygular. Dönüş: (durum, geçen bahisler)."""
+    gecenler, durum = [], "kural2"
+    for bahis in aday:
         if bahis not in iddaa or bahis not in p_ort:
             continue
         p, oran = p_ort[bahis], iddaa[bahis]
         isaret, metin, yon_ok = _hareket(ilk, bahis, p, simdi)
         bd = oran * p - 1
-        b = {"bahis": bahis, "iddaa": oran, "adil": 1 / p, "olasilik": p, "bd": bd,
-             "ana": ana, "gol": gol, "yon": isaret, "yon_metin": metin,
-             "iddaa_ilk": (ilk or {}).get("iddaa", {}).get(bahis)}
         if not yon_ok:
-            en_iyi_durum = "kural3" if en_iyi_durum == "kural2" else en_iyi_durum
+            durum = "kural3" if durum == "kural2" else durum
             continue
         if bd < DEGER_ESIGI:
-            en_iyi_durum = "kural4"
+            durum = "kural4"
             continue
-        gecenler.append(b)
-    if gecenler:
-        return "geçti", gecenler
-    return en_iyi_durum, {"ana": ana, "gol": gol}
+        gecenler.append({"bahis": bahis, "iddaa": oran, "adil": 1 / p, "olasilik": p, "bd": bd,
+                         "yon": isaret, "yon_metin": metin,
+                         "iddaa_ilk": (ilk or {}).get("iddaa", {}).get(bahis), **ek})
+    return ("geçti" if gecenler else durum), gecenler
+
+
+def mac_degerlendir(e: dict, site_kayitlari: dict, ilk: dict | None, simdi: datetime, en_az_site: int):
+    """Bir iddaa maçını gol ve maç sonucu için beş kurala göre değerlendirir.
+
+    Dönüş: {"Gol": (durum, geçenler), "MS": (durum, geçenler)}
+    durum: 'veri yok' | 'kural2' | 'kural3' | 'kural4' | 'geçti'
+    """
+    olas = [deger.site_olasiliklari(k) for k in site_kayitlari.values()]
+    anahtarlar = set().union(*olas) if olas else set()
+    p_ort = {b: mean(o[b] for o in olas if b in o) for b in anahtarlar}
+    iddaa = deger.iddaa_oranlari(e)
+    sonuc = {}
+
+    gol = [x for x in (ana_cizgi(k) for k in site_kayitlari.values()) if x]
+    if len(gol) < en_az_site:
+        sonuc["Gol"] = ("veri yok", [])
+    else:
+        ana = median(c for c, _ in gol)
+        sonuc["Gol"] = _suz(adaylar(ana), p_ort, iddaa, ilk, simdi,
+                            {"tur": "Gol", "ana": f"{ana:g}", "gol": mean(l for _, l in gol)})
+
+    ah = [x for x in (ah_ana_cizgi(k) for k in site_kayitlari.values()) if x is not None]
+    if len(ah) < en_az_site:
+        sonuc["MS"] = ("veri yok", [])
+    else:
+        ana = median(ah)
+        sonuc["MS"] = _suz(ms_adaylari(ana), p_ort, iddaa, ilk, simdi,
+                           {"tur": "MS", "ana": f"AH {ana:+g}", "gol": None})
+    return sonuc
