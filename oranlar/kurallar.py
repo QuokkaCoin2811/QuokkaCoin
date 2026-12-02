@@ -1,4 +1,4 @@
-"""Beş kurallı gol bahsi süzgeci (iddaa Alt/Üst 1.5 / 2.5 / 3.5).
+"""Beş kurallı gol bahsi süzgeci. Varsayılan yalnız iddaa 2.5 Üst; --tum-gol ile 1.5 / 2.5 / 3.5 Alt/Üst.
 
 1. Ana çizgi: keskin sitelerde Üst ve Alt oranının birbirine en yakın olduğu gol çizgisi.
 2. Uzaklık: iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı; ana çizgi büyükse Üst,
@@ -23,6 +23,8 @@ OTO_FARK = 0.03           # otomatik eşik: günün ortalamasından bu kadar iyi
 HAREKET_ESIGI = 0.01      # olasılıkta 1 puanlık değişim "hareket" sayılır
 EN_AZ_ARA = timedelta(minutes=20)
 IDDAA_CIZGILERI = (1.5, 2.5, 3.5)
+# Taranan bahisler. Varsayılan yalnız 2.5 Üst; None = tüm gol bahisleri (1.5/2.5/3.5 Alt ve Üst).
+SECILI: tuple[str, ...] | None = ("2.5 Üst",)
 
 
 def ana_cizgi(kayit: dict) -> tuple[float, float] | None:
@@ -44,7 +46,7 @@ def adaylar(ana: float) -> list[str]:
             sonuc.append(f"{c:g} Üst")
         elif c - ana >= EN_AZ_UZAKLIK:
             sonuc.append(f"{c:g} Alt")
-    return sonuc
+    return [b for b in sonuc if SECILI is None or b in SECILI]
 
 
 def _hareket(ilk: dict | None, bahis: str, p: float, simdi: datetime):
@@ -90,13 +92,13 @@ class Olcumler:
 
 
 def gol_degerleri(e: dict, site_kayitlari: dict) -> list[float]:
-    """Bir maçtaki tüm iddaa gol bahislerinin (1.5/2.5/3.5, Alt ve Üst) değerleri."""
+    """Bir maçtaki taranan iddaa gol bahislerinin değerleri (otomatik eşik için)."""
     olas = [deger.site_olasiliklari(k) for k in site_kayitlari.values()]
     if not olas:
         return []
     sonuc = []
     for bahis, oran in deger.iddaa_oranlari(e).items():
-        if bahis.endswith(("Alt", "Üst")):
+        if bahis.endswith(("Alt", "Üst")) and (SECILI is None or bahis in SECILI):
             ps = [o[bahis] for o in olas if bahis in o]
             if ps:
                 sonuc.append(oran * mean(ps) - 1)
