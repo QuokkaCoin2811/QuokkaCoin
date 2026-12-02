@@ -1,5 +1,6 @@
 """Kullanım:  python -m oranlar [--saat 12] [--hepsi] [--esik 0]
             python -m oranlar --iddaa [--gun bugun] [--kasa 1000]
+            python -m oranlar --kurallar [--gun bugun]
 
 Önümüzdeki saatlerde başlayacak futbol maçları için Singbet ve SBOBET
 oranlarını çeker, karşılaştırır ve Pinnacle'a göre adil orandan yüksek
@@ -8,6 +9,11 @@ oranları (pozitif beklenen değer) listeler.
 --iddaa: iddaa bültenini Pinnacle, Singbet ve SBOBET'in adil oranlarıyla
 karşılaştırır; yalnız iddaa'nın adil orandan YÜKSEK oran verdiği bahisleri
 listeler (tekli oynanmak üzere) ve data/deger_kayit.csv dosyasına kaydeder.
+
+--kurallar: iddaa gol bahislerini (1.5 / 2.5 / 3.5 Alt/Üst) beş kurala göre süzer:
+ana çizgi, çizgiden uzaklık, oran hareketi yönü, değer (en az -%12) ve en fazla
+2 maçlık kupon. Oran hareketi için günün ilk ölçümü saklanır; sabah bir kez,
+maçlardan 1-2 saat önce bir kez daha çalıştırın.
 """
 from __future__ import annotations
 
@@ -18,7 +24,7 @@ from datetime import datetime, timedelta, timezone
 
 import csv
 
-from . import deger, iddaa
+from . import deger, iddaa, kurallar
 from .analiz import mac_analizi, oranlari_cikar, ortak_kararlar, pazar_tablosu
 from .api import VERI, ApiHatasi, OddsPapi
 
@@ -43,8 +49,11 @@ def calistir(argv: list[str] | None = None) -> int:
                     help="iki sitenin aynı tarafı favori gördüğü bahisleri listele (referans site kullanılmaz)")
     ap.add_argument("--iddaa", action="store_true",
                     help="iddaa'da adil orandan yüksek (pozitif beklenen değerli) bahisleri bul")
-    ap.add_argument("--keskin", default="pinnacle,singbet,sbobet",
-                    help="--iddaa için adil oranın hesaplanacağı siteler (az site = az istek)")
+    ap.add_argument("--kurallar", action="store_true",
+                    help="iddaa gol bahislerini beş kurala göre süz (ana çizgi, uzaklık, yön, değer, kupon)")
+    ap.add_argument("--keskin",
+                    help="adil oranın hesaplanacağı siteler (varsayılan --iddaa: pinnacle,singbet,sbobet; "
+                         "--kurallar: pinnacle). Az site = az istek")
     ap.add_argument("--en-az-site", type=int, default=2, help="--iddaa: adil oran için gereken en az site sayısı")
     ap.add_argument("--kasa", type=float, help="--iddaa: toplam bahis bütçeniz; bahis başına önerilen tutarı hesaplar")
     a = ap.parse_args(argv)
@@ -71,6 +80,8 @@ def calistir(argv: list[str] | None = None) -> int:
             print("Bu aralıkta başlamamış, oranı olan maç yok.")
             return 0
         tanim, sonuc_adi = pazar_tablosu(api.pazarlar())
+        if a.kurallar:
+            return kurallar_raporu(a, api, maclar, tanim, sonuc_adi)
         if a.iddaa:
             return iddaa_raporu(a, api, maclar, tanim, sonuc_adi, simdi)
         turnuvalar = sorted({m["tournamentId"] for m in maclar})
@@ -176,8 +187,8 @@ def ortak_raporu(mac_idleri: dict, kaynak: dict, bahisciler: list[str], api: Odd
     return 0
 
 
-def iddaa_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dict, bas: datetime) -> int:
-    keskin = [b.strip() for b in a.keskin.split(",") if b.strip()]
+def _iddaa_verisi(api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dict, keskin: list[str]):
+    """iddaa bültenini OddsPapi maçlarıyla eşler ve eşleşenlerin keskin site oranlarını çeker."""
     bulten = iddaa.bulten_cek()
     gunler = sorted({_zaman(m["startTime"]).astimezone(TR).date() for m in maclar})
     etkinlikler = [e for g in gunler for e in iddaa.futbol(bulten, g)]
@@ -189,8 +200,7 @@ def iddaa_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: d
         if e:
             eslesme[m["fixtureId"]] = (m, e)
     if not eslesme:
-        print("iddaa bülteninde eşleşen maç bulunamadı.")
-        return 0
+        return {}, {}
     turnuvalar = sorted({m["tournamentId"] for m, _ in eslesme.values()})
     print(f"iddaa bülteninde {len(eslesme)} maç eşleşti ({len(turnuvalar)} turnuva). Oranlar çekiliyor...")
 
@@ -204,6 +214,18 @@ def iddaa_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: d
                         kaynak.setdefault(kayit["fixtureId"], {})[bm] = o
     except ApiHatasi as h:
         print(f"Uyarı: oranların bir kısmı çekilemedi ({h}). Eldeki verilerle devam ediliyor.", file=sys.stderr)
+    return eslesme, kaynak
+
+
+def _keskin(a, varsayilan: str) -> list[str]:
+    return [b.strip() for b in (a.keskin or varsayilan).split(",") if b.strip()]
+
+
+def iddaa_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dict, bas: datetime) -> int:
+    eslesme, kaynak = _iddaa_verisi(api, maclar, tanim, sonuc_adi, _keskin(a, "pinnacle,singbet,sbobet"))
+    if not eslesme:
+        print("iddaa bülteninde eşleşen maç bulunamadı.")
+        return 0
 
     bulunan = []
     for fid, (m, e) in eslesme.items():
@@ -229,6 +251,66 @@ def iddaa_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: d
         print("\nNotlar: BD = 1 birimlik bahiste beklenen kâr. MBS'si 1'den büyük bahisler tekli oynanamaz.")
         print("Avantaj küçüktür ve tek bahiste sık sık kaybedilir; sonuç ancak çok sayıda bahiste ortaya çıkar.")
         _kaydet(bulunan, a.kasa)
+    print(f"Bu çalışma {api.istek_sayisi} API isteği harcadı.")
+    return 0
+
+
+def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dict) -> int:
+    keskin = _keskin(a, "pinnacle")
+    en_az = min(a.en_az_site, len(keskin))
+    eslesme, kaynak = _iddaa_verisi(api, maclar, tanim, sonuc_adi, keskin)
+    if not eslesme:
+        print("iddaa bülteninde eşleşen maç bulunamadı.")
+        return 0
+
+    simdi = datetime.now(TR)
+    olcum = kurallar.Olcumler(VERI / "kurallar_ilk_olcum.json")
+    sayac = {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "geçti": 0}
+    gecenler = []
+    for fid, (m, e) in sorted(eslesme.items(), key=lambda x: x[1][1]["T"]):
+        siteler = kaynak.get(fid, {})
+        durum, ayrinti = kurallar.mac_degerlendir(e, siteler, olcum.ilk(fid), simdi, en_az)
+        sayac[durum] += 1
+        if durum == "geçti":
+            gecenler += [(e, b) for b in ayrinti]
+        if siteler:
+            olas = [deger.site_olasiliklari(k) for k in siteler.values()]
+            p = {b: sum(o[b] for o in olas if b in o) / sum(b in o for o in olas) for b in olas[0]}
+            olcum.ekle(fid, p, deger.iddaa_oranlari(e), simdi)
+    olcum.kaydet(simdi)
+
+    print("\n" + "=" * 78)
+    print(f"{len(eslesme)} maç tarandı:")
+    print(f"  Kural 2'de elenen (ana çizgi iddaa çizgisine çok yakın): {sayac['kural2']}")
+    print(f"  Kural 3'te elenen (oranlar bahsin tersine hareket etti): {sayac['kural3']}")
+    print(f"  Kural 4'te elenen (iddaa %{-kurallar.DEGER_ESIGI * 100:.0f}'den fazla pahalı):     {sayac['kural4']}")
+    print(f"  Oranı eksik:                                            {sayac['veri yok']}")
+    print(f"  BEŞ KURALI GEÇEN:                                       {sayac['geçti']}")
+
+    if not gecenler:
+        print("\nBugün kuralları geçen gol bahsi yok. Oynamamak en doğrusu.")
+    else:
+        gecenler.sort(key=lambda x: -x[1]["bd"])
+        print(f"\n{'Saat':<6} {'Maç':<34} {'Bahis':<8} {'iddaa':>5} {'Adil':>5} {'Olas.':>5} {'Değer':>6} "
+              f"{'Ana':>4} {'Gol':>4} {'MBS':>3}  Yön")
+        for e, b in gecenler:
+            isaret = "✅" if b["bd"] >= 0 else "🟡"
+            iddaa_hareket = (f", iddaa {b['iddaa_ilk']:g}→{b['iddaa']:g}"
+                             if b["iddaa_ilk"] and b["iddaa_ilk"] != b["iddaa"] else "")
+            print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f} "
+                  f"{b['adil']:>5.2f} {b['olasilik'] * 100:>4.0f}% {b['bd'] * 100:>+5.1f}% {b['ana']:>4g} "
+                  f"{b['gol']:>4.1f} {e.get('EMBS', '?'):>3}  {b['yon']} {b['yon_metin']}{iddaa_hareket} {isaret}")
+        print("\nKural 5: tekli ya da en fazla 2 maç oynayın. MBS 2 olan maç ancak 2'li kuponda, MBS 3 olan maç bu kurala göre hiç oynanmaz.")
+        farkli = []
+        for e, b in sorted(gecenler, key=lambda x: -x[1]["olasilik"]):
+            if all(e is not f for f, _ in farkli):
+                farkli.append((e, b))
+        if len(farkli) >= 2:
+            (e1, b1), (e2, b2) = farkli[:2]
+            print(f"En yüksek ihtimalli 2'li: {e1['HN']} {b1['bahis']} + {e2['HN']} {b2['bahis']} → "
+                  f"oran {b1['iddaa'] * b2['iddaa']:.2f}, tutma ihtimali %{b1['olasilik'] * b2['olasilik'] * 100:.0f}")
+    print("\nYön: ⚪ ilk ölçüm (karşılaştırma yok), ✅ lehine, 🟡 sabit, ❌ ters.")
+    print("Ok yönü için sabah bir kez, maçlardan 1-2 saat önce bir kez daha çalıştırın.")
     print(f"Bu çalışma {api.istek_sayisi} API isteği harcadı.")
     return 0
 
