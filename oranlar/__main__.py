@@ -53,8 +53,8 @@ def calistir(argv: list[str] | None = None) -> int:
                     help="iddaa gol bahislerini beş kurala göre süz (ana çizgi, uzaklık, yön, değer, kupon)")
     ap.add_argument("--tum-gol", action="store_true",
                     help="--kurallar: yalnız 2.5 Üst yerine tüm gol bahislerini (1.5/2.5/3.5 Alt ve Üst) tara")
-    ap.add_argument("--kupon", default="2,3,15", help="--kurallar: önerilecek kupon boyutları (varsayılan 2,3,15)")
-    ap.add_argument("--min-oran", type=float, default=2.0, help="--kurallar: kuponun en düşük toplam oranı (varsayılan 2.00)")
+    ap.add_argument("--kupon", default="2:1.95,3:2.0,15:2.0",
+                    help="--kurallar: kupon boyutu:en düşük toplam oran (varsayılan 2:1.95,3:2.0,15:2.0)")
     ap.add_argument("--deger-esigi", type=float,
                     help="--kurallar: en kötü kabul edilen değer, %% (ör. -10). Verilmezse günün iddaa "
                          "ortalamasından 3 puan iyi olacak şekilde otomatik ayarlanır")
@@ -331,19 +331,24 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
             print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f} "
                   f"{b['adil']:>5.2f} {b['olasilik'] * 100:>4.0f}% {b['bd'] * 100:>+5.1f}% {b['ana']:>4g} "
                   f"{b['gol']:>4.1f} {e.get('EMBS', '?'):>3}  {b['yon']} {b['yon_metin']}{iddaa_hareket} {isaret}")
-    print(f"\nKuponlar (toplam oran en az {a.min_oran:.2f}; aday: kural 2 ve 3'ü geçen "
-          f"{len(kupon_adaylari)} maç, değeri en iyi kombinasyon seçilir; * = kural 4'ün altında):")
-    for n in sorted({int(x) for x in a.kupon.split(",") if x.strip()}):
-        secim = kurallar.kupon_kur(kupon_adaylari, n, a.min_oran)
+    kuponlar = []
+    for parca in a.kupon.split(","):
+        boyut, _, oran_s = parca.strip().partition(":")
+        if boyut:
+            kuponlar.append((int(boyut), float(oran_s or 2.0)))
+    print(f"\nKuponlar (aday: kural 2 ve 3'ü geçen {len(kupon_adaylari)} maç, toplam oranı eşiği aşan ve "
+          f"değeri en iyi kombinasyon seçilir; * = kural 4'ün altında):")
+    for n, en_az_oran in sorted(kuponlar):
+        secim = kurallar.kupon_kur(kupon_adaylari, n, en_az_oran)
         if not secim:
-            print(f"\n  {n}'li: kurulamadı (yeterli aday yok ya da oran {a.min_oran:.2f}'ye ulaşmıyor).")
+            print(f"\n  {n}'li (en az {en_az_oran:.2f}): kurulamadı, yeterli aday yok ya da oran yetmiyor.")
             continue
         oran = olas = deger_carpim = 1.0
         for _, b in secim:
             oran *= b["iddaa"]
             olas *= b["olasilik"]
             deger_carpim *= 1 + b["bd"]
-        print(f"\n  {n}'li → oran {oran:.2f}, tutma ihtimali %{olas * 100:.{1 if olas < 0.1 else 0}f}, "
+        print(f"\n  {n}'li (en az {en_az_oran:.2f}) → oran {oran:.2f}, tutma ihtimali %{olas * 100:.{1 if olas < 0.1 else 0}f}, "
               f"değer %{(deger_carpim - 1) * 100:+.1f}, ilk maç saat {min(e['T'] for e, _ in secim)}")
         for e, b in sorted(secim, key=lambda x: x[0]["T"]):
             print(f"     {e['T']}  {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f}  "
