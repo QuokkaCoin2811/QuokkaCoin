@@ -51,6 +51,9 @@ def calistir(argv: list[str] | None = None) -> int:
                     help="iddaa'da adil orandan yüksek (pozitif beklenen değerli) bahisleri bul")
     ap.add_argument("--kurallar", action="store_true",
                     help="iddaa gol bahislerini beş kurala göre süz (ana çizgi, uzaklık, yön, değer, kupon)")
+    ap.add_argument("--deger-esigi", type=float,
+                    help="--kurallar: en kötü kabul edilen değer, %% (ör. -10). Verilmezse günün iddaa "
+                         "ortalamasından 3 puan iyi olacak şekilde otomatik ayarlanır")
     ap.add_argument("--keskin",
                     help="adil oranın hesaplanacağı siteler (varsayılan --iddaa: pinnacle,singbet,sbobet; "
                          "--kurallar: pinnacle). Az site = az istek")
@@ -272,11 +275,16 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
 
     simdi = datetime.now(TR)
     olcum = kurallar.Olcumler(VERI / "kurallar_ilk_olcum.json")
+    if a.deger_esigi is not None:
+        esik, ort = a.deger_esigi / 100, None
+    else:
+        esik, ort = kurallar.otomatik_esik(
+            [d for fid, (m, e) in eslesme.items() for d in kurallar.gol_degerleri(e, kaynak.get(fid, {}))])
     sayac = {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "geçti": 0}
     gecenler = []
     for fid, (m, e) in sorted(eslesme.items(), key=lambda x: x[1][1]["T"]):
         siteler = kaynak.get(fid, {})
-        durum, ayrinti = kurallar.mac_degerlendir(e, siteler, olcum.ilk(fid), simdi, en_az)
+        durum, ayrinti = kurallar.mac_degerlendir(e, siteler, olcum.ilk(fid), simdi, en_az, esik)
         sayac[durum] += 1
         if durum == "geçti":
             gecenler += [(e, b) for b in ayrinti]
@@ -287,10 +295,15 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
     olcum.kaydet(simdi)
 
     print("\n" + "=" * 78)
+    if ort is not None:
+        print(f"Bugün iddaa gol bahislerinin ortalama değeri %{ort * 100:+.1f}. Otomatik eşik: %{esik * 100:+.1f} "
+              f"(ortalamadan {kurallar.OTO_FARK * 100:.0f} puan ucuz).")
+    else:
+        print(f"Değer eşiği: %{esik * 100:+.1f}")
     print(f"{len(eslesme)} maç tarandı:")
     print(f"  Kural 2'de elenen (ana çizgi iddaa çizgisine çok yakın): {sayac['kural2']}")
     print(f"  Kural 3'te elenen (oranlar bahsin tersine hareket etti): {sayac['kural3']}")
-    print(f"  Kural 4'te elenen (iddaa %{-kurallar.DEGER_ESIGI * 100:.0f}'den fazla pahalı):     {sayac['kural4']}")
+    print(f"  Kural 4'te elenen (değer eşiğin altında):                {sayac['kural4']}")
     print(f"  Oranı eksik:                                            {sayac['veri yok']}")
     print(f"  BEŞ KURALI GEÇEN:                                       {sayac['geçti']}")
 

@@ -4,7 +4,9 @@
 2. Uzaklık: iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı; ana çizgi büyükse Üst,
    küçükse Alt oynanır.
 3. Yön: bahsin adil olasılığı ilk ölçümden bu yana düşmemiş olmalı (oklar ters değil).
-4. Değer: iddaa oranı × adil olasılık − 1, en az −%20 olmalı.
+4. Değer: iddaa oranı × adil olasılık − 1, günün iddaa ortalamasından en az 3 puan
+   iyi olmalı (otomatik eşik; ör. ortalama −%17 ise eşik −%14). İddaa'da oynayan biri için
+   "iddaa'nın o günkü olağan fiyatından belirgin şekilde ucuz" demektir.
 5. Kupon: tekli ya da en fazla 2 maç.
 """
 from __future__ import annotations
@@ -16,7 +18,8 @@ from statistics import mean, median
 from . import deger
 
 EN_AZ_UZAKLIK = 0.5
-DEGER_ESIGI = -0.20
+DEGER_ESIGI = -0.20       # otomatik eşik hesaplanamazsa kullanılır
+OTO_FARK = 0.03           # otomatik eşik: günün ortalamasından bu kadar iyi
 HAREKET_ESIGI = 0.01      # olasılıkta 1 puanlık değişim "hareket" sayılır
 EN_AZ_ARA = timedelta(minutes=20)
 IDDAA_CIZGILERI = (1.5, 2.5, 3.5)
@@ -86,7 +89,30 @@ class Olcumler:
         self.dosya.write_text(json.dumps(self.veri, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def mac_degerlendir(e: dict, site_kayitlari: dict, ilk: dict | None, simdi: datetime, en_az_site: int):
+def gol_degerleri(e: dict, site_kayitlari: dict) -> list[float]:
+    """Bir maçtaki tüm iddaa gol bahislerinin (1.5/2.5/3.5, Alt ve Üst) değerleri."""
+    olas = [deger.site_olasiliklari(k) for k in site_kayitlari.values()]
+    if not olas:
+        return []
+    sonuc = []
+    for bahis, oran in deger.iddaa_oranlari(e).items():
+        if bahis.endswith(("Alt", "Üst")):
+            ps = [o[bahis] for o in olas if bahis in o]
+            if ps:
+                sonuc.append(oran * mean(ps) - 1)
+    return sonuc
+
+
+def otomatik_esik(degerler: list[float]) -> tuple[float, float | None]:
+    """Günün iddaa ortalamasından OTO_FARK kadar iyi eşik. Dönüş: (eşik, ortalama)."""
+    if len(degerler) < 20:
+        return DEGER_ESIGI, None
+    ort = mean(degerler)
+    return ort + OTO_FARK, ort
+
+
+def mac_degerlendir(e: dict, site_kayitlari: dict, ilk: dict | None, simdi: datetime, en_az_site: int,
+                    esik: float = DEGER_ESIGI):
     """Bir iddaa maçını beş kurala göre değerlendirir.
 
     Dönüş: (durum, ayrıntı). durum: 'veri yok' | 'kural2' | 'kural3' | 'kural4' | 'geçti'
@@ -114,7 +140,7 @@ def mac_degerlendir(e: dict, site_kayitlari: dict, ilk: dict | None, simdi: date
         if not yon_ok:
             en_iyi_durum = "kural3" if en_iyi_durum == "kural2" else en_iyi_durum
             continue
-        if bd < DEGER_ESIGI:
+        if bd < esik:
             en_iyi_durum = "kural4"
             continue
         gecenler.append(b)
