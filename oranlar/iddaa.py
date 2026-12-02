@@ -1,0 +1,68 @@
+"""iddaa bülteni (Nesine'nin herkese açık bülteni) ve OddsPapi maçlarıyla eşleştirme."""
+from __future__ import annotations
+
+import difflib
+import json
+import re
+import unicodedata
+import urllib.request
+from datetime import datetime, timedelta, timezone
+
+BULTEN_URL = "https://bulten.nesine.com/api/bulten/getprebultenfull"
+TR = timezone(timedelta(hours=3))
+
+# Nesine pazar kimlikleri (MTID) ve sonuç numaraları (N)
+MS, CIFTE_SANS, IY = 1, 3, 7
+ALT_UST = {1.5: 11, 2.5: 12, 3.5: 13}  # N=1 Alt, N=2 Üst
+
+_ATILACAK = r"\b(fc|afc|cf|sc|cd|ca|fk|if|united|utd|city|town|club|calcio|ac|sv|vfb|vfl|de|the|bk|sk)\b"
+
+
+def bulten_cek() -> list[dict]:
+    istek = urllib.request.Request(BULTEN_URL, headers={"User-Agent": "Mozilla/5.0", "Accept-Encoding": "identity"})
+    with urllib.request.urlopen(istek, timeout=60) as yanit:
+        return json.loads(yanit.read().decode("utf-8"))["sg"]["EA"]
+
+
+def futbol(etkinlikler: list[dict], gun) -> list[dict]:
+    """Bültenden belirli bir günün futbol maçlarını döndürür (gun: date)."""
+    d = gun.strftime("%d.%m.%Y")
+    return [e for e in etkinlikler if e.get("TYPE") == 1 and e.get("D") == d]
+
+
+def pazar(e: dict, mtid: int, sov: float | None = None) -> dict[int, float]:
+    """Açık oranlar {N: oran}. iddaa'da 1.00 kapalı demektir, atlanır."""
+    for m in e.get("MA", []):
+        if m["MTID"] == mtid and (sov is None or abs(m["SOV"] - sov) < 1e-9):
+            return {o["N"]: o["O"] for o in m["OCA"] if o["O"] and o["O"] > 1}
+    return {}
+
+
+def _norm(s: str) -> str:
+    s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    s = re.sub(_ATILACAK, " ", s)
+    return re.sub(r"[^a-z ]", "", s).strip()
+
+
+def benzerlik(a: str, b: str) -> float:
+    a, b = _norm(a), _norm(b)
+    if not a or not b:
+        return 0.0
+    r = difflib.SequenceMatcher(None, a, b).ratio()
+    if a.split()[0] == b.split()[0] or a in b or b in a:
+        r = max(r, 0.85)
+    return r
+
+
+def eslestir(mac: dict, etkinlikler: list[dict], esik: float = 1.5):
+    """OddsPapi maçını (participant1Name/2Name/startTime) iddaa etkinliğine eşler."""
+    saat = datetime.fromisoformat(mac["startTime"].replace("Z", "+00:00")).astimezone(TR).strftime("%H:%M")
+    ev, dep = mac["participant1Name"].strip(), mac["participant2Name"].strip()
+
+    def puan(e):
+        return (e["T"] == saat) * 0.3 + benzerlik(ev, e["HN"]) + benzerlik(dep, e["AN"])
+
+    if not etkinlikler:
+        return None
+    en_iyi = max(etkinlikler, key=puan)
+    return en_iyi if puan(en_iyi) >= esik else None

@@ -1,8 +1,13 @@
 """Kullanım:  python -m oranlar [--saat 12] [--hepsi] [--esik 0]
+            python -m oranlar --iddaa [--gun bugun] [--kasa 1000]
 
 Önümüzdeki saatlerde başlayacak futbol maçları için Singbet ve SBOBET
 oranlarını çeker, karşılaştırır ve Pinnacle'a göre adil orandan yüksek
 oranları (pozitif beklenen değer) listeler.
+
+--iddaa: iddaa bültenini Pinnacle, Singbet ve SBOBET'in adil oranlarıyla
+karşılaştırır; yalnız iddaa'nın adil orandan YÜKSEK oran verdiği bahisleri
+listeler (tekli oynanmak üzere) ve data/deger_kayit.csv dosyasına kaydeder.
 """
 from __future__ import annotations
 
@@ -11,6 +16,9 @@ import json
 import sys
 from datetime import datetime, timedelta, timezone
 
+import csv
+
+from . import deger, iddaa
 from .analiz import mac_analizi, oranlari_cikar, ortak_kararlar, pazar_tablosu
 from .api import VERI, ApiHatasi, OddsPapi
 
@@ -33,6 +41,12 @@ def calistir(argv: list[str] | None = None) -> int:
     ap.add_argument("--gun", help="tek bir günün bülteni (Türkiye saati): 'bugun', 'yarin' ya da YYYY-AA-GG")
     ap.add_argument("--ortak", action="store_true",
                     help="iki sitenin aynı tarafı favori gördüğü bahisleri listele (referans site kullanılmaz)")
+    ap.add_argument("--iddaa", action="store_true",
+                    help="iddaa'da adil orandan yüksek (pozitif beklenen değerli) bahisleri bul")
+    ap.add_argument("--keskin", default="pinnacle,singbet,sbobet",
+                    help="--iddaa için adil oranın hesaplanacağı siteler (az site = az istek)")
+    ap.add_argument("--en-az-site", type=int, default=2, help="--iddaa: adil oran için gereken en az site sayısı")
+    ap.add_argument("--kasa", type=float, help="--iddaa: toplam bahis bütçeniz; bahis başına önerilen tutarı hesaplar")
     a = ap.parse_args(argv)
 
     bahisciler = [b.strip() for b in a.bahisciler.split(",") if b.strip()]
@@ -57,6 +71,8 @@ def calistir(argv: list[str] | None = None) -> int:
             print("Bu aralıkta başlamamış, oranı olan maç yok.")
             return 0
         tanim, sonuc_adi = pazar_tablosu(api.pazarlar())
+        if a.iddaa:
+            return iddaa_raporu(a, api, maclar, tanim, sonuc_adi, simdi)
         turnuvalar = sorted({m["tournamentId"] for m in maclar})
         mac_idleri = {m["fixtureId"]: m for m in maclar}
 
@@ -158,6 +174,80 @@ def ortak_raporu(mac_idleri: dict, kaynak: dict, bahisciler: list[str], api: Odd
     dosya.write_text(json.dumps(rapor, ensure_ascii=False, indent=1), encoding="utf-8")
     print(f"Ayrıntılar: {dosya.relative_to(VERI.parent)}")
     return 0
+
+
+def iddaa_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dict, bas: datetime) -> int:
+    keskin = [b.strip() for b in a.keskin.split(",") if b.strip()]
+    bulten = iddaa.bulten_cek()
+    gunler = sorted({_zaman(m["startTime"]).astimezone(TR).date() for m in maclar})
+    etkinlikler = [e for g in gunler for e in iddaa.futbol(bulten, g)]
+
+    # Yalnız iddaa bülteninde olan maçların turnuvaları için oran çek (kota tasarrufu)
+    eslesme = {}
+    for m in maclar:
+        e = iddaa.eslestir(m, [x for x in etkinlikler if x["D"] == _zaman(m["startTime"]).astimezone(TR).strftime("%d.%m.%Y")])
+        if e:
+            eslesme[m["fixtureId"]] = (m, e)
+    if not eslesme:
+        print("iddaa bülteninde eşleşen maç bulunamadı.")
+        return 0
+    turnuvalar = sorted({m["tournamentId"] for m, _ in eslesme.values()})
+    print(f"iddaa bülteninde {len(eslesme)} maç eşleşti ({len(turnuvalar)} turnuva). Oranlar çekiliyor...")
+
+    kaynak: dict[str, dict] = {}
+    try:
+        for bm in keskin:
+            for kayit in api.turnuva_oranlari(bm, turnuvalar):
+                if kayit["fixtureId"] in eslesme:
+                    o = oranlari_cikar(kayit, bm, tanim, sonuc_adi)
+                    if o:
+                        kaynak.setdefault(kayit["fixtureId"], {})[bm] = o
+    except ApiHatasi as h:
+        print(f"Uyarı: oranların bir kısmı çekilemedi ({h}). Eldeki verilerle devam ediliyor.", file=sys.stderr)
+
+    bulunan = []
+    for fid, (m, e) in eslesme.items():
+        for b in deger.degerli_bahisler(e, kaynak.get(fid, {}), a.en_az_site, a.esik / 100):
+            bulunan.append((e, b))
+    bulunan.sort(key=lambda x: (x[0]["T"], -x[1]["bd"]))
+
+    print("\n" + "=" * 78)
+    if not bulunan:
+        print("Bugün iddaa'da adil orandan yüksek oran yok. Oynamamak en doğrusu.")
+    else:
+        print(f"iddaa'da adil orandan YÜKSEK {len(bulunan)} bahis (her biri TEKLİ oynanmalı):\n")
+        print(f"{'Saat':<6} {'Maç':<38} {'Bahis':<9} {'iddaa':>6} {'Adil':>6} {'Olas.':>6} {'BD':>7} {'MBS':>4}"
+              + ("  Tutar" if a.kasa else ""))
+        for e, b in bulunan:
+            satir = (f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:38]:<38} {b['bahis']:<9} {b['iddaa']:>6.2f} "
+                     f"{b['adil']:>6.2f} {b['olasilik'] * 100:>5.0f}% {b['bd'] * 100:>+6.1f}% {e.get('EMBS', '?'):>4}")
+            if a.kasa:
+                satir += f"  {a.kasa * deger.kelly_payi(b['iddaa'], b['olasilik']):.0f}"
+            if b["yayilim"] > 0.05:
+                satir += "  (siteler ayrışıyor)"
+            print(satir)
+        print("\nNotlar: BD = 1 birimlik bahiste beklenen kâr. MBS'si 1'den büyük bahisler tekli oynanamaz.")
+        print("Avantaj küçüktür ve tek bahiste sık sık kaybedilir; sonuç ancak çok sayıda bahiste ortaya çıkar.")
+        _kaydet(bulunan, a.kasa)
+    print(f"Bu çalışma {api.istek_sayisi} API isteği harcadı.")
+    return 0
+
+
+def _kaydet(bulunan: list, kasa: float | None) -> None:
+    """Bulunan bahisleri sonradan sonuçlarıyla değerlendirmek için CSV'ye ekler."""
+    VERI.mkdir(exist_ok=True)
+    dosya = VERI / "deger_kayit.csv"
+    yeni = not dosya.exists()
+    with dosya.open("a", newline="", encoding="utf-8") as f:
+        w = csv.writer(f)
+        if yeni:
+            w.writerow(["kayit_zamani", "tarih", "saat", "mac", "bahis", "iddaa_oran", "adil_oran",
+                        "olasilik", "beklenen_deger", "onerilen_tutar", "sonuc"])
+        for e, b in bulunan:
+            w.writerow([datetime.now(TR).strftime("%Y-%m-%d %H:%M"), e["D"], e["T"], f"{e['HN']} - {e['AN']}",
+                        b["bahis"], b["iddaa"], round(b["adil"], 3), round(b["olasilik"], 4), round(b["bd"], 4),
+                        round(kasa * deger.kelly_payi(b["iddaa"], b["olasilik"]), 2) if kasa else "", ""])
+    print(f"Kayıt: {dosya.relative_to(VERI.parent)} (sonuç sütununu maçtan sonra doldurun)")
 
 
 if __name__ == "__main__":

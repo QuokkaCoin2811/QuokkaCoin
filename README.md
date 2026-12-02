@@ -69,6 +69,22 @@ python -m oranlar --gun yarin --ortak   # yarının bülteni: iki sitenin aynı 
 python -m oranlar --gun 2026-12-01      # belirli bir günün bülteni (Türkiye saati)
 ```
 
+### iddaa değer avcısı (`--iddaa`)
+
+```bash
+python -m oranlar --iddaa --gun bugun              # bugünün iddaa bülteni
+python -m oranlar --iddaa --gun yarin --kasa 1000  # bütçeye göre bahis başına önerilen tutar
+python -m oranlar --iddaa --keskin pinnacle        # yalnız Pinnacle ile (daha az API isteği)
+```
+
+iddaa bültenini (Nesine'nin herkese açık bülteni, anahtar gerekmez) Pinnacle, Singbet ve SBOBET'in payı çıkarılmış "adil" olasılıklarıyla karşılaştırır. Maç sonucu, çifte şans, ilk yarı ve alt/üst (1.5/2.5/3.5) bahislerinde **iddaa oranı × adil olasılık > 1** olan, yani beklenen değeri pozitif bahisleri listeler.
+
+- Bu bahisler **tekli** oynanmak içindir; kupon yapılırsa avantaj kaybolur. MBS'si 1'den büyük olanlar tekli oynanamaz.
+- `--kasa` verilirse tutar çeyrek Kelly ile hesaplanır ve bahis başına bütçenin %2'sini geçmez.
+- Bulunan her bahis `data/deger_kayit.csv` dosyasına eklenir; maçtan sonra `sonuc` sütununu doldurarak gerçekten avantaj olup olmadığını zamanla ölçebilirsiniz.
+- iddaa genelde %15–20 pay aldığı için çoğu gün liste boş çıkar. Bu normaldir: "oynanacak bahis yok" da bir sonuçtur.
+- Çalıştırma, bülteninde iddaa maçı bulunan turnuva sayısına göre yaklaşık 1 + 3 × (turnuva/5) API isteği harcar.
+
 Çıktıdaki kısaltmalar: **MS** maç sonucu, **İY** ilk yarı, **AH** Asya handikapı (ev sahibine göre), **A/Ü** alt/üst gol, **İY/MS** ilk yarı/maç sonucu, **BD** beklenen değer (1 birimlik bahiste ortalama kâr/zarar). Sonuçlar `data/oranlar_*.json` dosyasına da yazılır.
 
 Notlar:
