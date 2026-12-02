@@ -265,57 +265,51 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
 
     simdi = datetime.now(TR)
     olcum = kurallar.Olcumler(VERI / "kurallar_ilk_olcum.json")
-    turler = ("Gol", "MS")
-    sayac = {t: {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "geçti": 0} for t in turler}
+    sayac = {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "geçti": 0}
     gecenler = []
     for fid, (m, e) in sorted(eslesme.items(), key=lambda x: x[1][1]["T"]):
         siteler = kaynak.get(fid, {})
-        for tur, (durum, bahisler) in kurallar.mac_degerlendir(e, siteler, olcum.ilk(fid), simdi, en_az).items():
-            sayac[tur][durum] += 1
-            gecenler += [(e, b) for b in bahisler]
+        durum, ayrinti = kurallar.mac_degerlendir(e, siteler, olcum.ilk(fid), simdi, en_az)
+        sayac[durum] += 1
+        if durum == "geçti":
+            gecenler += [(e, b) for b in ayrinti]
         if siteler:
             olas = [deger.site_olasiliklari(k) for k in siteler.values()]
-            anahtarlar = set().union(*olas)
-            p = {b: sum(o[b] for o in olas if b in o) / sum(b in o for o in olas) for b in anahtarlar}
+            p = {b: sum(o[b] for o in olas if b in o) / sum(b in o for o in olas) for b in olas[0]}
             olcum.ekle(fid, p, deger.iddaa_oranlari(e), simdi)
     olcum.kaydet(simdi)
 
-    print("\n" + "=" * 86)
-    print(f"{len(eslesme)} maç tarandı.            {'Gol':>5} {'MS':>5}")
-    for anahtar, ad in (("kural2", "Kural 2 (çizgi yakın / favori net değil)"),
-                        ("kural3", "Kural 3 (oranlar ters yönde)"),
-                        ("kural4", f"Kural 4 (%{-kurallar.DEGER_ESIGI * 100:.0f}'den pahalı)"),
-                        ("veri yok", "Oranı eksik"),
-                        ("geçti", "BEŞ KURALI GEÇEN")):
-        print(f"  {ad:<42} {sayac['Gol'][anahtar]:>5} {sayac['MS'][anahtar]:>5}")
+    print("\n" + "=" * 78)
+    print(f"{len(eslesme)} maç tarandı:")
+    print(f"  Kural 2'de elenen (ana çizgi iddaa çizgisine çok yakın): {sayac['kural2']}")
+    print(f"  Kural 3'te elenen (oranlar bahsin tersine hareket etti): {sayac['kural3']}")
+    print(f"  Kural 4'te elenen (iddaa %{-kurallar.DEGER_ESIGI * 100:.0f}'den fazla pahalı):     {sayac['kural4']}")
+    print(f"  Oranı eksik:                                            {sayac['veri yok']}")
+    print(f"  BEŞ KURALI GEÇEN:                                       {sayac['geçti']}")
 
     if not gecenler:
-        print("\nBugün kuralları geçen bahis yok. Oynamamak en doğrusu.")
+        print("\nBugün kuralları geçen gol bahsi yok. Oynamamak en doğrusu.")
     else:
         gecenler.sort(key=lambda x: -x[1]["bd"])
-        print(f"\n{'Saat':<6} {'Maç':<32} {'Bahis':<8} {'iddaa':>5} {'Adil':>5} {'Olas.':>5} {'Değer':>6} "
-              f"{'Ana':>8} {'Gol':>4} {'MBS':>3}  Yön")
+        print(f"\n{'Saat':<6} {'Maç':<34} {'Bahis':<8} {'iddaa':>5} {'Adil':>5} {'Olas.':>5} {'Değer':>6} "
+              f"{'Ana':>4} {'Gol':>4} {'MBS':>3}  Yön")
         for e, b in gecenler:
             isaret = "✅" if b["bd"] >= 0 else "🟡"
             iddaa_hareket = (f", iddaa {b['iddaa_ilk']:g}→{b['iddaa']:g}"
                              if b["iddaa_ilk"] and b["iddaa_ilk"] != b["iddaa"] else "")
-            gol = f"{b['gol']:.1f}" if b["gol"] is not None else "-"
-            print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:32]:<32} {b['bahis']:<8} {b['iddaa']:>5.2f} "
-                  f"{b['adil']:>5.2f} {b['olasilik'] * 100:>4.0f}% {b['bd'] * 100:>+5.1f}% {b['ana']:>8} "
-                  f"{gol:>4} {e.get('EMBS', '?'):>3}  {b['yon']} {b['yon_metin']}{iddaa_hareket} {isaret}")
-        print("\nKural 5: tekli ya da en fazla 2 maç oynayın. MBS 2 olan maç ancak 2'li kuponda, "
-              "MBS 3 olan maç bu kurala göre hiç oynanmaz.")
-        oynanir = [(e, b) for e, b in gecenler if str(e.get("EMBS", "1")) in ("1", "2")]
+            print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f} "
+                  f"{b['adil']:>5.2f} {b['olasilik'] * 100:>4.0f}% {b['bd'] * 100:>+5.1f}% {b['ana']:>4g} "
+                  f"{b['gol']:>4.1f} {e.get('EMBS', '?'):>3}  {b['yon']} {b['yon_metin']}{iddaa_hareket} {isaret}")
+        print("\nKural 5: tekli ya da en fazla 2 maç oynayın. MBS 2 olan maç ancak 2'li kuponda, MBS 3 olan maç bu kurala göre hiç oynanmaz.")
         farkli = []
-        for e, b in sorted(oynanir, key=lambda x: -x[1]["olasilik"]):
+        for e, b in sorted(gecenler, key=lambda x: -x[1]["olasilik"]):
             if all(e is not f for f, _ in farkli):
                 farkli.append((e, b))
         if len(farkli) >= 2:
             (e1, b1), (e2, b2) = farkli[:2]
             print(f"En yüksek ihtimalli 2'li: {e1['HN']} {b1['bahis']} + {e2['HN']} {b2['bahis']} → "
                   f"oran {b1['iddaa'] * b2['iddaa']:.2f}, tutma ihtimali %{b1['olasilik'] * b2['olasilik'] * 100:.0f}")
-    print("\nYön: ⚪ ilk ölçüm (karşılaştırma yok), ✅ lehine, 🟡 sabit, ❌ ters.  Ana: gol çizgisi ya da "
-          "Asya handikabı (ev sahibine göre).")
+    print("\nYön: ⚪ ilk ölçüm (karşılaştırma yok), ✅ lehine, 🟡 sabit, ❌ ters.")
     print("Ok yönü için sabah bir kez, maçlardan 1-2 saat önce bir kez daha çalıştırın.")
     print(f"Bu çalışma {api.istek_sayisi} API isteği harcadı.")
     return 0

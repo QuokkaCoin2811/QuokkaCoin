@@ -85,24 +85,22 @@ iddaa bültenini (Nesine'nin herkese açık bülteni, anahtar gerekmez) Pinnacle
 - iddaa genelde %15–20 pay aldığı için çoğu gün liste boş çıkar. Bu normaldir: "oynanacak bahis yok" da bir sonuçtur.
 - Çalıştırma, bülteninde iddaa maçı bulunan turnuva sayısına göre yaklaşık 1 + 3 × (turnuva/5) API isteği harcar.
 
-### Beş kurallı süzgeç: gol ve maç sonucu (`--kurallar`)
+### Beş kurallı gol süzgeci (`--kurallar`)
 
 ```bash
 python -m oranlar --kurallar --gun bugun                         # yalnız Pinnacle ile (~6 istek)
 python -m oranlar --kurallar --gun bugun --keskin pinnacle,singbet,sbobet
 ```
 
-iddaa'nın 1.5 / 2.5 / 3.5 Alt/Üst, maç sonucu (MS) ve çifte şans (ÇŞ) bahislerini sırayla beş kuraldan geçirir:
+iddaa'nın 1.5 / 2.5 / 3.5 Alt/Üst bahislerini sırayla beş kuraldan geçirir:
 
-1. **Ana çizgi:** keskin sitelerde iki tarafın oranının birbirine en yakın olduğu çizgi. Gol için Alt/Üst çizgisi (piyasanın beklediği gol sayısı), maç sonucu için Asya handikabı (favorinin kaç gol farkla kazanması beklendiği).
-2. **Uzaklık:**
-   - Gol: iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı. Ana çizgi büyükse Üst, küçükse Alt seçilir (ana çizgi 3 → 2.5 Üst; ana çizgi 2 → 2.5 Alt; ana çizgi 2.5–2.75 → 2.5 oynanmaz).
-   - Maç sonucu: favori net olmalı. Handikap 0,75 veya daha fazlaysa favorinin MS'i ve çifte şansı, 0,25–0,5 ise yalnız çifte şansı (beraberlik riski) aday olur; handikap 0 ise maç geçilir.
+1. **Ana çizgi:** keskin sitelerde Üst ve Alt oranının birbirine en yakın olduğu gol çizgisi (piyasanın beklediği gol sayısı).
+2. **Uzaklık:** iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı. Ana çizgi büyükse Üst, küçükse Alt seçilir (ana çizgi 3 → 2.5 Üst; ana çizgi 2 → 2.5 Alt; ana çizgi 2.5–2.75 → 2.5 oynanmaz).
 3. **Yön:** bahsin adil olasılığı günün ilk ölçümünden bu yana en az 1 puan düşmüşse elenir (oklar ters).
 4. **Değer:** iddaa oranı × adil olasılık − 1 en az −%12 olmalı (iddaa'nın olağan payından az pahalı).
 5. **Kupon:** tekli ya da en fazla 2 maç. MBS 3 olan maçlar bu kurala göre oynanmaz.
 
-Çıktıda gol ve maç sonucu için ayrı ayrı kaç maçın hangi kuralda elendiği ve kuralları geçen bahisler (iddaa oranı, adil oran, ihtimal, değer, ana çizgi, beklenen gol, MBS, yön) yazar. Oran hareketi için günün ilk ölçümü `data/kurallar_ilk_olcum.json` dosyasında saklanır: **sabah bir kez, maçlardan 1–2 saat önce bir kez daha** çalıştırın. İlk çalıştırmada yön "⚪ ilk ölçüm" görünür.
+Çıktıda kaç maçın hangi kuralda elendiği ve kuralları geçen bahisler (iddaa oranı, adil oran, ihtimal, değer, ana çizgi, beklenen gol, MBS, yön) yazar. Oran hareketi için günün ilk ölçümü `data/kurallar_ilk_olcum.json` dosyasında saklanır: **sabah bir kez, maçlardan 1–2 saat önce bir kez daha** çalıştırın. İlk çalıştırmada yön "⚪ ilk ölçüm" görünür.
 
 Çıktıdaki kısaltmalar: **MS** maç sonucu, **İY** ilk yarı, **AH** Asya handikapı (ev sahibine göre), **A/Ü** alt/üst gol, **İY/MS** ilk yarı/maç sonucu, **BD** beklenen değer (1 birimlik bahiste ortalama kâr/zarar). Sonuçlar `data/oranlar_*.json` dosyasına da yazılır.
 
