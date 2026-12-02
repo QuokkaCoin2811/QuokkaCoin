@@ -4,7 +4,7 @@
 2. Uzaklık: iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı; ana çizgi büyükse Üst,
    küçükse Alt oynanır.
 3. Yön: bahsin adil olasılığı ilk ölçümden bu yana düşmemiş olmalı (oklar ters değil).
-4. Değer: iddaa oranı × adil olasılık − 1, en az −%12 olmalı.
+4. Değer: iddaa oranı × adil olasılık − 1, en az −%20 olmalı.
 5. Kupon: tekli ya da en fazla 2 maç.
 """
 from __future__ import annotations
@@ -16,7 +16,7 @@ from statistics import mean, median
 from . import deger
 
 EN_AZ_UZAKLIK = 0.5
-DEGER_ESIGI = -0.12
+DEGER_ESIGI = -0.20
 HAREKET_ESIGI = 0.01      # olasılıkta 1 puanlık değişim "hareket" sayılır
 EN_AZ_ARA = timedelta(minutes=20)
 IDDAA_CIZGILERI = (1.5, 2.5, 3.5)
