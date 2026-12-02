@@ -320,16 +320,23 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
             print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f} "
                   f"{b['adil']:>5.2f} {b['olasilik'] * 100:>4.0f}% {b['bd'] * 100:>+5.1f}% {b['ana']:>4g} "
                   f"{b['gol']:>4.1f} {e.get('EMBS', '?'):>3}  {b['yon']} {b['yon_metin']}{iddaa_hareket} {isaret}")
-        print("\nKural 5: tekli ya da en fazla 2 maç oynayın. MBS 2 olan maç ancak 2'li kuponda, MBS 3 olan maç bu kurala göre hiç oynanmaz.")
-        oynanir = [(e, b) for e, b in gecenler if str(e.get("EMBS", "1")) in ("1", "2")]
-        farkli = []
-        for e, b in sorted(oynanir, key=lambda x: -x[1]["bd"]):
-            if all(e is not f for f, _ in farkli):
-                farkli.append((e, b))
-        if len(farkli) >= 2:
-            (e1, b1), (e2, b2) = farkli[:2]
-            print(f"En az pahalı 2'li (MBS ≤ 2): {e1['HN']} {b1['bahis']} + {e2['HN']} {b2['bahis']} → "
-                  f"oran {b1['iddaa'] * b2['iddaa']:.2f}, tutma ihtimali %{b1['olasilik'] * b2['olasilik'] * 100:.0f}")
+        print("\nKupon önerileri (MBS kısıtı yok; iddaa'nın kuralı gereği kupondaki maç sayısı en az "
+              "kupondaki en büyük MBS kadar olmalı):")
+        sirali = []
+        for e, b in sorted(gecenler, key=lambda x: -x[1]["bd"]):
+            if all(e is not f for f, _ in sirali):
+                sirali.append((e, b))
+        for n in (1, 2, 3):
+            secim = [(e, b) for e, b in sirali if int(e.get("EMBS") or 1) <= n][:n]
+            if len(secim) < n:
+                continue
+            oran = olas = 1.0
+            for _, b in secim:
+                oran *= b["iddaa"]
+                olas *= b["olasilik"]
+            maclar_ = " + ".join(f"{e['T']} {e['HN']} {b['bahis']}" for e, b in secim)
+            print(f"  {n}'li: {maclar_} → oran {oran:.2f}, tutma ihtimali %{olas * 100:.0f}, "
+                  f"değer %{(oran * olas - 1) * 100:+.1f}")
     print("\nYön: ⚪ ilk ölçüm (karşılaştırma yok), ✅ lehine, 🟡 sabit, ❌ ters.")
     print("Ok yönü için sabah bir kez, maçlardan 1-2 saat önce bir kez daha çalıştırın.")
     print(f"Bu çalışma {api.istek_sayisi} API isteği harcadı.")

@@ -98,7 +98,7 @@ iddaa'nın 1.5 / 2.5 / 3.5 Alt/Üst bahislerini sırayla beş kuraldan geçirir:
 2. **Uzaklık:** iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı. Ana çizgi büyükse Üst, küçükse Alt seçilir (ana çizgi 3 → 2.5 Üst; ana çizgi 2 → 2.5 Alt; ana çizgi 2.5–2.75 → 2.5 oynanmaz).
 3. **Yön:** bahsin adil olasılığı günün ilk ölçümünden bu yana en az 1 puan düşmüşse elenir (oklar ters).
 4. **Değer:** iddaa oranı × adil olasılık − 1, günün iddaa ortalamasından en az 3 puan iyi olmalı. Eşik her taramada otomatik hesaplanır (ör. ortalama −%19 ise eşik −%16); `--deger-esigi -10` ile elle de verilebilir. 0 ve üstü ✅, altı 🟡 işaretlenir.
-5. **Kupon:** tekli ya da en fazla 2 maç. MBS 3 olan maçlar bu kurala göre oynanmaz.
+5. **Kupon:** MBS kısıtı yok. Araç en az pahalı tekli, 2'li ve 3'lü kuponu önerir; iddaa'nın kuralı gereği kupondaki maç sayısı en az kupondaki en büyük MBS kadar olur.
 
 Çıktıda kaç maçın hangi kuralda elendiği ve kuralları geçen bahisler (iddaa oranı, adil oran, ihtimal, değer, ana çizgi, beklenen gol, MBS, yön) yazar. Oran hareketi için günün ilk ölçümü `data/kurallar_ilk_olcum.json` dosyasında saklanır: **sabah bir kez, maçlardan 1–2 saat önce bir kez daha** çalıştırın. İlk çalıştırmada yön "⚪ ilk ölçüm" görünür.
 

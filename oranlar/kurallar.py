@@ -7,7 +7,7 @@
 4. Değer: iddaa oranı × adil olasılık − 1, günün iddaa ortalamasından en az 3 puan
    iyi olmalı (otomatik eşik; ör. ortalama −%17 ise eşik −%14). İddaa'da oynayan biri için
    "iddaa'nın o günkü olağan fiyatından belirgin şekilde ucuz" demektir.
-5. Kupon: tekli ya da en fazla 2 maç.
+5. Kupon: MBS kısıtı yok; en az pahalı tekli, 2'li ve 3'lü kupon önerilir.
 """
 from __future__ import annotations
 
