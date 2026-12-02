@@ -199,6 +199,13 @@ def _iddaa_verisi(api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dic
         e = iddaa.eslestir(m, [x for x in etkinlikler if x["D"] == _zaman(m["startTime"]).astimezone(TR).strftime("%d.%m.%Y")])
         if e:
             eslesme[m["fixtureId"]] = (m, e)
+    # Aynı iddaa maçına birden fazla OddsPapi maçı eşleşirse (ör. genç takımlar) en benzerini tut
+    en_iyi: dict[int, str] = {}
+    for fid, (m, e) in eslesme.items():
+        onceki = en_iyi.get(id(e))
+        if onceki is None or iddaa.eslesme_puani(m, e) > iddaa.eslesme_puani(eslesme[onceki][0], e):
+            en_iyi[id(e)] = fid
+    eslesme = {fid: eslesme[fid] for fid in en_iyi.values()}
     if not eslesme:
         return {}, {}
     turnuvalar = sorted({m["tournamentId"] for m, _ in eslesme.values()})
@@ -301,13 +308,14 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
                   f"{b['adil']:>5.2f} {b['olasilik'] * 100:>4.0f}% {b['bd'] * 100:>+5.1f}% {b['ana']:>4g} "
                   f"{b['gol']:>4.1f} {e.get('EMBS', '?'):>3}  {b['yon']} {b['yon_metin']}{iddaa_hareket} {isaret}")
         print("\nKural 5: tekli ya da en fazla 2 maç oynayın. MBS 2 olan maç ancak 2'li kuponda, MBS 3 olan maç bu kurala göre hiç oynanmaz.")
+        oynanir = [(e, b) for e, b in gecenler if str(e.get("EMBS", "1")) in ("1", "2")]
         farkli = []
-        for e, b in sorted(gecenler, key=lambda x: -x[1]["olasilik"]):
+        for e, b in sorted(oynanir, key=lambda x: -x[1]["bd"]):
             if all(e is not f for f, _ in farkli):
                 farkli.append((e, b))
         if len(farkli) >= 2:
             (e1, b1), (e2, b2) = farkli[:2]
-            print(f"En yüksek ihtimalli 2'li: {e1['HN']} {b1['bahis']} + {e2['HN']} {b2['bahis']} → "
+            print(f"En az pahalı 2'li (MBS ≤ 2): {e1['HN']} {b1['bahis']} + {e2['HN']} {b2['bahis']} → "
                   f"oran {b1['iddaa'] * b2['iddaa']:.2f}, tutma ihtimali %{b1['olasilik'] * b2['olasilik'] * 100:.0f}")
     print("\nYön: ⚪ ilk ölçüm (karşılaştırma yok), ✅ lehine, 🟡 sabit, ❌ ters.")
     print("Ok yönü için sabah bir kez, maçlardan 1-2 saat önce bir kez daha çalıştırın.")

@@ -54,15 +54,16 @@ def benzerlik(a: str, b: str) -> float:
     return r
 
 
+def eslesme_puani(mac: dict, e: dict) -> float:
+    """OddsPapi maçı ile iddaa etkinliğinin benzerliği: saat eşitse 0,3 + iki takım adı benzerliği."""
+    saat = datetime.fromisoformat(mac["startTime"].replace("Z", "+00:00")).astimezone(TR).strftime("%H:%M")
+    return ((e["T"] == saat) * 0.3 + benzerlik(mac["participant1Name"].strip(), e["HN"])
+            + benzerlik(mac["participant2Name"].strip(), e["AN"]))
+
+
 def eslestir(mac: dict, etkinlikler: list[dict], esik: float = 1.5):
     """OddsPapi maçını (participant1Name/2Name/startTime) iddaa etkinliğine eşler."""
-    saat = datetime.fromisoformat(mac["startTime"].replace("Z", "+00:00")).astimezone(TR).strftime("%H:%M")
-    ev, dep = mac["participant1Name"].strip(), mac["participant2Name"].strip()
-
-    def puan(e):
-        return (e["T"] == saat) * 0.3 + benzerlik(ev, e["HN"]) + benzerlik(dep, e["AN"])
-
     if not etkinlikler:
         return None
-    en_iyi = max(etkinlikler, key=puan)
-    return en_iyi if puan(en_iyi) >= esik else None
+    en_iyi = max(etkinlikler, key=lambda e: eslesme_puani(mac, e))
+    return en_iyi if eslesme_puani(mac, en_iyi) >= esik else None
