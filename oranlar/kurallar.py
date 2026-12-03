@@ -105,12 +105,34 @@ def gol_degerleri(e: dict, site_kayitlari: dict) -> list[float]:
     return sonuc
 
 
-def otomatik_esik(degerler: list[float]) -> tuple[float, float | None]:
-    """Günün iddaa ortalamasından OTO_FARK kadar iyi eşik. Dönüş: (eşik, ortalama)."""
-    if len(degerler) < 20:
-        return DEGER_ESIGI, None
-    ort = mean(degerler)
-    return ort + OTO_FARK, ort
+YEDEK_ESIK = -0.15        # hiç kayıtlı eşik yokken ve az maç varken kullanılır
+
+
+def otomatik_esik(degerler: list[float], dosya=None) -> tuple[float, float | None]:
+    """Günün iddaa ortalamasından OTO_FARK kadar iyi eşik. Dönüş: (eşik, ortalama).
+
+    Bültende az maç kaldığında (gece) ortalama güvenilmez; o zaman son 2 günde
+    hesaplanan son eşik, o da yoksa YEDEK_ESIK kullanılır.
+    """
+    if len(degerler) >= 20:
+        ort = mean(degerler)
+        esik = ort + OTO_FARK
+        if dosya is not None:
+            try:
+                dosya.parent.mkdir(exist_ok=True)
+                dosya.write_text(json.dumps({"esik": esik, "ortalama": ort,
+                                             "zaman": datetime.now(timezone.utc).isoformat()}), encoding="utf-8")
+            except OSError:
+                pass
+        return esik, ort
+    if dosya is not None:
+        try:
+            kayit = json.loads(dosya.read_text(encoding="utf-8"))
+            if datetime.now(timezone.utc) - datetime.fromisoformat(kayit["zaman"]) < timedelta(days=2):
+                return kayit["esik"], kayit["ortalama"]
+        except (OSError, ValueError, KeyError):
+            pass
+    return YEDEK_ESIK, None
 
 
 def mac_degerlendir(e: dict, site_kayitlari: dict, ilk: dict | None, simdi: datetime, en_az_site: int,

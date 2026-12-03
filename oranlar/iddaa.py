@@ -40,8 +40,9 @@ def pazar(e: dict, mtid: int, sov: float | None = None) -> dict[int, float]:
 
 def _norm(s: str) -> str:
     s = unicodedata.normalize("NFKD", s).encode("ascii", "ignore").decode().lower()
+    s = re.sub(r"[^a-z ]", " ", s)          # tire, nokta, parantez kelimeleri ayırır
     s = re.sub(_ATILACAK, " ", s)
-    return re.sub(r"[^a-z ]", "", s).strip()
+    return re.sub(r"\s+", " ", s).strip()
 
 
 def benzerlik(a: str, b: str) -> float:
@@ -54,10 +55,26 @@ def benzerlik(a: str, b: str) -> float:
     return r
 
 
+_YAS_GRUBU = re.compile(r"\b(u ?\d{2}|ii|b|reserves?|women|kadın|youth)\b", re.I)
+
+
 def eslesme_puani(mac: dict, e: dict) -> float:
-    """OddsPapi maçı ile iddaa etkinliğinin benzerliği: saat eşitse 0,3 + iki takım adı benzerliği."""
-    saat = datetime.fromisoformat(mac["startTime"].replace("Z", "+00:00")).astimezone(TR).strftime("%H:%M")
-    return ((e["T"] == saat) * 0.3 + benzerlik(mac["participant1Name"].strip(), e["HN"])
+    """OddsPapi maçı ile iddaa etkinliğinin benzerliği: saat eşitse 0,3 + iki takım adı benzerliği.
+
+    Başlama saati 30 dakikadan fazla farklıysa ya da yalnız birinde genç/rezerv/kadın takımı
+    işareti (U21, II, B, Women...) varsa eşleşme sayılmaz.
+    """
+    bas = datetime.fromisoformat(mac["startTime"].replace("Z", "+00:00")).astimezone(TR)
+    try:
+        iddaa_bas = datetime.strptime(f"{e['D']} {e['T']}", "%d.%m.%Y %H:%M").replace(tzinfo=TR)
+        if abs((bas - iddaa_bas).total_seconds()) > 30 * 60:
+            return 0.0
+    except (KeyError, ValueError):
+        pass
+    for op, ia in ((mac["participant1Name"], e["HN"]), (mac["participant2Name"], e["AN"])):
+        if bool(_YAS_GRUBU.search(op)) != bool(_YAS_GRUBU.search(ia)):
+            return 0.0
+    return ((e["T"] == bas.strftime("%H:%M")) * 0.3 + benzerlik(mac["participant1Name"].strip(), e["HN"])
             + benzerlik(mac["participant2Name"].strip(), e["AN"]))
 
 

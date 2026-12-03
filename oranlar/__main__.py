@@ -285,8 +285,10 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
     if a.deger_esigi is not None:
         esik, ort = a.deger_esigi / 100, None
     else:
-        esik, ort = kurallar.otomatik_esik(
-            [d for fid, (m, e) in eslesme.items() for d in kurallar.gol_degerleri(e, kaynak.get(fid, {}))])
+        degerler = [d for fid, (m, e) in eslesme.items() for d in kurallar.gol_degerleri(e, kaynak.get(fid, {}))]
+        esik, ort = kurallar.otomatik_esik(degerler, VERI / "kurallar_son_esik.json")
+        if len(degerler) < 20:
+            print(f"Bültende az maç var ({len(degerler)}); son kayıtlı eşik kullanılıyor.")
     sayac = {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "geçti": 0}
     gecenler, kupon_adaylari = [], []
     for fid, (m, e) in sorted(eslesme.items(), key=lambda x: x[1][1]["T"]):
