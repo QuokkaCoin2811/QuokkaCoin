@@ -105,9 +105,10 @@ Varsayılan olarak yalnız iddaa **2.5 Üst** bahislerini tarar (`--tum-gol` ile
 ```bash
 python -m oranlar --yogun                                    # günün en kalabalık maç aralığı ve tarama saati (1 istek)
 python -m oranlar --kurallar --gun bugun --pencere 17:40-18:30   # yalnız o aralıktaki maçlar (~4 istek)
+python -m oranlar --kurallar --gun bugun --pencere 17:40-18:30 --mbs-kupon   # kupon boyutu MBS'ye göre
 ```
 
-`--yogun`, iddaa'da 2.5 Alt/Üst oranı açık ve OddsPapi'de de bulunan maçları sayar; 60 dakikalık en kalabalık başlama aralığını ve tarama saatini (ilk maçtan 35 dk önce: kadrolar açıklanmış, kupona 15–20 dk kalır) yazar. Önerilen akış: sabah `--yogun`, ardından aynı `--pencere` ile bir ilk ölçüm (yön kuralı için), tarama saatinde ikinci ve asıl tarama. Günde yaklaşık 9 istek eder. Pencereli taramada maç az olduğu için otomatik eşik, son 7 günde kaydedilen eşikten alınır.
+`--yogun`, iddaa'da 2.5 Alt/Üst oranı açık ve OddsPapi'de de bulunan maçları sayar; 60 dakikalık en kalabalık başlama aralığını ve tarama saatini (ilk maçtan 35 dk önce: kadrolar açıklanmış, kupona 15–20 dk kalır) yazar. Önerilen akış: sabah `--yogun`, ardından aynı `--pencere` ile bir ilk ölçüm (yön kuralı için), tarama saatinde ikinci ve asıl tarama. Günde yaklaşık 9 istek eder. `--mbs-kupon` ile kupon boyutunu beş kuralı geçen maçların MBS'si belirler: MBS 3'lü maç varsa onu içeren 3'lü, MBS 1–2 ise 2'li kupon kurulur (oran alt sınırları aynı kalır); kuralı geçen maç yoksa kupon yapılmaz. Pencereli taramada maç az olduğu için otomatik eşik, son 7 günde kaydedilen eşikten alınır.
 
 Çıktıda kaç maçın hangi kuralda elendiği ve kuralları geçen bahisler (iddaa oranı, adil oran, ihtimal, değer, ana çizgi, beklenen gol, MBS, yön) yazar. Oran hareketi için günün ilk ölçümü `data/kurallar_ilk_olcum.json` dosyasında saklanır: **sabah bir kez, maçlardan 1–2 saat önce bir kez daha** çalıştırın. İlk çalıştırmada yön "⚪ ilk ölçüm" görünür.
 

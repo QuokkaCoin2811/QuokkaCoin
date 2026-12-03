@@ -177,11 +177,12 @@ KUPON_BOYUTLARI = (2, 3, 15)
 EN_AZ_KUPON_ORANI = 2.0
 
 
-def kupon_kur(adaylar: list, n: int, en_az_oran: float = EN_AZ_KUPON_ORANI):
+def kupon_kur(adaylar: list, n: int, en_az_oran: float = EN_AZ_KUPON_ORANI, zorunlu: set | None = None):
     """Adaylardan (maç başına bir bahis) n maçlık, toplam oranı en az `en_az_oran` olan
     ve değeri (çarpım olarak) en iyi kuponu seçer. iddaa'nın MBS kuralına uyar.
 
     adaylar: [(etkinlik, bahis)] ; bahis sözlüğünde 'iddaa', 'olasilik', 'bd' bulunur.
+    zorunlu: verilirse kupon bu etkinliklerden (id(e)) en az birini içermek zorundadır.
     Dönüş: seçilen [(etkinlik, bahis)] ya da None.
     """
     from itertools import combinations
@@ -200,6 +201,8 @@ def kupon_kur(adaylar: list, n: int, en_az_oran: float = EN_AZ_KUPON_ORANI):
     if comb(len(uygun), n) <= 300_000:
         en_iyi = None
         for secim in combinations(uygun, n):
+            if zorunlu and not any(id(e) in zorunlu for e, _ in secim):
+                continue
             if oran_(secim) >= en_az_oran and (en_iyi is None or deger_(secim) > deger_(en_iyi)):
                 en_iyi = secim
         return list(en_iyi) if en_iyi else None

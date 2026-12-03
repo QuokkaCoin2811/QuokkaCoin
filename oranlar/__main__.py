@@ -115,6 +115,9 @@ def calistir(argv: list[str] | None = None) -> int:
     ap.add_argument("--kasa", type=float, help="--iddaa: toplam bahis bütçeniz; bahis başına önerilen tutarı hesaplar")
     ap.add_argument("--pencere",
                     help="yalnız bu saat aralığında başlayan maçlar (Türkiye saati), ör. 22:30-23:15. Az maç = az istek")
+    ap.add_argument("--mbs-kupon", action="store_true",
+                    help="--kurallar: kupon boyutunu beş kuralı geçen maçların MBS'si belirler "
+                         "(MBS 3 varsa 3'lü, MBS 1-2 ise 2'li; kupon o maçı içerir)")
     ap.add_argument("--yogun", action="store_true",
                     help="iddaa bülteninden günün en yoğun maç saatini ve tarama saatini bul (1 API isteği)")
     a = ap.parse_args(argv)
@@ -397,10 +400,22 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
         boyut, _, oran_s = parca.strip().partition(":")
         if boyut:
             kuponlar.append((int(boyut), float(oran_s or 2.0)))
+    zorunlular = {}
+    if a.mbs_kupon:
+        # Kupon boyutu, beş kuralı geçen maçların MBS'sinden: MBS 3 → 3'lü, MBS 1-2 → 2'li
+        en_az_oranlar = dict(kuponlar)
+        kuponlar = []
+        for e, _ in gecenler:
+            n = max(2, int(e.get("EMBS") or 1))
+            zorunlular.setdefault(n, set()).add(id(e))
+        kuponlar = [(n, en_az_oranlar.get(n, kurallar.EN_AZ_KUPON_ORANI)) for n in sorted(zorunlular)]
+        print("\nKuponlar MBS'ye göre: " + (", ".join(
+            f"{n}'li (MBS {'1-2' if n == 2 else n} olan {len(zorunlular[n])} maç kuralları geçti)"
+            for n in sorted(zorunlular)) if zorunlular else "beş kuralı geçen maç yok, kupon yok."))
     print(f"\nKuponlar (aday: kural 2 ve 3'ü geçen {len(kupon_adaylari)} maç, toplam oranı eşiği aşan ve "
           f"değeri en iyi kombinasyon seçilir; * = kural 4'ün altında):")
     for n, en_az_oran in sorted(kuponlar):
-        secim = kurallar.kupon_kur(kupon_adaylari, n, en_az_oran)
+        secim = kurallar.kupon_kur(kupon_adaylari, n, en_az_oran, zorunlular.get(n))
         if not secim:
             print(f"\n  {n}'li (en az {en_az_oran:.2f}): kurulamadı, yeterli aday yok ya da oran yetmiyor.")
             continue
