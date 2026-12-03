@@ -23,6 +23,7 @@ import sys
 from datetime import datetime, timedelta, timezone
 
 import csv
+from statistics import median
 
 from . import deger, iddaa, kurallar
 from .analiz import mac_analizi, oranlari_cikar, ortak_kararlar, pazar_tablosu
@@ -118,6 +119,8 @@ def calistir(argv: list[str] | None = None) -> int:
     ap.add_argument("--mbs-kupon", action="store_true",
                     help="--kurallar: kupon boyutunu beş kuralı geçen maçların MBS'si belirler "
                          "(MBS 3 varsa 3'lü, MBS 1-2 ise 2'li; kupon o maçı içerir)")
+    ap.add_argument("--detay", action="store_true",
+                    help="--kurallar: taranan her maçı (elenenler dahil) ana çizgi, ihtimal, oran ve elenme nedeniyle listele")
     ap.add_argument("--yogun", action="store_true",
                     help="iddaa bülteninden günün en yoğun maç saatini ve tarama saatini bul (1 API isteği)")
     a = ap.parse_args(argv)
@@ -352,11 +355,13 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
         if len(degerler) < 20:
             print(f"Bültende az maç var ({len(degerler)}); son kayıtlı eşik kullanılıyor.")
     sayac = {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "geçti": 0}
-    gecenler, kupon_adaylari = [], []
+    gecenler, kupon_adaylari, detaylar = [], [], []
     for fid, (m, e) in sorted(eslesme.items(), key=lambda x: x[1][1]["T"]):
         siteler = kaynak.get(fid, {})
         durum, ayrinti = kurallar.mac_degerlendir(e, siteler, olcum.ilk(fid), simdi, en_az, esik)
         sayac[durum] += 1
+        if a.detay:
+            detaylar.append((e, durum, siteler, olcum.ilk(fid)))
         if durum == "geçti":
             gecenler += [(e, b) for b in ayrinti]
         # Kupon için aday: kural 2 ve 3'ü geçen en iyi bahis (kural 4 kupon kurulurken değere göre gözetilir)
@@ -382,6 +387,24 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
     print(f"  Oranı eksik:                                            {sayac['veri yok']}")
     print(f"  BEŞ KURALI GEÇEN:                                       {sayac['geçti']}")
 
+    if detaylar:
+        neden = {"veri yok": "oran eksik", "kural2": "K2 çizgi", "kural3": "K3 yön ❌", "kural4": "K4 pahalı",
+                 "geçti": "GEÇTİ 📌"}
+        print(f"\nTaranan maçlar (2.5 Üst):\n{'Saat':<6} {'Maç':<34} {'Ana':>4} {'Gol':>4} {'iddaa':>5} "
+              f"{'Olas.':>5} {'Değer':>6} {'MBS':>3}  {'Yön':<12} Sonuç")
+        for e, durum, siteler, ilk in detaylar:
+            anlar = [x for x in (kurallar.ana_cizgi(k) for k in siteler.values()) if x]
+            olas = [deger.site_olasiliklari(k) for k in siteler.values()]
+            ps = [o["2.5 Üst"] for o in olas if "2.5 Üst" in o]
+            oran = deger.iddaa_oranlari(e).get("2.5 Üst")
+            ana = f"{median(c for c, _ in anlar):g}" if anlar else "-"
+            gol = f"{sum(l for _, l in anlar) / len(anlar):.1f}" if anlar else "-"
+            pp = sum(ps) / len(ps) if ps else None
+            yon = kurallar._hareket(ilk, "2.5 Üst", pp, simdi)[:2] if pp else ("", "")
+            print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {ana:>4} {gol:>4} "
+                  f"{(f'{oran:.2f}' if oran else '-'):>5} {(f'{pp * 100:.0f}%' if pp else '-'):>5} "
+                  f"{(f'{(oran * pp - 1) * 100:+.1f}%' if oran and pp else '-'):>6} {e.get('EMBS', '?'):>3}  "
+                  f"{(yon[0] + ' ' + yon[1]):<12} {neden[durum] if oran else 'iddaa oranı kapalı'}")
     if not gecenler:
         print("\nBugün kuralları geçen gol bahsi yok. Oynamamak en doğrusu.")
     else:
