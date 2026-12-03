@@ -100,6 +100,15 @@ Varsayılan olarak yalnız iddaa **2.5 Üst** bahislerini tarar (`--tum-gol` ile
 4. **Değer:** iddaa oranı × adil olasılık − 1, günün iddaa ortalamasından en az 3 puan iyi olmalı. Eşik her taramada otomatik hesaplanır (ör. ortalama −%19 ise eşik −%16); `--deger-esigi -10` ile elle de verilebilir. 0 ve üstü ✅, altı 🟡 işaretlenir.
 5. **Kupon:** MBS kısıtı yok. Araç 2'li (toplam oran en az 1.95), 3'lü (en az 2.00) ve 15'li (en az 2.00) kupon kurar; aday maçlar kural 2 ve 3'ü geçenlerdir, oran eşiğini aşan en az pahalı kombinasyon seçilir (`--kupon 2:1.95,3:2.0,15:2.0`); iddaa'nın kuralı gereği kupondaki maç sayısı en az kupondaki en büyük MBS kadar olur.
 
+**En yoğun saatte tarama:**
+
+```bash
+python -m oranlar --yogun                                    # günün en kalabalık maç aralığı ve tarama saati (1 istek)
+python -m oranlar --kurallar --gun bugun --pencere 17:40-18:30   # yalnız o aralıktaki maçlar (~4 istek)
+```
+
+`--yogun`, iddaa'da 2.5 Alt/Üst oranı açık ve OddsPapi'de de bulunan maçları sayar; 60 dakikalık en kalabalık başlama aralığını ve tarama saatini (ilk maçtan 35 dk önce: kadrolar açıklanmış, kupona 15–20 dk kalır) yazar. Önerilen akış: sabah `--yogun`, ardından aynı `--pencere` ile bir ilk ölçüm (yön kuralı için), tarama saatinde ikinci ve asıl tarama. Günde yaklaşık 9 istek eder. Pencereli taramada maç az olduğu için otomatik eşik, son 7 günde kaydedilen eşikten alınır.
+
 Çıktıda kaç maçın hangi kuralda elendiği ve kuralları geçen bahisler (iddaa oranı, adil oran, ihtimal, değer, ana çizgi, beklenen gol, MBS, yön) yazar. Oran hareketi için günün ilk ölçümü `data/kurallar_ilk_olcum.json` dosyasında saklanır: **sabah bir kez, maçlardan 1–2 saat önce bir kez daha** çalıştırın. İlk çalıştırmada yön "⚪ ilk ölçüm" görünür.
 
 Çıktıdaki kısaltmalar: **MS** maç sonucu, **İY** ilk yarı, **AH** Asya handikapı (ev sahibine göre), **A/Ü** alt/üst gol, **İY/MS** ilk yarı/maç sonucu, **BD** beklenen değer (1 birimlik bahiste ortalama kâr/zarar). Sonuçlar `data/oranlar_*.json` dosyasına da yazılır.

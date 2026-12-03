@@ -111,7 +111,7 @@ YEDEK_ESIK = -0.15        # hiç kayıtlı eşik yokken ve az maç varken kullan
 def otomatik_esik(degerler: list[float], dosya=None) -> tuple[float, float | None]:
     """Günün iddaa ortalamasından OTO_FARK kadar iyi eşik. Dönüş: (eşik, ortalama).
 
-    Bültende az maç kaldığında (gece) ortalama güvenilmez; o zaman son 2 günde
+    Bültende az maç kaldığında (gece) ortalama güvenilmez; o zaman son 7 günde
     hesaplanan son eşik, o da yoksa YEDEK_ESIK kullanılır.
     """
     if len(degerler) >= 20:
@@ -128,7 +128,7 @@ def otomatik_esik(degerler: list[float], dosya=None) -> tuple[float, float | Non
     if dosya is not None:
         try:
             kayit = json.loads(dosya.read_text(encoding="utf-8"))
-            if datetime.now(timezone.utc) - datetime.fromisoformat(kayit["zaman"]) < timedelta(days=2):
+            if datetime.now(timezone.utc) - datetime.fromisoformat(kayit["zaman"]) < timedelta(days=7):
                 return kayit["esik"], kayit["ortalama"]
         except (OSError, ValueError, KeyError):
             pass

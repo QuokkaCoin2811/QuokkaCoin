@@ -35,6 +35,56 @@ def _zaman(s: str) -> datetime:
     return datetime.fromisoformat(s.replace("Z", "+00:00"))
 
 
+def _gun(metin: str):
+    bugun = datetime.now(TR).date()
+    gun = {"bugun": bugun, "yarin": bugun + timedelta(days=1)}.get(metin.lower())
+    return gun or datetime.strptime(metin, "%Y-%m-%d").date()
+
+
+def yogun_raporu(a, pencere_dk: int = 60, hazirlik_dk: int = 35) -> int:
+    """Günün iddaa 2.5 Alt/Üst açık futbol maçlarından en kalabalık başlama saati aralığını bulur.
+
+    Tarama saati = aralığın ilk maçından `hazirlik_dk` dakika önce (kadrolar açıklanmış,
+    kupon yatırmaya 15-20 dakika kalır). Nesine bülteni + OddsPapi maç listesi (1 istek).
+    """
+    from collections import Counter
+
+    gun = _gun(a.gun or "bugun")
+    simdi = datetime.now(TR)
+    hazirlik = timedelta(minutes=hazirlik_dk)
+    etk = [e for e in iddaa.futbol(iddaa.bulten_cek(), gun) if iddaa.pazar(e, iddaa.ALT_UST[2.5])]
+    # Yalnız OddsPapi'de de bulunan (taranabilecek) maçlar sayılır: 1 API isteği
+    bas_g = datetime(gun.year, gun.month, gun.day, tzinfo=TR)
+    fmt = "%Y-%m-%dT%H:%M:%SZ"
+    try:
+        api = OddsPapi()
+        op = api.maclar(bas_g.astimezone(timezone.utc).strftime(fmt),
+                        (bas_g + timedelta(days=1)).astimezone(timezone.utc).strftime(fmt))
+        etk = [e for e in etk if any(iddaa.eslesme_puani(m, e) >= 1.5 for m in op)]
+        print(f"(OddsPapi ile eşleşen maçlar sayıldı; {api.istek_sayisi} API isteği)")
+    except ApiHatasi as h:
+        print(f"OddsPapi okunamadı ({h}); yalnız iddaa bülteni sayılıyor.")
+    saatler = sorted(datetime.strptime(f"{e['D']} {e['T']}", "%d.%m.%Y %H:%M").replace(tzinfo=TR) for e in etk)
+    saatler = [t for t in saatler if t - hazirlik > simdi]
+    if not saatler:
+        print("Bu gün için taranacak saati gelmemiş maç kalmadı.")
+        return 0
+    print(f"{gun:%d.%m.%Y}: iddaa'da 2.5 Alt/Üst oranı açık, henüz taranabilecek {len(saatler)} maç.")
+    for saat, n in sorted(Counter(t.strftime("%H:00") for t in saatler).items()):
+        print(f"  {saat}  {'#' * n} {n}")
+    pen = timedelta(minutes=pencere_dk)
+
+    def sayi(s):
+        return sum(s <= t < s + pen for t in saatler)
+    bas = max(saatler, key=lambda s: (sayi(s), -s.timestamp()))
+    icinde = [t for t in saatler if bas <= t < bas + pen]
+    son = icinde[-1]
+    print(f"\nEn yoğun aralık: {bas:%H:%M}-{son:%H:%M} ({len(icinde)} maç). "
+          f"Tarama saati: {bas - hazirlik:%H:%M}, kupon en geç {bas - timedelta(minutes=5):%H:%M}.")
+    print(f"YOGUN_PENCERE={bas:%H:%M}-{son:%H:%M} TARAMA={bas - hazirlik:%H:%M}")
+    return 0
+
+
 def calistir(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(prog="python -m oranlar", description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -63,7 +113,13 @@ def calistir(argv: list[str] | None = None) -> int:
                          "--kurallar: pinnacle). Az site = az istek")
     ap.add_argument("--en-az-site", type=int, default=2, help="--iddaa: adil oran için gereken en az site sayısı")
     ap.add_argument("--kasa", type=float, help="--iddaa: toplam bahis bütçeniz; bahis başına önerilen tutarı hesaplar")
+    ap.add_argument("--pencere",
+                    help="yalnız bu saat aralığında başlayan maçlar (Türkiye saati), ör. 22:30-23:15. Az maç = az istek")
+    ap.add_argument("--yogun", action="store_true",
+                    help="iddaa bülteninden günün en yoğun maç saatini ve tarama saatini bul (1 API isteği)")
     a = ap.parse_args(argv)
+    if a.yogun:
+        return yogun_raporu(a)
 
     bahisciler = [b.strip() for b in a.bahisciler.split(",") if b.strip()]
     referans = None if a.referans.lower() in ("yok", "none", "") or a.ortak else a.referans
@@ -73,9 +129,7 @@ def calistir(argv: list[str] | None = None) -> int:
         simdi = datetime.now(timezone.utc)
         bitis = simdi + timedelta(hours=a.saat)
         if a.gun:
-            bugun = datetime.now(TR).date()
-            gun = {"bugun": bugun, "yarin": bugun + timedelta(days=1)}.get(a.gun.lower())
-            gun = gun or datetime.strptime(a.gun, "%Y-%m-%d").date()
+            gun = _gun(a.gun)
             bas = datetime(gun.year, gun.month, gun.day, tzinfo=TR)
             simdi, bitis = max(simdi, bas.astimezone(timezone.utc)), (bas + timedelta(days=1)).astimezone(timezone.utc)
         fmt = "%Y-%m-%dT%H:%M:%SZ"
@@ -83,6 +137,11 @@ def calistir(argv: list[str] | None = None) -> int:
             m for m in api.maclar(simdi.strftime(fmt), bitis.strftime(fmt))
             if m.get("statusId") == 0 and _zaman(m["startTime"]) > simdi
         ]
+        if a.pencere:
+            gun = _gun(a.gun or "bugun")
+            p1, p2 = (datetime.combine(gun, datetime.strptime(x.strip(), "%H:%M").time(), TR)
+                      for x in a.pencere.split("-"))
+            maclar = [m for m in maclar if p1 <= _zaman(m["startTime"]) <= p2]
         if not maclar:
             print("Bu aralıkta başlamamış, oranı olan maç yok.")
             return 0
