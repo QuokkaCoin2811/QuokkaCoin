@@ -63,6 +63,9 @@ def yogun_raporu(a, pencere_dk: int = 60, hazirlik_dk: int = 35) -> int:
                         (bas_g + timedelta(days=1)).astimezone(timezone.utc).strftime(fmt))
         etk = [e for e in etk if any(iddaa.eslesme_puani(m, e) >= 1.5 for m in op)]
         print(f"(OddsPapi ile eşleşen maçlar sayıldı; {api.istek_sayisi} API isteği)")
+        k = api.kota()
+        if k:
+            print(f"KOTA: {k[0]}/{k[1]} kullanıldı, {k[1] - k[0]} kaldı.")
     except ApiHatasi as h:
         print(f"OddsPapi okunamadı ({h}); yalnız iddaa bülteni sayılıyor.")
     saatler = sorted(datetime.strptime(f"{e['D']} {e['T']}", "%d.%m.%Y %H:%M").replace(tzinfo=TR) for e in etk)
@@ -462,6 +465,9 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
     print("\nYön: ⚪ ilk ölçüm (karşılaştırma yok), ✅ lehine, 🟡 sabit, ❌ ters.")
     print("Ok yönü için sabah bir kez, maçlardan 1-2 saat önce bir kez daha çalıştırın.")
     print(f"Bu çalışma {api.istek_sayisi} API isteği harcadı.")
+    k = api.kota()
+    if k:
+        print(f"KOTA: {k[0]}/{k[1]} kullanıldı, {k[1] - k[0]} kaldı.")
     return 0
 
 

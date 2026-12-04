@@ -57,6 +57,16 @@ class OddsPapi:
                 raise ApiHatasi(f"{yol}: HTTP {h.code} {govde}") from None
         raise ApiHatasi(f"{yol}: çok fazla istek (429)")
 
+    def kota(self) -> tuple[int, int] | None:
+        """(kullanılan, limit). Hesap bilgisi isteği kotadan düşmez."""
+        try:
+            d = self._get("account")
+            self.istek_sayisi -= 1
+            a = next(x for x in d["subscriptions"] if x.get("is_active"))
+            return a["request_count"], a["request_limit"]
+        except Exception:
+            return None
+
     def maclar(self, baslangic: str, bitis: str, spor_id: int = 10) -> list[dict]:
         return self._get("fixtures", sportId=spor_id, **{"from": baslangic, "to": bitis}, hasOdds="true")
 
