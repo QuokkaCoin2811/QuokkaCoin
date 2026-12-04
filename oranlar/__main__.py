@@ -440,6 +440,11 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
           f"değeri en iyi kombinasyon seçilir; 📌 olmalı = beş kuralı geçti, * = kural 4'ün altında):")
     for n, en_az_oran in sorted(kuponlar):
         secim = kurallar.kupon_kur(kupon_adaylari, n, en_az_oran, zorunlular.get(n))
+        if not secim and a.mbs_kupon and n == 2 and 3 not in zorunlular:
+            # 2.5 Üst oranları düşük olduğundan 2'li 1.95'e çoğu gün ulaşmaz: 📌 maçları 3'lüyle dene
+            print(f"\n  2'li (en az {en_az_oran:.2f}) oran yetmediği için kurulamadı; 📌 maçlarla 3'lü deneniyor.")
+            n, en_az_oran = 3, en_az_oranlar.get(3, kurallar.EN_AZ_KUPON_ORANI)
+            secim = kurallar.kupon_kur(kupon_adaylari, n, en_az_oran, zorunlular.get(2))
         if not secim:
             print(f"\n  {n}'li (en az {en_az_oran:.2f}): kurulamadı, yeterli aday yok ya da oran yetmiyor.")
             continue
