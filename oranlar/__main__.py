@@ -42,7 +42,7 @@ def _gun(metin: str):
     return gun or datetime.strptime(metin, "%Y-%m-%d").date()
 
 
-def yogun_raporu(a, pencere_dk: int = 60, hazirlik_dk: int = 35) -> int:
+def yogun_raporu(a, pencere_dk: int = 60, hazirlik_dk: int = 40) -> int:
     """Günün iddaa 2.5 Alt/Üst açık futbol maçlarından en kalabalık başlama saati aralığını bulur.
 
     Tarama saati = aralığın ilk maçından `hazirlik_dk` dakika önce (kadrolar açıklanmış,
