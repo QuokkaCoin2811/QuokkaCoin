@@ -108,19 +108,29 @@ def gol_degerleri(e: dict, site_kayitlari: dict) -> list[float]:
 YEDEK_ESIK = -0.15        # hiç kayıtlı eşik yokken ve az maç varken kullanılır
 
 
-def otomatik_esik(degerler: list[float], dosya=None) -> tuple[float, float | None]:
+def otomatik_esik(degerler: list[float], dosya=None, gun: str | None = None) -> tuple[float, float | None]:
     """Günün iddaa ortalamasından OTO_FARK kadar iyi eşik. Dönüş: (eşik, ortalama).
+
+    gun verilirse eşik o gün için kilitlenir: günün ilk hesabı kaydedilir, sonraki taramalar
+    aynı eşiği kullanır (başlayan maçlar düştükçe eşik kaymasın).
 
     Bültende az maç kaldığında (gece) ortalama güvenilmez; o zaman son 7 günde
     hesaplanan son eşik, o da yoksa YEDEK_ESIK kullanılır.
     """
+    if gun and dosya is not None:
+        try:
+            kayit = json.loads(dosya.read_text(encoding="utf-8"))
+            if kayit.get("gun") == gun:
+                return kayit["esik"], kayit["ortalama"]
+        except (OSError, ValueError, KeyError):
+            pass
     if len(degerler) >= 20:
         ort = mean(degerler)
         esik = ort + OTO_FARK
         if dosya is not None:
             try:
                 dosya.parent.mkdir(exist_ok=True)
-                dosya.write_text(json.dumps({"esik": esik, "ortalama": ort,
+                dosya.write_text(json.dumps({"esik": esik, "ortalama": ort, "gun": gun,
                                              "zaman": datetime.now(timezone.utc).isoformat()}), encoding="utf-8")
             except OSError:
                 pass

@@ -402,6 +402,7 @@ def pinnapi_kurallar(a) -> int:
         gec = [m for m in hepsi if ust <= _zaman(m["startTime"]) < bas + timedelta(days=1)]
         es2 = _bulten_eslestir(gec) if gec else {}
         sonra = (es2, {fid: {"pinnacle": m["_kayit"]} for fid, (m, _) in es2.items()})
+    a.gun_kilidi = bas.date().isoformat() if a.pencere else None
     return kurallar_raporu(a, api, maclar, {}, {}, veri=(eslesme, kaynak), sonra=sonra, gun_degerleri=gun_degerleri)
 
 
@@ -460,7 +461,8 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
     else:
         degerler = gun_degerleri if gun_degerleri else \
             [d for fid, (m, e) in eslesme.items() for d in kurallar.gol_degerleri(e, kaynak.get(fid, {}))]
-        esik, ort = kurallar.otomatik_esik(degerler, VERI / "kurallar_son_esik.json")
+        esik, ort = kurallar.otomatik_esik(degerler, VERI / "kurallar_son_esik.json",
+                                           gun=a.gun_kilidi if gun_degerleri else None)
         if len(degerler) < 20:
             print(f"Bültende az maç var ({len(degerler)}); son kayıtlı eşik kullanılıyor.")
     sayac = {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "geçti": 0}
