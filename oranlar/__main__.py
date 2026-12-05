@@ -65,7 +65,8 @@ def yogun_raporu(a, pencere_dk: int = 60, hazirlik_dk: int = 40) -> int:
             api = OddsPapi()
             op = api.maclar(bas_g.astimezone(timezone.utc).strftime(fmt),
                             (bas_g + timedelta(days=1)).astimezone(timezone.utc).strftime(fmt))
-        etk = [e for e in etk if any(iddaa.eslesme_puani(m, e) >= 1.5 for m in op)]
+        etk = [e for e in etk if not iddaa.genc_ya_da_kadin(e["HN"], e["AN"])
+               and any(iddaa.eslesme_puani(m, e) >= 1.5 for m in op)]
         print(f"({type(api).__name__} ile eşleşen maçlar sayıldı; {api.istek_sayisi} API isteği)")
         k = api.kota() if hasattr(api, "kota") else None
         if k:
@@ -316,7 +317,11 @@ def _bulten_eslestir(maclar: list[dict]) -> dict:
         onceki = en_iyi.get(id(e))
         if onceki is None or iddaa.eslesme_puani(m, e) > iddaa.eslesme_puani(eslesme[onceki][0], e):
             en_iyi[id(e)] = fid
-    return {fid: eslesme[fid] for fid in en_iyi.values()}
+    eslesme = {fid: eslesme[fid] for fid in en_iyi.values()}
+    # Kullanıcı isteği: genç (U19/U21/U23...) ve kadın takımı maçları taranmaz
+    return {fid: (m, e) for fid, (m, e) in eslesme.items()
+            if not iddaa.genc_ya_da_kadin(e["HN"], e["AN"], m["participant1Name"], m["participant2Name"],
+                                          m.get("tournamentName", ""))}
 
 
 def _keskin(a, varsayilan: str) -> list[str]:

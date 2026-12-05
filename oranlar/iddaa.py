@@ -58,6 +58,14 @@ def benzerlik(a: str, b: str) -> float:
 _YAS_GRUBU = re.compile(r"\b(u ?\d{2}|ii|b|reserves?|women|kadın|youth)\b|\(k\)", re.I)
 
 
+_GENC_KADIN = re.compile(r"\bu ?(1[5-9]|2[0-3])\b|\(k\)|\bwomen\b|\bkadın\b|\bfemenin[oa]?\b", re.I)
+
+
+def genc_ya_da_kadin(*isimler: str) -> bool:
+    """U19/U21/U23 gibi yaş grubu ya da kadın takımı maçı mı? (taramalardan çıkarılır)"""
+    return any(_GENC_KADIN.search(i or "") for i in isimler)
+
+
 def eslesme_puani(mac: dict, e: dict) -> float:
     """OddsPapi maçı ile iddaa etkinliğinin benzerliği: saat eşitse 0,3 + iki takım adı benzerliği.
 

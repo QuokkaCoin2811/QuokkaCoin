@@ -100,6 +100,8 @@ Varsayılan olarak yalnız iddaa **2.5 Üst** bahislerini tarar (`--tum-gol` ile
 4. **Değer:** iddaa oranı × adil olasılık − 1, günün iddaa ortalamasından en az 3 puan iyi olmalı. Eşik her taramada otomatik hesaplanır (ör. ortalama −%19 ise eşik −%16); `--deger-esigi -10` ile elle de verilebilir. 0 ve üstü ✅, altı 🟡 işaretlenir.
 5. **Kupon:** MBS kısıtı yok. Araç 2'li (toplam oran en az 1.95), 3'lü (en az 2.00) ve 15'li (en az 2.00) kupon kurar; aday maçlar kural 2 ve 3'ü geçenlerdir, oran eşiğini aşan en az pahalı kombinasyon seçilir (`--kupon 2:1.95,3:2.0,15:2.0`); iddaa'nın kuralı gereği kupondaki maç sayısı en az kupondaki en büyük MBS kadar olur.
 
+Genç takım (U17–U23) ve kadın takımı maçları taramalara alınmaz.
+
 **pinnapi ile tarama (varsayılan):** `.env` dosyasında `PINNAPI_KEY` varsa `--kurallar` ve `--yogun` Pinnacle oranlarını [pinnapi.com](https://pinnapi.com)'dan alır. Tek istekle tüm maç öncesi futbol maçları ve bütün gol çizgileri geldiği için bir tarama **1 istek** eder (ücretsiz plan günde 100 istek). OddsPapi'ye dönmek için `--kaynak oddspapi`.
 
 **En yoğun saatte tarama:**
