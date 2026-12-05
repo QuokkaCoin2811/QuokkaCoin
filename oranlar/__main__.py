@@ -25,7 +25,7 @@ from datetime import datetime, timedelta, timezone
 import csv
 from statistics import median
 
-from . import deger, iddaa, kurallar
+from . import deger, iddaa, kurallar, pinnapi
 from .analiz import mac_analizi, oranlari_cikar, ortak_kararlar, pazar_tablosu
 from .api import VERI, ApiHatasi, OddsPapi
 
@@ -58,12 +58,16 @@ def yogun_raporu(a, pencere_dk: int = 60, hazirlik_dk: int = 35) -> int:
     bas_g = datetime(gun.year, gun.month, gun.day, tzinfo=TR)
     fmt = "%Y-%m-%dT%H:%M:%SZ"
     try:
-        api = OddsPapi()
-        op = api.maclar(bas_g.astimezone(timezone.utc).strftime(fmt),
-                        (bas_g + timedelta(days=1)).astimezone(timezone.utc).strftime(fmt))
+        if (a.kaynak or ("pinnapi" if pinnapi.anahtar_bul() else "oddspapi")) == "pinnapi":
+            api = pinnapi.Pinnapi()
+            op = api.maclar()
+        else:
+            api = OddsPapi()
+            op = api.maclar(bas_g.astimezone(timezone.utc).strftime(fmt),
+                            (bas_g + timedelta(days=1)).astimezone(timezone.utc).strftime(fmt))
         etk = [e for e in etk if any(iddaa.eslesme_puani(m, e) >= 1.5 for m in op)]
-        print(f"(OddsPapi ile eşleşen maçlar sayıldı; {api.istek_sayisi} API isteği)")
-        k = api.kota()
+        print(f"({type(api).__name__} ile eşleşen maçlar sayıldı; {api.istek_sayisi} API isteği)")
+        k = api.kota() if hasattr(api, "kota") else None
         if k:
             print(f"KOTA: {k[0]}/{k[1]} kullanıldı, {k[1] - k[0]} kaldı.")
     except ApiHatasi as h:
@@ -124,11 +128,19 @@ def calistir(argv: list[str] | None = None) -> int:
                          "(MBS 3 varsa 3'lü, MBS 1-2 ise 2'li; kupon o maçı içerir)")
     ap.add_argument("--detay", action="store_true",
                     help="--kurallar: taranan her maçı (elenenler dahil) ana çizgi, ihtimal, oran ve elenme nedeniyle listele")
+    ap.add_argument("--kaynak", choices=("pinnapi", "oddspapi"),
+                    help="--kurallar / --yogun için Pinnacle oran kaynağı (varsayılan: PINNAPI_KEY varsa pinnapi, "
+                         "günde 100 istek ve tarama başına 1 istek; yoksa oddspapi)")
     ap.add_argument("--yogun", action="store_true",
                     help="iddaa bülteninden günün en yoğun maç saatini ve tarama saatini bul (1 API isteği)")
     a = ap.parse_args(argv)
     if a.yogun:
         return yogun_raporu(a)
+
+    if a.kaynak is None:
+        a.kaynak = "pinnapi" if pinnapi.anahtar_bul() and not a.keskin else "oddspapi"
+    if a.kurallar and a.kaynak == "pinnapi":
+        return pinnapi_kurallar(a)
 
     bahisciler = [b.strip() for b in a.bahisciler.split(",") if b.strip()]
     referans = None if a.referans.lower() in ("yok", "none", "") or a.ortak else a.referans
@@ -264,23 +276,7 @@ def ortak_raporu(mac_idleri: dict, kaynak: dict, bahisciler: list[str], api: Odd
 
 def _iddaa_verisi(api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dict, keskin: list[str]):
     """iddaa bültenini OddsPapi maçlarıyla eşler ve eşleşenlerin keskin site oranlarını çeker."""
-    bulten = iddaa.bulten_cek()
-    gunler = sorted({_zaman(m["startTime"]).astimezone(TR).date() for m in maclar})
-    etkinlikler = [e for g in gunler for e in iddaa.futbol(bulten, g)]
-
-    # Yalnız iddaa bülteninde olan maçların turnuvaları için oran çek (kota tasarrufu)
-    eslesme = {}
-    for m in maclar:
-        e = iddaa.eslestir(m, [x for x in etkinlikler if x["D"] == _zaman(m["startTime"]).astimezone(TR).strftime("%d.%m.%Y")])
-        if e:
-            eslesme[m["fixtureId"]] = (m, e)
-    # Aynı iddaa maçına birden fazla OddsPapi maçı eşleşirse (ör. genç takımlar) en benzerini tut
-    en_iyi: dict[int, str] = {}
-    for fid, (m, e) in eslesme.items():
-        onceki = en_iyi.get(id(e))
-        if onceki is None or iddaa.eslesme_puani(m, e) > iddaa.eslesme_puani(eslesme[onceki][0], e):
-            en_iyi[id(e)] = fid
-    eslesme = {fid: eslesme[fid] for fid in en_iyi.values()}
+    eslesme = _bulten_eslestir(maclar)
     if not eslesme:
         return {}, {}
     turnuvalar = sorted({m["tournamentId"] for m, _ in eslesme.values()})
@@ -297,6 +293,27 @@ def _iddaa_verisi(api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dic
     except ApiHatasi as h:
         print(f"Uyarı: oranların bir kısmı çekilemedi ({h}). Eldeki verilerle devam ediliyor.", file=sys.stderr)
     return eslesme, kaynak
+
+
+def _bulten_eslestir(maclar: list[dict]) -> dict:
+    """Maçları (OddsPapi biçimi) iddaa bülteniyle eşler: {fixtureId: (maç, iddaa etkinliği)}."""
+    bulten = iddaa.bulten_cek()
+    gunler = sorted({_zaman(m["startTime"]).astimezone(TR).date() for m in maclar})
+    etkinlikler = [e for g in gunler for e in iddaa.futbol(bulten, g)]
+
+    # Yalnız iddaa bülteninde olan maçların turnuvaları için oran çek (kota tasarrufu)
+    eslesme = {}
+    for m in maclar:
+        e = iddaa.eslestir(m, [x for x in etkinlikler if x["D"] == _zaman(m["startTime"]).astimezone(TR).strftime("%d.%m.%Y")])
+        if e:
+            eslesme[m["fixtureId"]] = (m, e)
+    # Aynı iddaa maçına birden fazla OddsPapi maçı eşleşirse (ör. genç takımlar) en benzerini tut
+    en_iyi: dict[int, str] = {}
+    for fid, (m, e) in eslesme.items():
+        onceki = en_iyi.get(id(e))
+        if onceki is None or iddaa.eslesme_puani(m, e) > iddaa.eslesme_puani(eslesme[onceki][0], e):
+            en_iyi[id(e)] = fid
+    return {fid: eslesme[fid] for fid in en_iyi.values()}
 
 
 def _keskin(a, varsayilan: str) -> list[str]:
@@ -337,10 +354,40 @@ def iddaa_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: d
     return 0
 
 
-def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dict) -> int:
-    keskin = _keskin(a, "pinnacle")
+def pinnapi_kurallar(a) -> int:
+    """--kurallar taramasını pinnapi (Pinnacle) oranlarıyla yapar: tek API isteği."""
+    try:
+        api = pinnapi.Pinnapi()
+        maclar = api.maclar()
+    except ApiHatasi as h:
+        print(f"Hata: {h}", file=sys.stderr)
+        return 1
+    simdi = datetime.now(timezone.utc)
+    gun = _gun(a.gun or "bugun")
+    bas = datetime(gun.year, gun.month, gun.day, tzinfo=TR)
+    # Başlamamış (simdi'den sonra) ve [alt, ust) aralığında başlayan maçlar
+    alt, ust = (bas, bas + timedelta(days=1)) if a.gun else (simdi, simdi + timedelta(hours=a.saat))
+    if a.pencere:
+        p1, p2 = (datetime.combine(gun, datetime.strptime(x.strip(), "%H:%M").time(), TR) for x in a.pencere.split("-"))
+        alt, ust = max(alt, p1), min(ust, p2 + timedelta(minutes=1))
+    maclar = [m for m in maclar if simdi < _zaman(m["startTime"]) and alt <= _zaman(m["startTime"]) < ust]
+    if not maclar:
+        print("Bu aralıkta başlamamış, oranı olan maç yok.")
+        return 0
+    eslesme = _bulten_eslestir(maclar)
+    kaynak = {fid: {"pinnacle": m["_kayit"]} for fid, (m, _) in eslesme.items()}
+    if eslesme:
+        print(f"iddaa bülteninde {len(eslesme)} maç eşleşti (kaynak: pinnapi / Pinnacle).")
+    else:
+        print("iddaa bülteninde eşleşen maç bulunamadı.")
+        return 0
+    return kurallar_raporu(a, api, maclar, {}, {}, veri=(eslesme, kaynak))
+
+
+def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, veri=None) -> int:
+    keskin = ["pinnacle"] if veri is not None else _keskin(a, "pinnacle")
     en_az = min(a.en_az_site, len(keskin))
-    eslesme, kaynak = _iddaa_verisi(api, maclar, tanim, sonuc_adi, keskin)
+    eslesme, kaynak = veri if veri is not None else _iddaa_verisi(api, maclar, tanim, sonuc_adi, keskin)
     if not eslesme:
         print("iddaa bülteninde eşleşen maç bulunamadı.")
         return 0
@@ -464,8 +511,8 @@ def kurallar_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi
                   f"{'  📌 olmalı' if id(e) in gecen_idler else ''}{'  *' if b['bd'] < esik else ''}")
     print("\nYön: ⚪ ilk ölçüm (karşılaştırma yok), ✅ lehine, 🟡 sabit, ❌ ters.")
     print("Ok yönü için sabah bir kez, maçlardan 1-2 saat önce bir kez daha çalıştırın.")
-    print(f"Bu çalışma {api.istek_sayisi} API isteği harcadı.")
-    k = api.kota()
+    print(f"Bu çalışma {api.istek_sayisi} API isteği harcadı ({type(api).__name__}).")
+    k = api.kota() if hasattr(api, "kota") else None
     if k:
         print(f"KOTA: {k[0]}/{k[1]} kullanıldı, {k[1] - k[0]} kaldı.")
     return 0
