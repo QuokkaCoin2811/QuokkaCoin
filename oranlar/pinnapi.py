@@ -7,6 +7,7 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import urllib.error
 import urllib.request
 
@@ -62,13 +63,25 @@ class Pinnapi:
             kayit = _kayit(e.get("periods", {}).get("num_0") or {})
             if not kayit:
                 continue
+            ev, dep = _ek(e["home"], e.get("league_name", "")), _ek(e["away"], e.get("league_name", ""))
             sonuc.append({
                 "fixtureId": f"pn{e['event_id']}",
-                "participant1Name": e["home"], "participant2Name": e["away"],
+                "participant1Name": ev, "participant2Name": dep,
                 "startTime": e["starts"], "tournamentName": e.get("league_name", ""),
                 "statusId": 0, "_kayit": kayit,
             })
         return sonuc
+
+
+def _ek(takim: str, lig: str) -> str:
+    """Lig adındaki kadın / yaş grubu bilgisini takım adına ekler (iddaa'da "(K)", "U19" diye yazılır);
+    böylece eşleştirme A takımıyla karıştırmaz."""
+    yas = re.search(r"\bU ?(\d{2})\b", lig)
+    if yas and not re.search(r"\bU ?\d{2}\b", takim):
+        takim = f"{takim} U{yas.group(1)}"
+    if re.search(r"\bwomen\b", lig, re.I) and not re.search(r"\b(women|w)\b", takim, re.I):
+        takim = f"{takim} Women"
+    return takim
 
 
 def _kayit(donem: dict) -> dict:

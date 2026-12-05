@@ -55,7 +55,7 @@ def benzerlik(a: str, b: str) -> float:
     return r
 
 
-_YAS_GRUBU = re.compile(r"\b(u ?\d{2}|ii|b|reserves?|women|kadın|youth)\b", re.I)
+_YAS_GRUBU = re.compile(r"\b(u ?\d{2}|ii|b|reserves?|women|kadın|youth)\b|\(k\)", re.I)
 
 
 def eslesme_puani(mac: dict, e: dict) -> float:
