@@ -390,13 +390,19 @@ def pinnapi_kurallar(a) -> int:
     else:
         print("iddaa bülteninde eşleşen maç bulunamadı.")
         return 0
+    gun_degerleri = None
+    if a.pencere:
+        # Otomatik eşik pencereden değil günün tüm iddaa maçlarından hesaplanır (gün içinde tutarlı kalsın)
+        gun_mac = [m for m in hepsi if simdi < _zaman(m["startTime"]) and bas <= _zaman(m["startTime"]) < bas + timedelta(days=1)]
+        gun_es = _bulten_eslestir(gun_mac)
+        gun_degerleri = [d for fid, (m, e) in gun_es.items() for d in kurallar.gol_degerleri(e, {"pinnacle": m["_kayit"]})]
     sonra = None
     if (a.kombine or a.mbs_kupon) and a.pencere:
         # Günün geri kalanı: bu pencereden sonra başlayan bugünkü maçlar (kadroları henüz yok → ⏳ teyitsiz)
         gec = [m for m in hepsi if ust <= _zaman(m["startTime"]) < bas + timedelta(days=1)]
         es2 = _bulten_eslestir(gec) if gec else {}
         sonra = (es2, {fid: {"pinnacle": m["_kayit"]} for fid, (m, _) in es2.items()})
-    return kurallar_raporu(a, api, maclar, {}, {}, veri=(eslesme, kaynak), sonra=sonra)
+    return kurallar_raporu(a, api, maclar, {}, {}, veri=(eslesme, kaynak), sonra=sonra, gun_degerleri=gun_degerleri)
 
 
 def _kombine_yaz(gecenler: list, sonra, olcum, simdi, en_az: int, esik: float) -> None:
@@ -435,7 +441,8 @@ def _kombine_yaz(gecenler: list, sonra, olcum, simdi, en_az: int, esik: float) -
     print("  ⚠️ ⏳ maçların kadrosu henüz yok; akşam ters dönebilirler. Asıl öneri bu kümenin kendi kuponudur.")
 
 
-def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, veri=None, sonra=None) -> int:
+def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, veri=None, sonra=None,
+                    gun_degerleri=None) -> int:
     keskin = ["pinnacle"] if veri is not None else _keskin(a, "pinnacle")
     en_az = min(a.en_az_site, len(keskin))
     eslesme, kaynak = veri if veri is not None else _iddaa_verisi(api, maclar, tanim, sonuc_adi, keskin)
@@ -451,7 +458,8 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
     if a.deger_esigi is not None:
         esik, ort = a.deger_esigi / 100, None
     else:
-        degerler = [d for fid, (m, e) in eslesme.items() for d in kurallar.gol_degerleri(e, kaynak.get(fid, {}))]
+        degerler = gun_degerleri if gun_degerleri else \
+            [d for fid, (m, e) in eslesme.items() for d in kurallar.gol_degerleri(e, kaynak.get(fid, {}))]
         esik, ort = kurallar.otomatik_esik(degerler, VERI / "kurallar_son_esik.json")
         if len(degerler) < 20:
             print(f"Bültende az maç var ({len(degerler)}); son kayıtlı eşik kullanılıyor.")
