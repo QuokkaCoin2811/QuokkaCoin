@@ -131,6 +131,9 @@ def calistir(argv: list[str] | None = None) -> int:
     ap.add_argument("--kaynak", choices=("pinnapi", "oddspapi"),
                     help="--kurallar / --yogun için Pinnacle oran kaynağı (varsayılan: PINNAPI_KEY varsa pinnapi, "
                          "günde 100 istek ve tarama başına 1 istek; yoksa oddspapi)")
+    ap.add_argument("--kombine", action="store_true",
+                    help="--kurallar --pencere (pinnapi; --mbs-kupon ile otomatik açık): bu kümenin teyitli 📌 maçlarını günün geri kalanındaki "
+                         "📌 adaylarıyla (⏳ teyitsiz, kadrolar açıklanmamış) birleştiren kombine kupon da öner")
     ap.add_argument("--yogun", action="store_true",
                     help="iddaa bülteninden günün en yoğun maç saatini ve tarama saatini bul (1 API isteği)")
     a = ap.parse_args(argv)
@@ -362,6 +365,7 @@ def pinnapi_kurallar(a) -> int:
     except ApiHatasi as h:
         print(f"Hata: {h}", file=sys.stderr)
         return 1
+    hepsi = maclar
     simdi = datetime.now(timezone.utc)
     gun = _gun(a.gun or "bugun")
     bas = datetime(gun.year, gun.month, gun.day, tzinfo=TR)
@@ -381,10 +385,52 @@ def pinnapi_kurallar(a) -> int:
     else:
         print("iddaa bülteninde eşleşen maç bulunamadı.")
         return 0
-    return kurallar_raporu(a, api, maclar, {}, {}, veri=(eslesme, kaynak))
+    sonra = None
+    if (a.kombine or a.mbs_kupon) and a.pencere:
+        # Günün geri kalanı: bu pencereden sonra başlayan bugünkü maçlar (kadroları henüz yok → ⏳ teyitsiz)
+        gec = [m for m in hepsi if ust <= _zaman(m["startTime"]) < bas + timedelta(days=1)]
+        es2 = _bulten_eslestir(gec) if gec else {}
+        sonra = (es2, {fid: {"pinnacle": m["_kayit"]} for fid, (m, _) in es2.items()})
+    return kurallar_raporu(a, api, maclar, {}, {}, veri=(eslesme, kaynak), sonra=sonra)
 
 
-def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, veri=None) -> int:
+def _kombine_yaz(gecenler: list, sonra, olcum, simdi, en_az: int, esik: float) -> None:
+    """Bu kümenin teyitli 📌'larını günün geri kalanındaki 📌 adaylarıyla (⏳) birleştiren kombine."""
+    es2, kaynak2 = sonra
+    adaylar = []
+    for fid, (m, e) in es2.items():
+        durum, ayrinti = kurallar.mac_degerlendir(e, kaynak2.get(fid, {}), olcum.ilk(fid), simdi, en_az, esik)
+        if durum == "geçti":
+            adaylar.append((e, max(ayrinti, key=lambda b: b["bd"])))
+    print(f"\n⏳ Günün geri kalanında beş kuralı şu an geçen aday: {len(adaylar)} maç "
+          "(kadroları açıklanmadı, teyitsiz).")
+    if not gecenler:
+        print("  Bu kümede teyitli 📌 olmadığı için teyitsiz kombine önerilmiyor.")
+        return
+    if not adaylar:
+        print("  Birleştirilecek teyitsiz aday yok.")
+        return
+    teyitli = {id(e) for e, _ in gecenler}
+    havuz = [(e, b) for e, b in gecenler] + adaylar
+    for n in (3, 4):
+        secim = kurallar.kupon_kur(havuz, n, 2.0, teyitli)
+        if not secim:
+            print(f"\n  ⏳ Kombine {n}'lü (en az 2.00): kurulamadı.")
+            continue
+        oran = olas = dc = 1.0
+        for _, b in secim:
+            oran, olas, dc = oran * b["iddaa"], olas * b["olasilik"], dc * (1 + b["bd"])
+        ilk = datetime.strptime(min(e["T"] for e, _ in secim), "%H:%M") - timedelta(minutes=5)
+        print(f"\n  ⏳ Kombine {n}'lü → oran {oran:.2f}, tutma ihtimali %{olas * 100:.0f}, değer %{(dc - 1) * 100:+.1f}, "
+              f"en geç {ilk:%H:%M}")
+        for e, b in sorted(secim, key=lambda x: x[0]["T"]):
+            isaret = "📌 teyitli" if id(e) in teyitli else "📌 ⏳ teyitsiz"
+            print(f"     {e['T']}  {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f}  "
+                  f"%{b['olasilik'] * 100:.0f}  {b['bd'] * 100:+.1f}%  MBS {e.get('EMBS', '?')}  {isaret}")
+    print("  ⚠️ ⏳ maçların kadrosu henüz yok; akşam ters dönebilirler. Asıl öneri bu kümenin kendi kuponudur.")
+
+
+def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, veri=None, sonra=None) -> int:
     keskin = ["pinnacle"] if veri is not None else _keskin(a, "pinnacle")
     en_az = min(a.en_az_site, len(keskin))
     eslesme, kaynak = veri if veri is not None else _iddaa_verisi(api, maclar, tanim, sonuc_adi, keskin)
@@ -509,6 +555,8 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
             print(f"     {e['T']}  {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f}  "
                   f"%{b['olasilik'] * 100:.0f}  {b['bd'] * 100:+.1f}%  MBS {e.get('EMBS', '?')}"
                   f"{'  📌 olmalı' if id(e) in gecen_idler else ''}{'  *' if b['bd'] < esik else ''}")
+    if sonra is not None:
+        _kombine_yaz(gecenler, sonra, olcum, simdi, en_az, esik)
     print("\nYön: ⚪ ilk ölçüm (karşılaştırma yok), ✅ lehine, 🟡 sabit, ❌ ters.")
     print("Ok yönü için sabah bir kez, maçlardan 1-2 saat önce bir kez daha çalıştırın.")
     print(f"Bu çalışma {api.istek_sayisi} API isteği harcadı ({type(api).__name__}).")
