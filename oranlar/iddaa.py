@@ -58,7 +58,7 @@ def benzerlik(a: str, b: str) -> float:
 _YAS_GRUBU = re.compile(r"\b(u ?\d{2}|ii|b|reserves?|women|kadın|youth)\b|\(k\)", re.I)
 
 
-_GENC_KADIN = re.compile(r"\bu ?(1[5-9]|2[0-3])\b|\(k\)|\bwomen\b|\bkadın\b|\bfemenin[oa]?\b", re.I)
+_GENC_KADIN = re.compile(r"\bu ?(1[5-9]|2[0-3])\b|\(k\)|\bwomen\b|\bkadın\b|\bfemenin?[oa]?\b", re.I)
 
 
 def genc_ya_da_kadin(*isimler: str) -> bool:
