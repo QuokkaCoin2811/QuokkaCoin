@@ -18,10 +18,24 @@ ALT_UST = {1.5: 11, 2.5: 12, 3.5: 13}  # N=1 Alt, N=2 Üst
 _ATILACAK = r"\b(fc|afc|cf|sc|cd|ca|fk|if|united|utd|city|town|club|calcio|ac|sv|vfb|vfl|de|the|bk|sk)\b"
 
 
+_BULTEN: list[dict] | None = None
+
+
 def bulten_cek() -> list[dict]:
+    """Bülteni bir kez indirir (aynı çalışmada önbellekten); zaman aşımında 3 kez dener."""
+    global _BULTEN
+    if _BULTEN is not None:
+        return _BULTEN
     istek = urllib.request.Request(BULTEN_URL, headers={"User-Agent": "Mozilla/5.0", "Accept-Encoding": "identity"})
-    with urllib.request.urlopen(istek, timeout=60) as yanit:
-        return json.loads(yanit.read().decode("utf-8"))["sg"]["EA"]
+    for deneme in range(3):
+        try:
+            with urllib.request.urlopen(istek, timeout=60) as yanit:
+                _BULTEN = json.loads(yanit.read().decode("utf-8"))["sg"]["EA"]
+                return _BULTEN
+        except (TimeoutError, OSError):
+            if deneme == 2:
+                raise
+    return []
 
 
 def futbol(etkinlikler: list[dict], gun) -> list[dict]:
