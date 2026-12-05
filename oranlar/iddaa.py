@@ -92,3 +92,21 @@ def eslestir(mac: dict, etkinlikler: list[dict], esik: float = 1.5):
         return None
     en_iyi = max(etkinlikler, key=lambda e: eslesme_puani(mac, e))
     return en_iyi if eslesme_puani(mac, en_iyi) >= esik else None
+
+
+# Kullanıcı isteği: 3. lig ve altı taranmaz (yalnız 1. ve 2. ligler + kupalar/kıta turnuvaları).
+# "League 1/2" ve "National League" adları ülkeye göre farklı seviyede olduğu için ülkeyle birlikte yazıldı.
+_ALT_LIG = re.compile(
+    r"3\. ?lig|\bliga 3\b|\b3rd\b|\bthird\b|\b2nd liga\b|\b[23]\. lig\b|"
+    r"england - (league 1|league 2|national league)|scotland - league (one|two)|"
+    r"isthmian|northern premier|southern premier|southern league|regionalliga|oberliga|"
+    r"serie [cd]\b|primera federaci|segunda federaci|tercera|primera rfef|segunda b\b|"
+    r"tweede divisie|derde divisie|primera b metropolitana|primera c\b|\bj3\b|"
+    r"japan - football league|france - national|championnat national|"
+    r"division [2-9]\b|[2-9]\. division\b|\bdivision (two|three)\b",
+    re.I)
+
+
+def alt_lig(turnuva: str) -> bool:
+    """Turnuva 3. lig ya da daha alt seviyedeyse True."""
+    return bool(_ALT_LIG.search(turnuva or ""))

@@ -318,9 +318,10 @@ def _bulten_eslestir(maclar: list[dict]) -> dict:
         if onceki is None or iddaa.eslesme_puani(m, e) > iddaa.eslesme_puani(eslesme[onceki][0], e):
             en_iyi[id(e)] = fid
     eslesme = {fid: eslesme[fid] for fid in en_iyi.values()}
-    # Kullanıcı isteği: genç (U19/U21/U23...) ve kadın takımı maçları taranmaz
+    # Kullanıcı isteği: genç (U19/U21/U23...), kadın takımı ve 3. lig ve altı maçlar taranmaz
     return {fid: (m, e) for fid, (m, e) in eslesme.items()
-            if not iddaa.genc_ya_da_kadin(e["HN"], e["AN"], m["participant1Name"], m["participant2Name"],
+            if not iddaa.alt_lig(m.get("tournamentName", ""))
+            and not iddaa.genc_ya_da_kadin(e["HN"], e["AN"], m["participant1Name"], m["participant2Name"],
                                           m.get("tournamentName", ""))}
 
 
