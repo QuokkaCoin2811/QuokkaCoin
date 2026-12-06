@@ -420,9 +420,10 @@ def _kombine_yaz(gecenler: list, sonra, olcum, simdi, en_az: int, esik, yalniz: 
     es2, kaynak2 = sonra
     adaylar = []
     for fid, (m, e) in es2.items():
-        durum, ayrinti = kurallar.mac_degerlendir(e, kaynak2.get(fid, {}), olcum.ilk(fid), simdi, en_az, esik)
+        durum, ayrinti = kurallar.mac_degerlendir(e, kaynak2.get(fid, {}), olcum.ilk(fid), simdi, en_az, esik,
+                                                  yalniz)
         if durum == "geçti":
-            uygun = [b for b in ayrinti if yalniz is None or b["bahis"] == yalniz]
+            uygun = list(ayrinti)
             if uygun:
                 adaylar.append((e, max(uygun, key=lambda b: b["bd"])))
     print(f"\n⏳ Günün geri kalanında beş kuralı şu an geçen aday: {len(adaylar)} maç "
@@ -483,20 +484,26 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
             print(f"{ad}: bültende az maç var ({len(degerler)}); son kayıtlı eşik kullanılıyor.")
     if bahisler == (None,):
         esik = esik[None]
-    sayac = {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "geçti": 0}
-    gecenler, kupon_adaylari, detaylar = [], [], []
+    gruplar = bahisler
+    sayac = {g: {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "geçti": 0} for g in gruplar}
+    tum_gecenler = {g: [] for g in gruplar}
+    tum_adaylar = {g: [] for g in gruplar}
+    detaylar = []
     for fid, (m, e) in sorted(eslesme.items(), key=lambda x: x[1][1]["T"]):
         siteler = kaynak.get(fid, {})
-        durum, ayrinti = kurallar.mac_degerlendir(e, siteler, olcum.ilk(fid), simdi, en_az, esik)
-        sayac[durum] += 1
+        durumlar = {}
+        for g in gruplar:
+            durum, ayrinti = kurallar.mac_degerlendir(e, siteler, olcum.ilk(fid), simdi, en_az, esik, g)
+            sayac[g][durum] += 1
+            durumlar[g] = durum
+            if durum == "geçti":
+                tum_gecenler[g] += [(e, b) for b in ayrinti]
+            # Kupon için aday: kural 2 ve 3'ü geçen en iyi bahis (kural 4 kupon kurulurken değere göre gözetilir)
+            _, hepsi = kurallar.mac_degerlendir(e, siteler, olcum.ilk(fid), simdi, en_az, -1.0, g)
+            if isinstance(hepsi, list) and hepsi:
+                tum_adaylar[g].append((e, max(hepsi, key=lambda b: b["bd"])))
         if a.detay:
-            detaylar.append((e, durum, siteler, olcum.ilk(fid)))
-        if durum == "geçti":
-            gecenler += [(e, b) for b in ayrinti]
-        # Kupon için aday: kural 2 ve 3'ü geçen en iyi bahis (kural 4 kupon kurulurken değere göre gözetilir)
-        _, hepsi = kurallar.mac_degerlendir(e, siteler, olcum.ilk(fid), simdi, en_az, -1.0)
-        if isinstance(hepsi, list) and hepsi:
-            kupon_adaylari.append((e, max(hepsi, key=lambda b: b["bd"])))
+            detaylar.append((e, durumlar, siteler, olcum.ilk(fid)))
         if siteler:
             olas = [deger.site_olasiliklari(k) for k in siteler.values()]
             p = {b: sum(o[b] for o in olas if b in o) / sum(b in o for o in olas) for b in olas[0]}
@@ -506,31 +513,33 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
     print("\n" + "=" * 78)
     for bahis in bahisler:
         e_ = kurallar.esik_sec(esik, bahis)
-        ad = bahis or "gol"
+        ad = {"MS": "Maç Sonucu (favori)"}.get(bahis, bahis or "gol")
         if ortlar[bahis] is not None:
             print(f"Bugün iddaa {ad} bahislerinin ortalama değeri %{ortlar[bahis] * 100:+.1f}. Otomatik eşik: "
                   f"%{e_ * 100:+.1f} (ortalamadan {kurallar.OTO_FARK * 100:.0f} puan ucuz).")
         else:
             print(f"{ad} değer eşiği: %{e_ * 100:+.1f}")
     print(f"{len(eslesme)} maç tarandı:")
-    print(f"  Kural 2'de elenen (ana çizgi uygun değil):               {sayac['kural2']}")
-    print(f"  Kural 3'te elenen (oranlar bahsin tersine hareket etti): {sayac['kural3']}")
-    print(f"  Kural 4'te elenen (değer eşiğin altında):                {sayac['kural4']}")
-    print(f"  Oranı eksik:                                            {sayac['veri yok']}")
-    print(f"  BEŞ KURALI GEÇEN:                                       {sayac['geçti']}")
+    for g in gruplar:
+        sy = sayac[g]
+        k2 = "favori < %60" if g == "MS" else "ana çizgi"
+        print(f"  {(g or 'Gol'):<8} K2 ({k2}): {sy['kural2']:>3} · K3 yön: {sy['kural3']:>2} · K4 değer: {sy['kural4']:>2}"
+              f" · eksik: {sy['veri yok']:>2} · BEŞ KURALI GEÇEN: {sy['geçti']}")
 
-    if detaylar:
-        neden = {"veri yok": "oran eksik", "kural2": "K2 çizgi", "kural3": "K3 yön ❌", "kural4": "K4 pahalı",
-                 "geçti": "GEÇTİ 📌"}
-        print(f"\nTaranan maçlar (ana ≥ 3 → 2.5 Üst, ana ≤ 2 → 2.5 Alt, arası Üst gösterilir):\n"
+    neden = {"veri yok": "oran eksik", "kural2": "K2 çizgi", "kural3": "K3 yön ❌", "kural4": "K4 pahalı",
+             "geçti": "GEÇTİ 📌"}
+    gol_gruplari = [g for g in gruplar if g != "MS"]
+    if detaylar and gol_gruplari:
+        print(f"\nTaranan maçlar — gol (ana ≥ 3 → 2.5 Üst, ana ≤ 2 → 2.5 Alt, arası Üst gösterilir):\n"
               f"{'Saat':<6} {'Maç':<34} {'Bahis':<7} {'Ana':>4} {'Gol':>4} {'iddaa':>5} "
               f"{'Olas.':>5} {'Değer':>6} {'MBS':>3}  {'Yön':<12} Sonuç")
-        for e, durum, siteler, ilk in detaylar:
+        for e, durumlar, siteler, ilk in detaylar:
             anlar = [x for x in (kurallar.ana_cizgi(k) for k in siteler.values()) if x]
             olas = [deger.site_olasiliklari(k) for k in siteler.values()]
             ana_d = median(c for c, _ in anlar) if anlar else None
             gb = "2.5 Alt" if (ana_d is not None and ana_d <= 2.0 and
                                (kurallar.SECILI is None or "2.5 Alt" in kurallar.SECILI)) else "2.5 Üst"
+            durum = durumlar.get(gb, durumlar.get(None, durumlar[gol_gruplari[0]]))
             ps = [o[gb] for o in olas if gb in o]
             oran = deger.iddaa_oranlari(e).get(gb)
             ana = f"{ana_d:g}" if anlar else "-"
@@ -541,14 +550,31 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
                   f"{(f'{oran:.2f}' if oran else '-'):>5} {(f'{pp * 100:.0f}%' if pp else '-'):>5} "
                   f"{(f'{(oran * pp - 1) * 100:+.1f}%' if oran and pp else '-'):>6} {e.get('EMBS', '?'):>3}  "
                   f"{(yon[0] + ' ' + yon[1]):<12} {neden[durum] if oran else 'iddaa oranı kapalı'}")
-    tum_gecenler, tum_adaylar = gecenler, kupon_adaylari
-    for grup in (kurallar.SECILI or (None,)):
-        gecenler = [x for x in tum_gecenler if grup is None or x[1]["bahis"] == grup]
-        kupon_adaylari = [x for x in tum_adaylar if grup is None or x[1]["bahis"] == grup]
+    if detaylar and "MS" in gruplar:
+        print(f"\nTaranan maçlar — Maç Sonucu (favori; kazanma ihtimali en az %{kurallar.MS_EN_AZ * 100:.0f} olmalı):\n"
+              f"{'Saat':<6} {'Maç':<34} {'Bahis':<7} {'iddaa':>5} {'Olas.':>5} {'Değer':>6} {'MBS':>3}  {'Yön':<12} Sonuç")
+        for e, durumlar, siteler, ilk in detaylar:
+            olas = [deger.site_olasiliklari(k) for k in siteler.values()]
+            p1 = [o["MS 1"] for o in olas if "MS 1" in o]
+            p2 = [o["MS 2"] for o in olas if "MS 2" in o]
+            if not (p1 and p2):
+                continue
+            fav, pp = ("MS 1", sum(p1) / len(p1)) if sum(p1) / len(p1) >= sum(p2) / len(p2) else ("MS 2", sum(p2) / len(p2))
+            oran = deger.iddaa_oranlari(e).get(fav)
+            yon = kurallar._hareket(ilk, fav, pp, simdi)[:2]
+            print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {fav:<7} "
+                  f"{(f'{oran:.2f}' if oran else '-'):>5} {pp * 100:>4.0f}% "
+                  f"{(f'{(oran * pp - 1) * 100:+.1f}%' if oran else '-'):>6} {e.get('EMBS', '?'):>3}  "
+                  f"{(yon[0] + ' ' + yon[1]):<12} {neden[durumlar['MS']] if oran else 'iddaa oranı kapalı'}")
+    for grup in gruplar:
+        gecenler = tum_gecenler[grup]
+        kupon_adaylari = tum_adaylar[grup]
         if grup is not None:
-            print(f"\n{'─' * 30} {grup.upper()} {'─' * 30}")
+            baslik = "MAÇ SONUCU" if grup == "MS" else grup.upper()
+            print(f"\n{'─' * 30} {baslik} {'─' * 30}")
         if not gecenler:
-            print(f"\n{grup or 'Gol bahsi'}: bugün kuralları geçen maç yok. Oynamamak en doğrusu.")
+            print(f"\n{('Maç Sonucu' if grup == 'MS' else grup) or 'Gol bahsi'}: bugün kuralları geçen maç yok. "
+                  "Oynamamak en doğrusu.")
         else:
             gecenler.sort(key=lambda x: -x[1]["bd"])
             print(f"\n{'Saat':<6} {'Maç':<34} {'Bahis':<8} {'iddaa':>5} {'Adil':>5} {'Olas.':>5} {'Değer':>6} "

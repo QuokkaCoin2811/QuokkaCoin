@@ -92,7 +92,7 @@ python -m oranlar --kurallar --gun bugun                         # yalnız Pinna
 python -m oranlar --kurallar --gun bugun --keskin pinnacle,singbet,sbobet
 ```
 
-Varsayılan olarak iddaa **2.5 Üst** ve **2.5 Alt** bahislerini tarar (`--sadece-ust` ile yalnız 2.5 Üst, `--tum-gol` ile 1.5 / 2.5 / 3.5 Alt ve Üst bahislerinin hepsi). Bahisler sırayla beş kuraldan geçer; Kural 2, 2.5 Üst için ana çizginin en az 3, 2.5 Alt için en çok 2 olması demektir. Kural 4'ün otomatik eşiği her bahis için ayrı hesaplanır ve ayrı kilitlenir (2.5 Üst: `kurallar_son_esik.json`, 2.5 Alt: `kurallar_son_esik_25_alt.json`); Alt eklemek Üst eşiğini değiştirmez:
+Varsayılan olarak iddaa **2.5 Üst**, **2.5 Alt** ve **Maç Sonucu** (favori: MS 1 ya da MS 2; Kural 2 = Pinnacle'a göre kazanma ihtimali en az %60, beraberlik oynanmaz) bahislerini üç ayrı bölümde tarar; her bölümün kuponu ve günlük eşiği (`kurallar_son_esik_ms.json`) ayrıdır (`--sadece-ust` ile yalnız 2.5 Üst, `--tum-gol` ile 1.5 / 2.5 / 3.5 Alt ve Üst bahislerinin hepsi). Bahisler sırayla beş kuraldan geçer; Kural 2, 2.5 Üst için ana çizginin en az 3, 2.5 Alt için en çok 2 olması demektir. Kural 4'ün otomatik eşiği her bahis için ayrı hesaplanır ve ayrı kilitlenir (2.5 Üst: `kurallar_son_esik.json`, 2.5 Alt: `kurallar_son_esik_25_alt.json`); Alt eklemek Üst eşiğini değiştirmez:
 
 1. **Ana çizgi:** keskin sitelerde Üst ve Alt oranının birbirine en yakın olduğu gol çizgisi (piyasanın beklediği gol sayısı).
 2. **Uzaklık:** iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı. Ana çizgi büyükse Üst, küçükse Alt seçilir (ana çizgi 3 → 2.5 Üst; ana çizgi 2 → 2.5 Alt; ana çizgi 2.5–2.75 → 2.5 oynanmaz).

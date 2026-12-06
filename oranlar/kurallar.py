@@ -1,4 +1,7 @@
-"""Beş kurallı gol bahsi süzgeci. Varsayılan iddaa 2.5 Üst ve 2.5 Alt; --tum-gol ile 1.5 / 2.5 / 3.5 Alt/Üst.
+"""Beş kurallı bahis süzgeci. Varsayılan iddaa 2.5 Üst, 2.5 Alt ve Maç Sonucu (MS 1 / MS 2);
+--tum-gol ile 1.5 / 2.5 / 3.5 Alt/Üst.
+
+Maç Sonucu: kural 2 = Pinnacle'a göre favorinin kazanma ihtimali en az %60 (beraberlik oynanmaz).
 
 2.5 Üst ana çizgi ≥ 3 ister, 2.5 Alt ana çizgi ≤ 2 ister (kural 2, simetrik). Her bahsin
 değer eşiği kendi günlük ortalamasından hesaplanır ve ayrı kilitlenir (Üst eşiği Alt'tan etkilenmez).
@@ -27,7 +30,13 @@ HAREKET_ESIGI = 0.01      # olasılıkta 1 puanlık değişim "hareket" sayılı
 EN_AZ_ARA = timedelta(minutes=20)
 IDDAA_CIZGILERI = (1.5, 2.5, 3.5)
 # Taranan bahisler. Varsayılan 2.5 Üst + 2.5 Alt; None = tüm gol bahisleri (1.5/2.5/3.5 Alt ve Üst).
-SECILI: tuple[str, ...] | None = ("2.5 Üst", "2.5 Alt")
+SECILI: tuple[str, ...] | None = ("2.5 Üst", "2.5 Alt", "MS")
+MS_EN_AZ = 0.60           # Maç Sonucu kural 2: favorinin en düşük kazanma ihtimali
+
+
+def grup_adi(bahis: str | None) -> str | None:
+    """Bahsin rapor/eşik grubu: 'MS 1' ve 'MS 2' → 'MS', diğerleri kendisi."""
+    return "MS" if bahis and bahis.startswith("MS ") else bahis
 
 
 def esik_dosya_adi(bahis: str | None) -> str:
@@ -40,7 +49,7 @@ def esik_dosya_adi(bahis: str | None) -> str:
 def esik_sec(esik, bahis: str) -> float:
     """esik tek sayı ya da {bahis: eşik} sözlüğü olabilir."""
     if isinstance(esik, dict):
-        return esik.get(bahis, DEGER_ESIGI)
+        return esik.get(grup_adi(bahis), DEGER_ESIGI)
     return esik
 
 
@@ -115,6 +124,16 @@ def gol_degerleri(e: dict, site_kayitlari: dict, yalniz: str | None = None) -> l
     if not olas:
         return []
     sonuc = []
+    if yalniz == "MS":
+        # Maç Sonucu: favori tarafın değeri (oynanacak taraf o olduğu için)
+        idd = deger.iddaa_oranlari(e)
+        p1 = [o["MS 1"] for o in olas if "MS 1" in o]
+        p2 = [o["MS 2"] for o in olas if "MS 2" in o]
+        if p1 and p2:
+            fav, p = ("MS 1", mean(p1)) if mean(p1) >= mean(p2) else ("MS 2", mean(p2))
+            if fav in idd:
+                sonuc.append(idd[fav] * p - 1)
+        return sonuc
     for bahis, oran in deger.iddaa_oranlari(e).items():
         if yalniz is not None and bahis != yalniz:
             continue
@@ -166,23 +185,31 @@ def otomatik_esik(degerler: list[float], dosya=None, gun: str | None = None) -> 
 
 
 def mac_degerlendir(e: dict, site_kayitlari: dict, ilk: dict | None, simdi: datetime, en_az_site: int,
-                    esik: float | dict = DEGER_ESIGI):
+                    esik: float | dict = DEGER_ESIGI, grup: str | None = None):
     """Bir iddaa maçını beş kurala göre değerlendirir.
 
     Dönüş: (durum, ayrıntı). durum: 'veri yok' | 'kural2' | 'kural3' | 'kural4' | 'geçti'
     """
     anlar = [x for x in (ana_cizgi(k) for k in site_kayitlari.values()) if x]
-    if len(anlar) < en_az_site:
-        return "veri yok", None
-    ana = median(c for c, _ in anlar)
-    gol = mean(l for _, l in anlar)
-
     olas = [deger.site_olasiliklari(k) for k in site_kayitlari.values()]
     p_ort = {b: mean(o[b] for o in olas if b in o) for b in olas[0]} if olas else {}
     iddaa = deger.iddaa_oranlari(e)
+    if grup == "MS":
+        if not olas or "MS 1" not in p_ort or "MS 2" not in p_ort:
+            return "veri yok", None
+        ana = median(c for c, _ in anlar) if anlar else 0.0
+        gol = mean(l for _, l in anlar) if anlar else 0.0
+        fav = "MS 1" if p_ort["MS 1"] >= p_ort["MS 2"] else "MS 2"
+        secenekler = [fav] if p_ort[fav] >= MS_EN_AZ else []
+    else:
+        if len(anlar) < en_az_site:
+            return "veri yok", None
+        ana = median(c for c, _ in anlar)
+        gol = mean(l for _, l in anlar)
+        secenekler = [b for b in adaylar(ana) if grup is None or b == grup]
 
     gecenler, en_iyi_durum = [], "kural2"
-    for bahis in adaylar(ana):
+    for bahis in secenekler:
         if bahis not in iddaa or bahis not in p_ort:
             continue
         p, oran = p_ort[bahis], iddaa[bahis]
