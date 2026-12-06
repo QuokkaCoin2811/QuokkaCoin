@@ -94,6 +94,8 @@ python -m oranlar --kurallar --gun bugun --keskin pinnacle,singbet,sbobet
 
 Varsayılan olarak iddaa **2.5 Üst**, **2.5 Alt** ve **Maç Sonucu** (favori: MS 1 ya da MS 2; Kural 2 = Pinnacle'a göre kazanma ihtimali en az %60, beraberlik oynanmaz) bahislerini üç ayrı bölümde tarar; her bölümün kuponu ve günlük eşiği (`kurallar_son_esik_ms.json`) ayrıdır (`--sadece-ust` ile yalnız 2.5 Üst, `--tum-gol` ile 1.5 / 2.5 / 3.5 Alt ve Üst bahislerinin hepsi). Bahisler sırayla beş kuraldan geçer; Kural 2, 2.5 Üst için ana çizginin en az 3, 2.5 Alt için en çok 2 olması demektir. Kural 4'ün otomatik eşiği her bahis için ayrı hesaplanır ve ayrı kilitlenir (2.5 Üst: `kurallar_son_esik.json`, 2.5 Alt: `kurallar_son_esik_25_alt.json`); Alt eklemek Üst eşiğini değiştirmez:
 
+**Gece maçları için erken bakış** (`--erken`): `python -m oranlar --kurallar --gun yarin --pencere 00:00-09:00 --erken` gece yarısından sonraki maçlara kadrolar açıklanmadan bakar. Beş kuralı geçenler 📌 yerine 🌙 **aday** diye işaretlenir. Yön kuralı sıkıdır: daha önce alınmış bir ölçüm şarttır ve olasılık yarım puandan fazla düşmüşse maç elenir (oran hareketi, beklenmedik kadro haberlerinin en iyi göstergesidir). Eşik o günün bülteninden hesaplanır ama kilitlenmez. Yön karşılaştırması için aynı komut sabah bir kez çalıştırılır.
+
 1. **Ana çizgi:** keskin sitelerde Üst ve Alt oranının birbirine en yakın olduğu gol çizgisi (piyasanın beklediği gol sayısı).
 2. **Uzaklık:** iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı. Ana çizgi büyükse Üst, küçükse Alt seçilir (ana çizgi 3 → 2.5 Üst; ana çizgi 2 → 2.5 Alt; ana çizgi 2.5–2.75 → 2.5 oynanmaz).
 3. **Yön:** bahsin adil olasılığı günün ilk ölçümünden bu yana en az 1 puan düşmüşse elenir (oklar ters).

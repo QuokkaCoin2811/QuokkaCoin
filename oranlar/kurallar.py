@@ -32,6 +32,10 @@ IDDAA_CIZGILERI = (1.5, 2.5, 3.5)
 # Taranan bahisler. Varsayılan 2.5 Üst + 2.5 Alt; None = tüm gol bahisleri (1.5/2.5/3.5 Alt ve Üst).
 SECILI: tuple[str, ...] | None = ("2.5 Üst", "2.5 Alt", "MS")
 MS_EN_AZ = 0.60           # Maç Sonucu kural 2: favorinin en düşük kazanma ihtimali
+# Erken bakış (gece maçları, kadrolar yok): yön kuralı sıkı. İlk ölçüm şart ve olasılık
+# ilk ölçüme göre ERKEN_DUSUS'ten fazla düşmemiş olmalı (normalde 1 puan, burada yarım puan).
+ERKEN = False
+ERKEN_DUSUS = 0.005
 
 
 def grup_adi(bahis: str | None) -> str | None:
@@ -78,11 +82,13 @@ def adaylar(ana: float) -> list[str]:
 def _hareket(ilk: dict | None, bahis: str, p: float, simdi: datetime):
     """Kural 3: ilk ölçüme göre olasılığın yönü. (işaret, açıklama, geçti_mi)"""
     if not ilk or bahis not in ilk.get("p", {}):
-        return "⚪", "ilk ölçüm", True
+        return "⚪", "ilk ölçüm", not ERKEN
     if simdi - datetime.fromisoformat(ilk["zaman"]) < EN_AZ_ARA:
-        return "⚪", "çok yeni", True
+        return "⚪", "çok yeni", not ERKEN
     fark = p - ilk["p"][bahis]
     metin = f"%{ilk['p'][bahis] * 100:.0f}→%{p * 100:.0f}"
+    if ERKEN and fark < -ERKEN_DUSUS:
+        return "❌", metin, False
     if fark >= HAREKET_ESIGI:
         return "✅", metin, True
     if fark <= -HAREKET_ESIGI:
@@ -166,7 +172,7 @@ def otomatik_esik(degerler: list[float], dosya=None, gun: str | None = None) -> 
     if len(degerler) >= 20:
         ort = mean(degerler)
         esik = ort + OTO_FARK
-        if dosya is not None:
+        if dosya is not None and not ERKEN:   # erken bakış eşik kilitlemez
             try:
                 dosya.parent.mkdir(exist_ok=True)
                 dosya.write_text(json.dumps({"esik": esik, "ortalama": ort, "gun": gun,

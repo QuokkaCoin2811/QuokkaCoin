@@ -137,6 +137,10 @@ def calistir(argv: list[str] | None = None) -> int:
     ap.add_argument("--kombine", action="store_true",
                     help="--kurallar --pencere (pinnapi; --mbs-kupon ile otomatik açık): bu kümenin teyitli 📌 maçlarını günün geri kalanındaki "
                          "📌 adaylarıyla (⏳ teyitsiz, kadrolar açıklanmamış) birleştiren kombine kupon da öner")
+    ap.add_argument("--erken", action="store_true",
+                    help="--kurallar --gun yarin --pencere 00:00-09:00: gece maçlarına erken bakış (kadrolar yok). "
+                         "Yön kuralı sıkı (önceki ölçüm şart, yarım puandan fazla düşüş eler); bugünün kilitli eşiği "
+                         "kullanılır, yarının eşiği kilitlenmez; geçenler 🌙 aday diye işaretlenir")
     ap.add_argument("--yogun", action="store_true",
                     help="iddaa bülteninden günün en yoğun maç saatini ve tarama saatini bul (1 API isteği)")
     a = ap.parse_args(argv)
@@ -412,6 +416,29 @@ def pinnapi_kurallar(a) -> int:
         es2 = _bulten_eslestir(gec) if gec else {}
         sonra = (es2, {fid: {"pinnacle": m["_kayit"]} for fid, (m, _) in es2.items()})
     a.gun_kilidi = bas.date().isoformat() if a.pencere else None
+    if a.erken:
+        # Gece maçları: yarının eşiğini kilitleme, bugünün kilitli eşiğini kullan; yön kuralı sıkı
+        kurallar.ERKEN = True
+        a.gun_kilidi = None
+        sonra = None
+        print("🌙 ERKEN BAKIŞ: kadrolar açıklanmadı. Beş kuralı geçenler 🌙 ADAY (📌 değil); "
+              "yön kuralı sıkı (önceki ölçüm şart, yarım puandan fazla düşüş eler). Eşik o günün bülteninden "
+              "hesaplanır ama kilitlenmez (sabah taraması günün eşiğini kendisi kilitler).")
+    if a.erken:
+        # Çıktıda 📌 yerine 🌙 (aday): bu maçlar kadro açıklanmadan değerlendirildi
+        class _Ay:
+            def __init__(self, akis):
+                self.akis = akis
+            def write(self, metin):
+                return self.akis.write(metin.replace("📌", "🌙"))
+            def __getattr__(self, ad):
+                return getattr(self.akis, ad)
+        eski, sys.stdout = sys.stdout, _Ay(sys.stdout)
+        try:
+            return kurallar_raporu(a, api, maclar, {}, {}, veri=(eslesme, kaynak), sonra=None,
+                                   gun_degerleri=gun_degerleri)
+        finally:
+            sys.stdout = eski
     return kurallar_raporu(a, api, maclar, {}, {}, veri=(eslesme, kaynak), sonra=sonra, gun_degerleri=gun_degerleri)
 
 
