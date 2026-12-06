@@ -147,3 +147,17 @@ Futbol kurallarına dokunmaz; ayrı modüldür (`oranlar/basket.py`). Bahisler: 
 - **B3 Yön:** seçilen bahsin ihtimali günün ilk ölçümüne göre 1 puan ya da daha fazla düşmemiş olmalı.
 - **B4 Değer:** iddaa oranı × adil ihtimal − 1 ≥ günün ortalaması + 3 puan (gün boyu sabit). %25'ten iyi değer şüpheli sayılıp elenir.
 - **B5 Kupon:** MBS 3 → 3'lü; MBS 1-2 → 2'li (en az 1.95), yetmezse 3'lü (en az 2.00).
+
+## Buz hokeyi taraması (yalnız Alt/Üst, futbol ve basketboldan ayrı)
+
+```
+python3 -m oranlar.hokey --gun bugun --pencere 17:00-20:00 --detay
+```
+
+iddaa hokey Alt/Üst'ü normal süre (60 dk) içindir; Pinnacle'ın normal süre çizgileri kullanılır.
+
+- **H1 Güvenilir piyasa:** genç (MHL, WHL, OHL, NCAA...), kadın ve 3. lig ve altı maçlar taranmaz; Pinnacle'da normal süre Alt/Üst çizgisi olmalı.
+- **H2 Adil ihtimal:** iddaa çizgisi Pinnacle'da aynen varsa marjsız oran, yoksa Pinnacle çizgilerinden Poisson gol modeli (en fazla 1 gol uzak çizgi). Yalnız adil ihtimali en az %55 olan taraf.
+- **H3 Yön:** ihtimal günün ilk ölçümüne göre 1 puan ya da daha fazla düşmemiş olmalı.
+- **H4 Değer:** iddaa oranı × adil ihtimal − 1 ≥ günün ortalaması + 3 puan (gün boyu sabit); %25'ten iyisi şüpheli.
+- **H5 Kupon:** MBS 3 → 3'lü; MBS 1-2 → 2'li (en az 1.95), yetmezse 3'lü (en az 2.00).
