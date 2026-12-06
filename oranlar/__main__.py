@@ -415,14 +415,16 @@ def pinnapi_kurallar(a) -> int:
     return kurallar_raporu(a, api, maclar, {}, {}, veri=(eslesme, kaynak), sonra=sonra, gun_degerleri=gun_degerleri)
 
 
-def _kombine_yaz(gecenler: list, sonra, olcum, simdi, en_az: int, esik: float) -> None:
+def _kombine_yaz(gecenler: list, sonra, olcum, simdi, en_az: int, esik, yalniz: str | None = None) -> None:
     """Bu kümenin teyitli 📌'larını günün geri kalanındaki 📌 adaylarıyla (⏳) birleştiren kombine."""
     es2, kaynak2 = sonra
     adaylar = []
     for fid, (m, e) in es2.items():
         durum, ayrinti = kurallar.mac_degerlendir(e, kaynak2.get(fid, {}), olcum.ilk(fid), simdi, en_az, esik)
         if durum == "geçti":
-            adaylar.append((e, max(ayrinti, key=lambda b: b["bd"])))
+            uygun = [b for b in ayrinti if yalniz is None or b["bahis"] == yalniz]
+            if uygun:
+                adaylar.append((e, max(uygun, key=lambda b: b["bd"])))
     print(f"\n⏳ Günün geri kalanında beş kuralı şu an geçen aday: {len(adaylar)} maç "
           "(kadroları açıklanmadı, teyitsiz).")
     if not gecenler:
@@ -539,62 +541,68 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
                   f"{(f'{oran:.2f}' if oran else '-'):>5} {(f'{pp * 100:.0f}%' if pp else '-'):>5} "
                   f"{(f'{(oran * pp - 1) * 100:+.1f}%' if oran and pp else '-'):>6} {e.get('EMBS', '?'):>3}  "
                   f"{(yon[0] + ' ' + yon[1]):<12} {neden[durum] if oran else 'iddaa oranı kapalı'}")
-    if not gecenler:
-        print("\nBugün kuralları geçen gol bahsi yok. Oynamamak en doğrusu.")
-    else:
-        gecenler.sort(key=lambda x: -x[1]["bd"])
-        print(f"\n{'Saat':<6} {'Maç':<34} {'Bahis':<8} {'iddaa':>5} {'Adil':>5} {'Olas.':>5} {'Değer':>6} "
-              f"{'Ana':>4} {'Gol':>4} {'MBS':>3}  Yön")
-        for e, b in gecenler:
-            isaret = "✅" if b["bd"] >= 0 else "🟡"
-            iddaa_hareket = (f", iddaa {b['iddaa_ilk']:g}→{b['iddaa']:g}"
-                             if b["iddaa_ilk"] and b["iddaa_ilk"] != b["iddaa"] else "")
-            print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f} "
-                  f"{b['adil']:>5.2f} {b['olasilik'] * 100:>4.0f}% {b['bd'] * 100:>+5.1f}% {b['ana']:>4g} "
-                  f"{b['gol']:>4.1f} {e.get('EMBS', '?'):>3}  {b['yon']} {b['yon_metin']}{iddaa_hareket} {isaret}")
-    kuponlar = []
-    for parca in a.kupon.split(","):
-        boyut, _, oran_s = parca.strip().partition(":")
-        if boyut:
-            kuponlar.append((int(boyut), float(oran_s or 2.0)))
-    zorunlular = {}
-    if a.mbs_kupon:
-        # Kupon boyutu, beş kuralı geçen maçların MBS'sinden: MBS 3 → 3'lü, MBS 1-2 → 2'li
-        en_az_oranlar = dict(kuponlar)
+    tum_gecenler, tum_adaylar = gecenler, kupon_adaylari
+    for grup in (kurallar.SECILI or (None,)):
+        gecenler = [x for x in tum_gecenler if grup is None or x[1]["bahis"] == grup]
+        kupon_adaylari = [x for x in tum_adaylar if grup is None or x[1]["bahis"] == grup]
+        if grup is not None:
+            print(f"\n{'─' * 30} {grup.upper()} {'─' * 30}")
+        if not gecenler:
+            print(f"\n{grup or 'Gol bahsi'}: bugün kuralları geçen maç yok. Oynamamak en doğrusu.")
+        else:
+            gecenler.sort(key=lambda x: -x[1]["bd"])
+            print(f"\n{'Saat':<6} {'Maç':<34} {'Bahis':<8} {'iddaa':>5} {'Adil':>5} {'Olas.':>5} {'Değer':>6} "
+                  f"{'Ana':>4} {'Gol':>4} {'MBS':>3}  Yön")
+            for e, b in gecenler:
+                isaret = "✅" if b["bd"] >= 0 else "🟡"
+                iddaa_hareket = (f", iddaa {b['iddaa_ilk']:g}→{b['iddaa']:g}"
+                                 if b["iddaa_ilk"] and b["iddaa_ilk"] != b["iddaa"] else "")
+                print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f} "
+                      f"{b['adil']:>5.2f} {b['olasilik'] * 100:>4.0f}% {b['bd'] * 100:>+5.1f}% {b['ana']:>4g} "
+                      f"{b['gol']:>4.1f} {e.get('EMBS', '?'):>3}  {b['yon']} {b['yon_metin']}{iddaa_hareket} {isaret}")
         kuponlar = []
-        for e, _ in gecenler:
-            n = max(2, int(e.get("EMBS") or 1))
-            zorunlular.setdefault(n, set()).add(id(e))
-        kuponlar = [(n, en_az_oranlar.get(n, kurallar.EN_AZ_KUPON_ORANI)) for n in sorted(zorunlular)]
-        print("\nKuponlar MBS'ye göre: " + (", ".join(
-            f"{n}'li (MBS {'1-2' if n == 2 else n} olan {len(zorunlular[n])} maç kuralları geçti)"
-            for n in sorted(zorunlular)) if zorunlular else "beş kuralı geçen maç yok, kupon yok."))
-    gecen_idler = {id(e) for e, _ in gecenler}
-    print(f"\nKuponlar (aday: kural 2 ve 3'ü geçen {len(kupon_adaylari)} maç, toplam oranı eşiği aşan ve "
-          f"değeri en iyi kombinasyon seçilir; 📌 olmalı = beş kuralı geçti, * = kural 4'ün altında):")
-    for n, en_az_oran in sorted(kuponlar):
-        secim = kurallar.kupon_kur(kupon_adaylari, n, en_az_oran, zorunlular.get(n))
-        if not secim and a.mbs_kupon and n == 2 and 3 not in zorunlular:
-            # 2.5 Üst oranları düşük olduğundan 2'li 1.95'e çoğu gün ulaşmaz: 📌 maçları 3'lüyle dene
-            print(f"\n  2'li (en az {en_az_oran:.2f}) oran yetmediği için kurulamadı; 📌 maçlarla 3'lü deneniyor.")
-            n, en_az_oran = 3, en_az_oranlar.get(3, kurallar.EN_AZ_KUPON_ORANI)
-            secim = kurallar.kupon_kur(kupon_adaylari, n, en_az_oran, zorunlular.get(2))
-        if not secim:
-            print(f"\n  {n}'li (en az {en_az_oran:.2f}): kurulamadı, yeterli aday yok ya da oran yetmiyor.")
-            continue
-        oran = olas = deger_carpim = 1.0
-        for _, b in secim:
-            oran *= b["iddaa"]
-            olas *= b["olasilik"]
-            deger_carpim *= 1 + b["bd"]
-        print(f"\n  {n}'li (en az {en_az_oran:.2f}) → oran {oran:.2f}, tutma ihtimali %{olas * 100:.{1 if olas < 0.1 else 0}f}, "
-              f"değer %{(deger_carpim - 1) * 100:+.1f}, ilk maç saat {min(e['T'] for e, _ in secim)}")
-        for e, b in sorted(secim, key=lambda x: x[0]["T"]):
-            print(f"     {e['T']}  {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f}  "
-                  f"%{b['olasilik'] * 100:.0f}  {b['bd'] * 100:+.1f}%  MBS {e.get('EMBS', '?')}"
-                  f"{'  📌 olmalı' if id(e) in gecen_idler else ''}{'  *' if b['bd'] < kurallar.esik_sec(esik, b['bahis']) else ''}")
-    if sonra is not None:
-        _kombine_yaz(gecenler, sonra, olcum, simdi, en_az, esik)
+        for parca in a.kupon.split(","):
+            boyut, _, oran_s = parca.strip().partition(":")
+            if boyut:
+                kuponlar.append((int(boyut), float(oran_s or 2.0)))
+        zorunlular = {}
+        if a.mbs_kupon:
+            # Kupon boyutu, beş kuralı geçen maçların MBS'sinden: MBS 3 → 3'lü, MBS 1-2 → 2'li
+            en_az_oranlar = dict(kuponlar)
+            kuponlar = []
+            for e, _ in gecenler:
+                n = max(2, int(e.get("EMBS") or 1))
+                zorunlular.setdefault(n, set()).add(id(e))
+            kuponlar = [(n, en_az_oranlar.get(n, kurallar.EN_AZ_KUPON_ORANI)) for n in sorted(zorunlular)]
+            print("\nKuponlar MBS'ye göre: " + (", ".join(
+                f"{n}'li (MBS {'1-2' if n == 2 else n} olan {len(zorunlular[n])} maç kuralları geçti)"
+                for n in sorted(zorunlular)) if zorunlular else "beş kuralı geçen maç yok, kupon yok."))
+        gecen_idler = {id(e) for e, _ in gecenler}
+        print(f"\nKuponlar (aday: kural 2 ve 3'ü geçen {len(kupon_adaylari)} maç, toplam oranı eşiği aşan ve "
+              f"değeri en iyi kombinasyon seçilir; 📌 olmalı = beş kuralı geçti, * = kural 4'ün altında):")
+        for n, en_az_oran in sorted(kuponlar):
+            secim = kurallar.kupon_kur(kupon_adaylari, n, en_az_oran, zorunlular.get(n))
+            if not secim and a.mbs_kupon and n == 2 and 3 not in zorunlular:
+                # 2.5 Üst oranları düşük olduğundan 2'li 1.95'e çoğu gün ulaşmaz: 📌 maçları 3'lüyle dene
+                print(f"\n  2'li (en az {en_az_oran:.2f}) oran yetmediği için kurulamadı; 📌 maçlarla 3'lü deneniyor.")
+                n, en_az_oran = 3, en_az_oranlar.get(3, kurallar.EN_AZ_KUPON_ORANI)
+                secim = kurallar.kupon_kur(kupon_adaylari, n, en_az_oran, zorunlular.get(2))
+            if not secim:
+                print(f"\n  {n}'li (en az {en_az_oran:.2f}): kurulamadı, yeterli aday yok ya da oran yetmiyor.")
+                continue
+            oran = olas = deger_carpim = 1.0
+            for _, b in secim:
+                oran *= b["iddaa"]
+                olas *= b["olasilik"]
+                deger_carpim *= 1 + b["bd"]
+            print(f"\n  {n}'li (en az {en_az_oran:.2f}) → oran {oran:.2f}, tutma ihtimali %{olas * 100:.{1 if olas < 0.1 else 0}f}, "
+                  f"değer %{(deger_carpim - 1) * 100:+.1f}, ilk maç saat {min(e['T'] for e, _ in secim)}")
+            for e, b in sorted(secim, key=lambda x: x[0]["T"]):
+                print(f"     {e['T']}  {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f}  "
+                      f"%{b['olasilik'] * 100:.0f}  {b['bd'] * 100:+.1f}%  MBS {e.get('EMBS', '?')}"
+                      f"{'  📌 olmalı' if id(e) in gecen_idler else ''}{'  *' if b['bd'] < kurallar.esik_sec(esik, b['bahis']) else ''}")
+        if sonra is not None:
+            _kombine_yaz(gecenler, sonra, olcum, simdi, en_az, esik, grup)
     print("\nYön: ⚪ ilk ölçüm (karşılaştırma yok), ✅ lehine, 🟡 sabit, ❌ ters.")
     print("Ok yönü için sabah bir kez, maçlardan 1-2 saat önce bir kez daha çalıştırın.")
     print(f"Bu çalışma {api.istek_sayisi} API isteği harcadı ({type(api).__name__}).")
