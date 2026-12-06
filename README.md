@@ -133,3 +133,17 @@ Varsayılan model `claude-opus-5-5`, efor `medium`. Her aday için 5, tarayıcı
 - [ ] Analiste haber/duyarlılık verisi (web search aracı)
 - [ ] Telegram bildirimi
 - [ ] Gerçek emir: Binance testnet → küçük bütçe (ayrı onay ve limitlerle)
+
+## Basketbol taraması (futboldan ayrı)
+
+```
+python3 -m oranlar.basket --gun bugun --pencere 19:00-21:00 --detay
+```
+
+Futbol kurallarına dokunmaz; ayrı modüldür (`oranlar/basket.py`). Bahisler: Maç Sonucu (uzatmalar dahil), Handikap, Alt/Üst (tam maç).
+
+- **B1 Güvenilir piyasa:** Pinnacle limiti en az 300; kadın / genç maçları taranmaz.
+- **B2 Adil ihtimal:** Pinnacle'ın bütün Alt/Üst ve handikap çizgilerinden marjı ayıklanmış eğri çıkarılır; iddaa'nın çizgisi Pinnacle aralığında olmalı. Yalnız adil ihtimali en az %55 olan seçenekler.
+- **B3 Yön:** seçilen bahsin ihtimali günün ilk ölçümüne göre 1 puan ya da daha fazla düşmemiş olmalı.
+- **B4 Değer:** iddaa oranı × adil ihtimal − 1 ≥ günün ortalaması + 3 puan (gün boyu sabit). %25'ten iyi değer şüpheli sayılıp elenir.
+- **B5 Kupon:** MBS 3 → 3'lü; MBS 1-2 → 2'li (en az 1.95), yetmezse 3'lü (en az 2.00).
