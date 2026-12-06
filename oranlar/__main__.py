@@ -111,7 +111,9 @@ def calistir(argv: list[str] | None = None) -> int:
     ap.add_argument("--kurallar", action="store_true",
                     help="iddaa gol bahislerini beş kurala göre süz (ana çizgi, uzaklık, yön, değer, kupon)")
     ap.add_argument("--tum-gol", action="store_true",
-                    help="--kurallar: yalnız 2.5 Üst yerine tüm gol bahislerini (1.5/2.5/3.5 Alt ve Üst) tara")
+                    help="--kurallar: 2.5 Üst/Alt yerine tüm gol bahislerini (1.5/2.5/3.5 Alt ve Üst) tara")
+    ap.add_argument("--sadece-ust", action="store_true",
+                    help="--kurallar: yalnız 2.5 Üst tara (2.5 Alt eklenmeden önceki davranış)")
     ap.add_argument("--kupon", default="2:1.95,3:2.0,15:2.0",
                     help="--kurallar: kupon boyutu:en düşük toplam oran (varsayılan 2:1.95,3:2.0,15:2.0)")
     ap.add_argument("--deger-esigi", type=float,
@@ -396,7 +398,13 @@ def pinnapi_kurallar(a) -> int:
         # Otomatik eşik pencereden değil günün tüm iddaa maçlarından hesaplanır (gün içinde tutarlı kalsın)
         gun_mac = [m for m in hepsi if simdi < _zaman(m["startTime"]) and bas <= _zaman(m["startTime"]) < bas + timedelta(days=1)]
         gun_es = _bulten_eslestir(gun_mac)
-        gun_degerleri = [d for fid, (m, e) in gun_es.items() for d in kurallar.gol_degerleri(e, {"pinnacle": m["_kayit"]})]
+        if a.tum_gol:
+            kurallar.SECILI = None
+        elif a.sadece_ust:
+            kurallar.SECILI = ("2.5 Üst",)
+        bahisler = kurallar.SECILI or (None,)
+        gun_degerleri = {b: [d for fid, (m, e) in gun_es.items()
+                             for d in kurallar.gol_degerleri(e, {"pinnacle": m["_kayit"]}, b)] for b in bahisler}
     sonra = None
     if (a.kombine or a.mbs_kupon) and a.pencere:
         # Günün geri kalanı: bu pencereden sonra başlayan bugünkü maçlar (kadroları henüz yok → ⏳ teyitsiz)
@@ -456,16 +464,23 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
     olcum = kurallar.Olcumler(VERI / "kurallar_ilk_olcum.json")
     if a.tum_gol:
         kurallar.SECILI = None
-    tur_adi = "gol bahislerinin" if kurallar.SECILI is None else f"{', '.join(kurallar.SECILI)} bahislerinin"
-    if a.deger_esigi is not None:
-        esik, ort = a.deger_esigi / 100, None
-    else:
-        degerler = gun_degerleri if gun_degerleri else \
-            [d for fid, (m, e) in eslesme.items() for d in kurallar.gol_degerleri(e, kaynak.get(fid, {}))]
-        esik, ort = kurallar.otomatik_esik(degerler, VERI / "kurallar_son_esik.json",
-                                           gun=a.gun_kilidi if gun_degerleri else None)
+    elif a.sadece_ust:
+        kurallar.SECILI = ("2.5 Üst",)
+    bahisler = kurallar.SECILI or (None,)
+    esik, ortlar = {}, {}
+    for bahis in bahisler:
+        ad = bahis or "gol bahisleri"
+        if a.deger_esigi is not None:
+            esik[bahis], ortlar[bahis] = a.deger_esigi / 100, None
+            continue
+        degerler = (gun_degerleri or {}).get(bahis) or \
+            [d for fid, (m, e) in eslesme.items() for d in kurallar.gol_degerleri(e, kaynak.get(fid, {}), bahis)]
+        esik[bahis], ortlar[bahis] = kurallar.otomatik_esik(
+            degerler, VERI / kurallar.esik_dosya_adi(bahis), gun=a.gun_kilidi if gun_degerleri else None)
         if len(degerler) < 20:
-            print(f"Bültende az maç var ({len(degerler)}); son kayıtlı eşik kullanılıyor.")
+            print(f"{ad}: bültende az maç var ({len(degerler)}); son kayıtlı eşik kullanılıyor.")
+    if bahisler == (None,):
+        esik = esik[None]
     sayac = {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "geçti": 0}
     gecenler, kupon_adaylari, detaylar = [], [], []
     for fid, (m, e) in sorted(eslesme.items(), key=lambda x: x[1][1]["T"]):
@@ -487,11 +502,14 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
     olcum.kaydet(simdi)
 
     print("\n" + "=" * 78)
-    if ort is not None:
-        print(f"Bugün iddaa {tur_adi} ortalama değeri %{ort * 100:+.1f}. Otomatik eşik: %{esik * 100:+.1f} "
-              f"(ortalamadan {kurallar.OTO_FARK * 100:.0f} puan ucuz).")
-    else:
-        print(f"Değer eşiği: %{esik * 100:+.1f}")
+    for bahis in bahisler:
+        e_ = kurallar.esik_sec(esik, bahis)
+        ad = bahis or "gol"
+        if ortlar[bahis] is not None:
+            print(f"Bugün iddaa {ad} bahislerinin ortalama değeri %{ortlar[bahis] * 100:+.1f}. Otomatik eşik: "
+                  f"%{e_ * 100:+.1f} (ortalamadan {kurallar.OTO_FARK * 100:.0f} puan ucuz).")
+        else:
+            print(f"{ad} değer eşiği: %{e_ * 100:+.1f}")
     print(f"{len(eslesme)} maç tarandı:")
     print(f"  Kural 2'de elenen (ana çizgi uygun değil):               {sayac['kural2']}")
     print(f"  Kural 3'te elenen (oranlar bahsin tersine hareket etti): {sayac['kural3']}")
@@ -502,18 +520,22 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
     if detaylar:
         neden = {"veri yok": "oran eksik", "kural2": "K2 çizgi", "kural3": "K3 yön ❌", "kural4": "K4 pahalı",
                  "geçti": "GEÇTİ 📌"}
-        print(f"\nTaranan maçlar (2.5 Üst):\n{'Saat':<6} {'Maç':<34} {'Ana':>4} {'Gol':>4} {'iddaa':>5} "
+        print(f"\nTaranan maçlar (ana ≥ 3 → 2.5 Üst, ana ≤ 2 → 2.5 Alt, arası Üst gösterilir):\n"
+              f"{'Saat':<6} {'Maç':<34} {'Bahis':<7} {'Ana':>4} {'Gol':>4} {'iddaa':>5} "
               f"{'Olas.':>5} {'Değer':>6} {'MBS':>3}  {'Yön':<12} Sonuç")
         for e, durum, siteler, ilk in detaylar:
             anlar = [x for x in (kurallar.ana_cizgi(k) for k in siteler.values()) if x]
             olas = [deger.site_olasiliklari(k) for k in siteler.values()]
-            ps = [o["2.5 Üst"] for o in olas if "2.5 Üst" in o]
-            oran = deger.iddaa_oranlari(e).get("2.5 Üst")
-            ana = f"{median(c for c, _ in anlar):g}" if anlar else "-"
+            ana_d = median(c for c, _ in anlar) if anlar else None
+            gb = "2.5 Alt" if (ana_d is not None and ana_d <= 2.0 and
+                               (kurallar.SECILI is None or "2.5 Alt" in kurallar.SECILI)) else "2.5 Üst"
+            ps = [o[gb] for o in olas if gb in o]
+            oran = deger.iddaa_oranlari(e).get(gb)
+            ana = f"{ana_d:g}" if anlar else "-"
             gol = f"{sum(l for _, l in anlar) / len(anlar):.1f}" if anlar else "-"
             pp = sum(ps) / len(ps) if ps else None
-            yon = kurallar._hareket(ilk, "2.5 Üst", pp, simdi)[:2] if pp else ("", "")
-            print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {ana:>4} {gol:>4} "
+            yon = kurallar._hareket(ilk, gb, pp, simdi)[:2] if pp else ("", "")
+            print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {gb.replace('2.5 ', ''):<7} {ana:>4} {gol:>4} "
                   f"{(f'{oran:.2f}' if oran else '-'):>5} {(f'{pp * 100:.0f}%' if pp else '-'):>5} "
                   f"{(f'{(oran * pp - 1) * 100:+.1f}%' if oran and pp else '-'):>6} {e.get('EMBS', '?'):>3}  "
                   f"{(yon[0] + ' ' + yon[1]):<12} {neden[durum] if oran else 'iddaa oranı kapalı'}")
@@ -570,7 +592,7 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
         for e, b in sorted(secim, key=lambda x: x[0]["T"]):
             print(f"     {e['T']}  {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f}  "
                   f"%{b['olasilik'] * 100:.0f}  {b['bd'] * 100:+.1f}%  MBS {e.get('EMBS', '?')}"
-                  f"{'  📌 olmalı' if id(e) in gecen_idler else ''}{'  *' if b['bd'] < esik else ''}")
+                  f"{'  📌 olmalı' if id(e) in gecen_idler else ''}{'  *' if b['bd'] < kurallar.esik_sec(esik, b['bahis']) else ''}")
     if sonra is not None:
         _kombine_yaz(gecenler, sonra, olcum, simdi, en_az, esik)
     print("\nYön: ⚪ ilk ölçüm (karşılaştırma yok), ✅ lehine, 🟡 sabit, ❌ ters.")

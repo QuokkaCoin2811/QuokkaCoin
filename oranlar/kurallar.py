@@ -1,4 +1,7 @@
-"""Beş kurallı gol bahsi süzgeci. Varsayılan yalnız iddaa 2.5 Üst; --tum-gol ile 1.5 / 2.5 / 3.5 Alt/Üst.
+"""Beş kurallı gol bahsi süzgeci. Varsayılan iddaa 2.5 Üst ve 2.5 Alt; --tum-gol ile 1.5 / 2.5 / 3.5 Alt/Üst.
+
+2.5 Üst ana çizgi ≥ 3 ister, 2.5 Alt ana çizgi ≤ 2 ister (kural 2, simetrik). Her bahsin
+değer eşiği kendi günlük ortalamasından hesaplanır ve ayrı kilitlenir (Üst eşiği Alt'tan etkilenmez).
 
 1. Ana çizgi: keskin sitelerde Üst ve Alt oranının birbirine en yakın olduğu gol çizgisi.
 2. Uzaklık: iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı; ana çizgi büyükse Üst,
@@ -23,8 +26,22 @@ OTO_FARK = 0.03           # otomatik eşik: günün ortalamasından bu kadar iyi
 HAREKET_ESIGI = 0.01      # olasılıkta 1 puanlık değişim "hareket" sayılır
 EN_AZ_ARA = timedelta(minutes=20)
 IDDAA_CIZGILERI = (1.5, 2.5, 3.5)
-# Taranan bahisler. Varsayılan yalnız 2.5 Üst; None = tüm gol bahisleri (1.5/2.5/3.5 Alt ve Üst).
-SECILI: tuple[str, ...] | None = ("2.5 Üst",)
+# Taranan bahisler. Varsayılan 2.5 Üst + 2.5 Alt; None = tüm gol bahisleri (1.5/2.5/3.5 Alt ve Üst).
+SECILI: tuple[str, ...] | None = ("2.5 Üst", "2.5 Alt")
+
+
+def esik_dosya_adi(bahis: str | None) -> str:
+    """Günlük eşik kilidinin dosya adı. 2.5 Üst eski dosyayı korur."""
+    if bahis in (None, "2.5 Üst"):
+        return "kurallar_son_esik.json"
+    return "kurallar_son_esik_" + bahis.replace(" ", "_").replace(".", "").replace("Ü", "U").lower() + ".json"
+
+
+def esik_sec(esik, bahis: str) -> float:
+    """esik tek sayı ya da {bahis: eşik} sözlüğü olabilir."""
+    if isinstance(esik, dict):
+        return esik.get(bahis, DEGER_ESIGI)
+    return esik
 
 
 def ana_cizgi(kayit: dict) -> tuple[float, float] | None:
@@ -91,13 +108,16 @@ class Olcumler:
         self.dosya.write_text(json.dumps(self.veri, ensure_ascii=False, indent=1), encoding="utf-8")
 
 
-def gol_degerleri(e: dict, site_kayitlari: dict) -> list[float]:
-    """Bir maçtaki taranan iddaa gol bahislerinin değerleri (otomatik eşik için)."""
+def gol_degerleri(e: dict, site_kayitlari: dict, yalniz: str | None = None) -> list[float]:
+    """Bir maçtaki taranan iddaa gol bahislerinin değerleri (otomatik eşik için).
+    yalniz verilirse yalnız o bahsin değeri döner."""
     olas = [deger.site_olasiliklari(k) for k in site_kayitlari.values()]
     if not olas:
         return []
     sonuc = []
     for bahis, oran in deger.iddaa_oranlari(e).items():
+        if yalniz is not None and bahis != yalniz:
+            continue
         if bahis.endswith(("Alt", "Üst")) and (SECILI is None or bahis in SECILI):
             ps = [o[bahis] for o in olas if bahis in o]
             if ps:
@@ -146,7 +166,7 @@ def otomatik_esik(degerler: list[float], dosya=None, gun: str | None = None) -> 
 
 
 def mac_degerlendir(e: dict, site_kayitlari: dict, ilk: dict | None, simdi: datetime, en_az_site: int,
-                    esik: float = DEGER_ESIGI):
+                    esik: float | dict = DEGER_ESIGI):
     """Bir iddaa maçını beş kurala göre değerlendirir.
 
     Dönüş: (durum, ayrıntı). durum: 'veri yok' | 'kural2' | 'kural3' | 'kural4' | 'geçti'
@@ -174,7 +194,7 @@ def mac_degerlendir(e: dict, site_kayitlari: dict, ilk: dict | None, simdi: date
         if not yon_ok:
             en_iyi_durum = "kural3" if en_iyi_durum == "kural2" else en_iyi_durum
             continue
-        if bd < esik:
+        if bd < esik_sec(esik, bahis):
             en_iyi_durum = "kural4"
             continue
         gecenler.append(b)
