@@ -417,20 +417,28 @@ def pinnapi_kurallar(a) -> int:
         sonra = (es2, {fid: {"pinnacle": m["_kayit"]} for fid, (m, _) in es2.items()})
     a.gun_kilidi = bas.date().isoformat() if a.pencere else None
     if a.erken:
-        # Gece maçları: yarının eşiğini kilitleme, bugünün kilitli eşiğini kullan; yön kuralı sıkı
+        # Erken bakış: yön kuralı sıkı, hiçbir eşik kilitlenmez/yazılmaz.
+        # Gündüz (bugünün maçları, ☀️): sabah kilitlenen günün eşiği okunur ve ölçüm dosyasına YAZILMAZ;
+        # böylece günün normal taramaları (özellikle 2.5 Üst) erken bakış hiç yapılmamış gibi aynı kalır.
+        # Gece (yarının 00:00-09:00 maçları, 🌙): eşik o günün bülteninden hesaplanır (kilitlenmez); ilk
+        # ölçüm kaydedilir (23:30 erken bakışın yön kuralı bu ölçümü kullanır).
         kurallar.ERKEN = True
-        a.gun_kilidi = None
+        gunduz = gun == datetime.now(TR).date()
+        isaret = "☀️" if gunduz else "🌙"
+        a.gun_kilidi = gun.isoformat() if gunduz else None
+        a.olcum_yazma = gunduz
         sonra = None
-        print("🌙 ERKEN BAKIŞ: kadrolar açıklanmadı. Beş kuralı geçenler 🌙 ADAY (📌 değil); "
-              "yön kuralı sıkı (önceki ölçüm şart, yarım puandan fazla düşüş eler). Eşik o günün bülteninden "
-              "hesaplanır ama kilitlenmez (sabah taraması günün eşiğini kendisi kilitler).")
+        print(f"{isaret} {'GÜNDÜZ' if gunduz else 'GECE'} ERKEN BAKIŞ: kadrolar açıklanmadı. Beş kuralı geçenler "
+              f"{isaret} ADAY (📌 değil); yön kuralı sıkı (sabah ölçümü şart, yarım puandan fazla düşüş eler). "
+              + ("Günün kilitli eşikleri kullanılır; ölçüm kaydedilmez (normal taramalar etkilenmez)."
+                 if gunduz else "Eşik o günün bülteninden hesaplanır ama kilitlenmez."))
     if a.erken:
-        # Çıktıda 📌 yerine 🌙 (aday): bu maçlar kadro açıklanmadan değerlendirildi
+        # Çıktıda 📌 yerine ☀️/🌙 (aday): bu maçlar kadro açıklanmadan değerlendirildi
         class _Ay:
             def __init__(self, akis):
                 self.akis = akis
             def write(self, metin):
-                return self.akis.write(metin.replace("📌", "🌙"))
+                return self.akis.write(metin.replace("📌", isaret))
             def __getattr__(self, ad):
                 return getattr(self.akis, ad)
         eski, sys.stdout = sys.stdout, _Ay(sys.stdout)
@@ -535,7 +543,8 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
             olas = [deger.site_olasiliklari(k) for k in siteler.values()]
             p = {b: sum(o[b] for o in olas if b in o) / sum(b in o for o in olas) for b in olas[0]}
             olcum.ekle(fid, p, deger.iddaa_oranlari(e), simdi)
-    olcum.kaydet(simdi)
+    if not getattr(a, "olcum_yazma", False):
+        olcum.kaydet(simdi)
 
     print("\n" + "=" * 78)
     for bahis in bahisler:

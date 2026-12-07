@@ -96,6 +96,8 @@ Varsayılan olarak iddaa **2.5 Üst**, **2.5 Alt** ve **Maç Sonucu** (favori: M
 
 **Gece maçları için erken bakış** (`--erken`): `python -m oranlar --kurallar --gun yarin --pencere 00:00-09:00 --erken` gece yarısından sonraki maçlara kadrolar açıklanmadan bakar. Beş kuralı geçenler 📌 yerine 🌙 **aday** diye işaretlenir. Yön kuralı sıkıdır: daha önce alınmış bir ölçüm şarttır ve olasılık yarım puandan fazla düşmüşse maç elenir (oran hareketi, beklenmedik kadro haberlerinin en iyi göstergesidir). Eşik o günün bülteninden hesaplanır ama kilitlenmez. Yön karşılaştırması için aynı komut sabah bir kez çalıştırılır.
 
+**Gündüz erken bakış** (`--gun bugun --pencere 12:40-23:59 --erken --mbs-kupon`): aynı sıkı kurallarla günün kalan maçlarına öğlen bakar; geçenler ☀️ **aday** diye işaretlenir. Sabah kilitlenen günün eşiklerini yalnız okur ve ölçüm dosyasına hiçbir şey yazmaz, yani günün normal taramaları (özellikle 2.5 Üst) erken bakış hiç yapılmamış gibi aynı kalır. ☀️ adaylar kendi saat taramasında teyit edilir (📌 olur ya da ters döner).
+
 1. **Ana çizgi:** keskin sitelerde Üst ve Alt oranının birbirine en yakın olduğu gol çizgisi (piyasanın beklediği gol sayısı).
 2. **Uzaklık:** iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı. Ana çizgi büyükse Üst, küçükse Alt seçilir (ana çizgi 3 → 2.5 Üst; ana çizgi 2 → 2.5 Alt; ana çizgi 2.5–2.75 → 2.5 oynanmaz).
 3. **Yön:** bahsin adil olasılığı günün ilk ölçümünden bu yana en az 1 puan düşmüşse elenir (oklar ters).
