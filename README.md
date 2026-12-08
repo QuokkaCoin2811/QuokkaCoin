@@ -98,6 +98,8 @@ Varsayılan olarak iddaa **2.5 Üst**, **2.5 Alt** ve **Maç Sonucu** (favori: M
 
 **Gündüz erken bakış** (`--gun bugun --pencere 12:40-23:59 --erken --mbs-kupon`): aynı sıkı kurallarla günün kalan maçlarına öğlen bakar; geçenler ☀️ **aday** diye işaretlenir. Sabah kilitlenen günün eşiklerini yalnız okur ve ölçüm dosyasına hiçbir şey yazmaz, yani günün normal taramaları (özellikle 2.5 Üst) erken bakış hiç yapılmamış gibi aynı kalır. ☀️ adaylar kendi saat taramasında teyit edilir (📌 olur ya da ters döner).
 
+**Alt lig bölümü** (`--alt-lig`): 3. lig ve altı maçlar (ör. İngiltere National League, League One/Two, İspanya Segunda Federación/Tercera) ana taramaya hiç karışmaz; aynı komut `--alt-lig` ile ayrı çalıştırılır ve **yalnız** bu maçları ⬇️ ALT LİG başlığıyla tarar. Genç ve kadın maçları yine taranmaz. Kendi günlük eşikleri ve ilk ölçümü vardır (`data/altlig_*` dosyaları), bu yüzden ana taramanın 2.5 Üst / 2.5 Alt / MS eşikleri, yön ölçümleri ve 📌'ları değişmez. Pinnacle'ın bu liglerdeki limiti düşük olduğundan sonuçları ayrı değerlendirip düşük tutarla oynamak gerekir. Her `--alt-lig` çalışması 1 API isteği harcar.
+
 1. **Ana çizgi:** keskin sitelerde Üst ve Alt oranının birbirine en yakın olduğu gol çizgisi (piyasanın beklediği gol sayısı).
 2. **Uzaklık:** iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı. Ana çizgi büyükse Üst, küçükse Alt seçilir (ana çizgi 3 → 2.5 Üst; ana çizgi 2 → 2.5 Alt; ana çizgi 2.5–2.75 → 2.5 oynanmaz).
 3. **Yön:** bahsin adil olasılığı günün ilk ölçümünden bu yana en az 1 puan düşmüşse elenir (oklar ters).

@@ -141,6 +141,10 @@ def calistir(argv: list[str] | None = None) -> int:
                     help="--kurallar --gun yarin --pencere 00:00-09:00: gece maçlarına erken bakış (kadrolar yok). "
                          "Yön kuralı sıkı (önceki ölçüm şart, yarım puandan fazla düşüş eler); bugünün kilitli eşiği "
                          "kullanılır, yarının eşiği kilitlenmez; geçenler 🌙 aday diye işaretlenir")
+    ap.add_argument("--alt-lig", action="store_true",
+                    help="--kurallar (pinnapi): YALNIZ 3. lig ve altı maçları ayrı bölüm olarak tara (⬇️ ALT LİG). "
+                         "Kendi eşik ve ilk ölçüm dosyaları (altlig_*) kullanılır; ana tarama hiç etkilenmez. "
+                         "Genç/kadın maçları yine taranmaz")
     ap.add_argument("--yogun", action="store_true",
                     help="iddaa bülteninden günün en yoğun maç saatini ve tarama saatini bul (1 API isteği)")
     a = ap.parse_args(argv)
@@ -305,6 +309,14 @@ def _iddaa_verisi(api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dic
     return eslesme, kaynak
 
 
+ALT_LIG_MODU = False  # --alt-lig: yalnız 3. lig ve altı (ayrı bölüm, ayrı dosyalar)
+
+
+def _veri_adi(ad: str) -> str:
+    """Alt lig modunda eşik/ölçüm dosyaları ayrıdır (altlig_ öneki); ana taramanın dosyalarına dokunulmaz."""
+    return ("altlig_" + ad) if ALT_LIG_MODU else ad
+
+
 def _bulten_eslestir(maclar: list[dict]) -> dict:
     """Maçları (OddsPapi biçimi) iddaa bülteniyle eşler: {fixtureId: (maç, iddaa etkinliği)}."""
     bulten = iddaa.bulten_cek()
@@ -324,9 +336,10 @@ def _bulten_eslestir(maclar: list[dict]) -> dict:
         if onceki is None or iddaa.eslesme_puani(m, e) > iddaa.eslesme_puani(eslesme[onceki][0], e):
             en_iyi[id(e)] = fid
     eslesme = {fid: eslesme[fid] for fid in en_iyi.values()}
-    # Kullanıcı isteği: genç (U19/U21/U23...), kadın takımı ve 3. lig ve altı maçlar taranmaz
+    # Kullanıcı isteği: genç (U19/U21/U23...), kadın takımı ve 3. lig ve altı maçlar taranmaz.
+    # --alt-lig (ALT_LIG_MODU): tersine YALNIZ 3. lig ve altı alınır (genç/kadın yine hariç); ayrı bölüm.
     return {fid: (m, e) for fid, (m, e) in eslesme.items()
-            if not iddaa.alt_lig(m.get("tournamentName", ""))
+            if iddaa.alt_lig(m.get("tournamentName", "")) == ALT_LIG_MODU
             and not iddaa.genc_ya_da_kadin(e["HN"], e["AN"], m["participant1Name"], m["participant2Name"],
                                           m.get("tournamentName", ""))}
 
@@ -371,6 +384,11 @@ def iddaa_raporu(a, api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: d
 
 def pinnapi_kurallar(a) -> int:
     """--kurallar taramasını pinnapi (Pinnacle) oranlarıyla yapar: tek API isteği."""
+    global ALT_LIG_MODU
+    ALT_LIG_MODU = bool(getattr(a, "alt_lig", False))
+    if ALT_LIG_MODU:
+        print("⬇️ ALT LİG BÖLÜMÜ: yalnız 3. lig ve altı (genç/kadın hariç). Pinnacle limiti düşük, oranlar daha az "
+              "keskin: ayrı değerlendir, düşük tutar. Kendi eşiği ve ölçümü var; ana tarama etkilenmez.")
     try:
         api = pinnapi.Pinnapi()
         maclar = api.maclar()
@@ -499,7 +517,7 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
         return 0
 
     simdi = datetime.now(TR)
-    olcum = kurallar.Olcumler(VERI / "kurallar_ilk_olcum.json")
+    olcum = kurallar.Olcumler(VERI / _veri_adi("kurallar_ilk_olcum.json"))
     if a.tum_gol:
         kurallar.SECILI = None
     elif a.sadece_ust:
@@ -514,7 +532,7 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
         degerler = (gun_degerleri or {}).get(bahis) or \
             [d for fid, (m, e) in eslesme.items() for d in kurallar.gol_degerleri(e, kaynak.get(fid, {}), bahis)]
         esik[bahis], ortlar[bahis] = kurallar.otomatik_esik(
-            degerler, VERI / kurallar.esik_dosya_adi(bahis), gun=a.gun_kilidi if gun_degerleri else None)
+            degerler, VERI / _veri_adi(kurallar.esik_dosya_adi(bahis)), gun=a.gun_kilidi if gun_degerleri else None)
         if len(degerler) < 20:
             print(f"{ad}: bültende az maç var ({len(degerler)}); son kayıtlı eşik kullanılıyor.")
     if bahisler == (None,):
