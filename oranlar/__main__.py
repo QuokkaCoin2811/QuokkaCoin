@@ -322,7 +322,7 @@ def _iddaa_verisi(api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dic
 
 ALT_LIG_MODU = False  # --alt-lig: yalnız 3. lig ve altı (ayrı bölüm, ayrı dosyalar)
 # Kullanıcı isteği (8 Aralık): alt lig bölümünde istenmeyen ligler (ana taramayı etkilemez)
-ALT_LIG_HARIC = re.compile(r"spain - tercera", re.I)
+ALT_LIG_HARIC = re.compile(r"spain - (tercera|primera federaci|segunda federaci)", re.I)
 
 
 def _veri_adi(ad: str) -> str:
