@@ -136,8 +136,8 @@ def calistir(argv: list[str] | None = None) -> int:
                     help="--kurallar / --yogun için Pinnacle oran kaynağı (varsayılan: PINNAPI_KEY varsa pinnapi, "
                          "günde 100 istek ve tarama başına 1 istek; yoksa oddspapi)")
     ap.add_argument("--kombine", action="store_true",
-                    help="--kurallar --pencere (pinnapi; --mbs-kupon ile otomatik açık): bu kümenin teyitli 📌 maçlarını günün geri kalanındaki "
-                         "📌 adaylarıyla (⏳ teyitsiz, kadrolar açıklanmamış) birleştiren kombine kupon da öner")
+                    help="--kurallar --pencere (pinnapi; --mbs-kupon ile otomatik açık): bu kümenin teyitli ⭐ maçlarını günün geri kalanındaki "
+                         "⭐ adaylarıyla (⏳ teyitsiz, kadrolar açıklanmamış) birleştiren kombine kupon da öner")
     ap.add_argument("--erken", action="store_true",
                     help="--kurallar --gun yarin --pencere 00:00-09:00: gece maçlarına erken bakış (kadrolar yok). "
                          "Yön kuralı sıkı (önceki ölçüm şart, yarım puandan fazla düşüş eler); bugünün kilitli eşiği "
@@ -153,7 +153,7 @@ def calistir(argv: list[str] | None = None) -> int:
                          "pinnapi kredisi harcamaz)")
     ap.add_argument("--kadro-kurali", action="store_true",
                     help="--kurallar dilim taraması: 6. kural (K6). PitchAPI'nin kapsadığı maçta iki kadro resmen "
-                         "açıklanmadıysa maç 📌 olamaz; kapsam dışı ligler eskisi gibi. Sabah ölçümünde ve erken "
+                         "açıklanmadıysa maç ⭐ olamaz; kapsam dışı ligler eskisi gibi. Sabah ölçümünde ve erken "
                          "bakışta kullanılmaz")
     a = ap.parse_args(argv)
     if a.yogun:
@@ -461,16 +461,16 @@ def pinnapi_kurallar(a) -> int:
         a.olcum_yazma = gunduz
         sonra = None
         print(f"{isaret} {'GÜNDÜZ' if gunduz else 'GECE'} ERKEN BAKIŞ: kadrolar açıklanmadı. Beş kuralı geçenler "
-              f"{isaret} ADAY (📌 değil); yön kuralı sıkı (sabah ölçümü şart, yarım puandan fazla düşüş eler). "
+              f"{isaret} ADAY (⭐ değil); yön kuralı sıkı (sabah ölçümü şart, yarım puandan fazla düşüş eler). "
               + ("Günün kilitli eşikleri kullanılır; ölçüm kaydedilmez (normal taramalar etkilenmez)."
                  if gunduz else "Eşik o günün bülteninden hesaplanır ama kilitlenmez."))
     if a.erken:
-        # Çıktıda 📌 yerine ☀️/🌙 (aday): bu maçlar kadro açıklanmadan değerlendirildi
+        # Çıktıda ⭐ yerine ☀️/🌙 (aday): bu maçlar kadro açıklanmadan değerlendirildi
         class _Ay:
             def __init__(self, akis):
                 self.akis = akis
             def write(self, metin):
-                return self.akis.write(metin.replace("📌", isaret))
+                return self.akis.write(metin.replace("⭐", isaret))
             def __getattr__(self, ad):
                 return getattr(self.akis, ad)
         eski, sys.stdout = sys.stdout, _Ay(sys.stdout)
@@ -483,7 +483,7 @@ def pinnapi_kurallar(a) -> int:
 
 
 def _kombine_yaz(gecenler: list, sonra, olcum, simdi, en_az: int, esik, yalniz: str | None = None) -> None:
-    """Bu kümenin teyitli 📌'larını günün geri kalanındaki 📌 adaylarıyla (⏳) birleştiren kombine."""
+    """Bu kümenin teyitli ⭐'larını günün geri kalanındaki ⭐ adaylarıyla (⏳) birleştiren kombine."""
     es2, kaynak2 = sonra
     adaylar = []
     for fid, (m, e) in es2.items():
@@ -496,7 +496,7 @@ def _kombine_yaz(gecenler: list, sonra, olcum, simdi, en_az: int, esik, yalniz: 
     print(f"\n⏳ Günün geri kalanında beş kuralı şu an geçen aday: {len(adaylar)} maç "
           "(kadroları açıklanmadı, teyitsiz).")
     if not gecenler:
-        print("  Bu kümede teyitli 📌 olmadığı için teyitsiz kombine önerilmiyor.")
+        print("  Bu kümede teyitli ⭐ olmadığı için teyitsiz kombine önerilmiyor.")
         return
     if not adaylar:
         print("  Birleştirilecek teyitsiz aday yok.")
@@ -515,7 +515,7 @@ def _kombine_yaz(gecenler: list, sonra, olcum, simdi, en_az: int, esik, yalniz: 
         print(f"\n  ⏳ Kombine {n}'lü → oran {oran:.2f}, tutma ihtimali %{olas * 100:.0f}, değer %{(dc - 1) * 100:+.1f}, "
               f"en geç {ilk:%H:%M}")
         for e, b in sorted(secim, key=lambda x: x[0]["T"]):
-            isaret = "📌 teyitli" if id(e) in teyitli else "📌 ⏳ teyitsiz"
+            isaret = "⭐ teyitli" if id(e) in teyitli else "⭐ ⏳ teyitsiz"
             print(f"     {e['T']}  {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f}  "
                   f"%{b['olasilik'] * 100:.0f}  {b['bd'] * 100:+.1f}%  MBS {e.get('EMBS', '?')}  {isaret}")
     print("  ⚠️ ⏳ maçların kadrosu henüz yok; akşam ters dönebilirler. Asıl öneri bu kümenin kendi kuponudur.")
@@ -605,7 +605,7 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
               + f" · {'ALTI' if k6_acik else 'BEŞ'} KURALI GEÇEN: {sy['geçti']}")
 
     neden = {"veri yok": "oran eksik", "kural2": "K2 çizgi", "kural3": "K3 yön ❌", "kural4": "K4 pahalı",
-             "kural6": "K6 kadro ⏳", "geçti": "GEÇTİ 📌"}
+             "kural6": "K6 kadro ⏳", "geçti": "GEÇTİ ⭐"}
     if k6_acik:
         print("\n👥 KURAL 6 (kadro): beş kuralı geçen maçların kadro durumu (PitchAPI):")
         if not k6_durum:
@@ -613,7 +613,7 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
         for fid, (gec, simge, metin) in sorted(k6_durum.items(), key=lambda x: eslesme[x[0]][1]["T"]):
             e_ = eslesme[fid][1]
             print(f"  {e_['T']}  {e_['HN']} - {e_['AN']}: {simge} {metin} → "
-                  + ("📌 olabilir" if gec else "📌 OLAMAZ (kadro bekleniyor; maçtan ~15 dk önce tekrar bakılmalı)"))
+                  + ("⭐ olabilir" if gec else "⭐ OLAMAZ (kadro bekleniyor; maçtan ~15 dk önce tekrar bakılmalı)"))
     gol_gruplari = [g for g in gruplar if g != "MS"]
     if detaylar and gol_gruplari:
         print(f"\nTaranan maçlar — gol (ana ≥ 3 → 2.5 Üst, ana ≤ 2 → 2.5 Alt, arası Üst gösterilir):\n"
@@ -691,12 +691,12 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
                 for n in sorted(zorunlular)) if zorunlular else "beş kuralı geçen maç yok, kupon yok."))
         gecen_idler = {id(e) for e, _ in gecenler}
         print(f"\nKuponlar (aday: kural 2 ve 3'ü geçen {len(kupon_adaylari)} maç, toplam oranı eşiği aşan ve "
-              f"değeri en iyi kombinasyon seçilir; 📌 olmalı = beş kuralı geçti, * = kural 4'ün altında):")
+              f"değeri en iyi kombinasyon seçilir; ⭐ olmalı = beş kuralı geçti, * = kural 4'ün altında):")
         for n, en_az_oran in sorted(kuponlar):
             secim = kurallar.kupon_kur(kupon_adaylari, n, en_az_oran, zorunlular.get(n))
             if not secim and a.mbs_kupon and n == 2 and 3 not in zorunlular:
-                # 2.5 Üst oranları düşük olduğundan 2'li 1.95'e çoğu gün ulaşmaz: 📌 maçları 3'lüyle dene
-                print(f"\n  2'li (en az {en_az_oran:.2f}) oran yetmediği için kurulamadı; 📌 maçlarla 3'lü deneniyor.")
+                # 2.5 Üst oranları düşük olduğundan 2'li 1.95'e çoğu gün ulaşmaz: ⭐ maçları 3'lüyle dene
+                print(f"\n  2'li (en az {en_az_oran:.2f}) oran yetmediği için kurulamadı; ⭐ maçlarla 3'lü deneniyor.")
                 n, en_az_oran = 3, en_az_oranlar.get(3, kurallar.EN_AZ_KUPON_ORANI)
                 secim = kurallar.kupon_kur(kupon_adaylari, n, en_az_oran, zorunlular.get(2))
             if not secim:
@@ -712,7 +712,7 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
             for e, b in sorted(secim, key=lambda x: x[0]["T"]):
                 print(f"     {e['T']}  {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f}  "
                       f"%{b['olasilik'] * 100:.0f}  {b['bd'] * 100:+.1f}%  MBS {e.get('EMBS', '?')}"
-                      f"{'  📌 olmalı' if id(e) in gecen_idler else ''}{'  *' if b['bd'] < kurallar.esik_sec(esik, b['bahis']) else ''}")
+                      f"{'  ⭐ olmalı' if id(e) in gecen_idler else ''}{'  *' if b['bd'] < kurallar.esik_sec(esik, b['bahis']) else ''}")
         if sonra is not None:
             _kombine_yaz(gecenler, sonra, olcum, simdi, en_az, esik, grup)
     print("\nYön: ⚪ ilk ölçüm (karşılaştırma yok), ✅ lehine, 🟡 sabit, ❌ ters.")

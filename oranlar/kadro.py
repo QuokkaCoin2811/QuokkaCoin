@@ -1,6 +1,6 @@
 """Kadro durumu (yalnız BİLGİ): PitchAPI'den maçların ilk 11'inin resmen açıklanıp açıklanmadığı.
 
-Kullanıcı isteği (8 Aralık): bir hafta yalnız bilgi olarak gösterilsin; kurallara (📌, eşik, yön)
+Kullanıcı isteği (8 Aralık): bir hafta yalnız bilgi olarak gösterilsin; kurallara (⭐, eşik, yön)
 HİÇ etkisi yoktur. Bu modül kurallar/analiz koduna dokunmaz, ayrı komutla çalışır:
     python -m oranlar --kadro --gun bugun --pencere 22:45-23:00
 Kimlik bilgisi ortamdaki ağ vekili tarafından eklenir; anahtar kodda yoktur.
@@ -78,7 +78,7 @@ def rapor(gun, pencere: str | None) -> int:
 
 # ---------------------------------------------------------------------------
 # 6. KURAL (K6, kullanıcı isteği 8 Aralık): --kadro-kurali ile dilim taramalarında kadro etkili olur.
-#   PitchAPI'nin kapsadığı maçta iki kadro resmen açıklanmadıysa (⏳/🟡) maç 📌 OLAMAZ ("K6 kadro ⏳").
+#   PitchAPI'nin kapsadığı maçta iki kadro resmen açıklanmadıysa (⏳/🟡) maç ⭐ OLAMAZ ("K6 kadro ⏳").
 #   PitchAPI kapsamı dışındaki ligler (—) eskisi gibi değerlendirilir (40 dk düzeni).
 #   Bayrak verilmezse bu kod hiç çalışmaz; sabah ölçümü ve erken bakışlar etkilenmez.
 # ---------------------------------------------------------------------------
