@@ -19,6 +19,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import re
 import sys
 from datetime import datetime, timedelta, timezone
 
@@ -320,6 +321,8 @@ def _iddaa_verisi(api: OddsPapi, maclar: list[dict], tanim: dict, sonuc_adi: dic
 
 
 ALT_LIG_MODU = False  # --alt-lig: yalnız 3. lig ve altı (ayrı bölüm, ayrı dosyalar)
+# Kullanıcı isteği (8 Aralık): alt lig bölümünde istenmeyen ligler (ana taramayı etkilemez)
+ALT_LIG_HARIC = re.compile(r"spain - tercera", re.I)
 
 
 def _veri_adi(ad: str) -> str:
@@ -350,6 +353,7 @@ def _bulten_eslestir(maclar: list[dict]) -> dict:
     # --alt-lig (ALT_LIG_MODU): tersine YALNIZ 3. lig ve altı alınır (genç/kadın yine hariç); ayrı bölüm.
     return {fid: (m, e) for fid, (m, e) in eslesme.items()
             if iddaa.alt_lig(m.get("tournamentName", "")) == ALT_LIG_MODU
+            and not (ALT_LIG_MODU and ALT_LIG_HARIC.search(m.get("tournamentName", "")))
             and not iddaa.genc_ya_da_kadin(e["HN"], e["AN"], m["participant1Name"], m["participant2Name"],
                                           m.get("tournamentName", ""))}
 
