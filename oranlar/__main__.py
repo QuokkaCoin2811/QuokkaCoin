@@ -147,9 +147,15 @@ def calistir(argv: list[str] | None = None) -> int:
                          "Genç/kadın maçları yine taranmaz")
     ap.add_argument("--yogun", action="store_true",
                     help="iddaa bülteninden günün en yoğun maç saatini ve tarama saatini bul (1 API isteği)")
+    ap.add_argument("--kadro", action="store_true",
+                    help="--gun/--pencere aralığındaki maçların kadro durumu (PitchAPI; yalnız bilgi, kurallara etkisi yok, "
+                         "pinnapi kredisi harcamaz)")
     a = ap.parse_args(argv)
     if a.yogun:
         return yogun_raporu(a)
+    if a.kadro:
+        from . import kadro
+        return kadro.rapor(_gun(a.gun or "bugun"), a.pencere)
 
     if a.kaynak is None:
         a.kaynak = "pinnapi" if pinnapi.anahtar_bul() and not a.keskin else "oddspapi"
