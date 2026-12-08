@@ -150,6 +150,10 @@ def calistir(argv: list[str] | None = None) -> int:
     ap.add_argument("--kadro", action="store_true",
                     help="--gun/--pencere aralığındaki maçların kadro durumu (PitchAPI; yalnız bilgi, kurallara etkisi yok, "
                          "pinnapi kredisi harcamaz)")
+    ap.add_argument("--kadro-kurali", action="store_true",
+                    help="--kurallar dilim taraması: 6. kural (K6). PitchAPI'nin kapsadığı maçta iki kadro resmen "
+                         "açıklanmadıysa maç 📌 olamaz; kapsam dışı ligler eskisi gibi. Sabah ölçümünde ve erken "
+                         "bakışta kullanılmaz")
     a = ap.parse_args(argv)
     if a.yogun:
         return yogun_raporu(a)
@@ -544,7 +548,10 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
     if bahisler == (None,):
         esik = esik[None]
     gruplar = bahisler
-    sayac = {g: {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "geçti": 0} for g in gruplar}
+    sayac = {g: {"veri yok": 0, "kural2": 0, "kural3": 0, "kural4": 0, "kural6": 0, "geçti": 0} for g in gruplar}
+    # K6 (kadro): yalnız --kadro-kurali ile ve erken bakış dışında; beş kuralı geçen maç için PitchAPI'ye bakılır
+    k6_acik = bool(getattr(a, "kadro_kurali", False)) and not getattr(a, "erken", False)
+    k6_durum = {}
     tum_gecenler = {g: [] for g in gruplar}
     tum_adaylar = {g: [] for g in gruplar}
     detaylar = []
@@ -553,6 +560,12 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
         durumlar = {}
         for g in gruplar:
             durum, ayrinti = kurallar.mac_degerlendir(e, siteler, olcum.ilk(fid), simdi, en_az, esik, g)
+            if durum == "geçti" and k6_acik:
+                if fid not in k6_durum:
+                    from . import kadro
+                    k6_durum[fid] = kadro.k6(e["HN"], e["AN"], _zaman(m["startTime"]).astimezone(TR))
+                if not k6_durum[fid][0]:
+                    durum = "kural6"
             sayac[g][durum] += 1
             durumlar[g] = durum
             if durum == "geçti":
@@ -584,10 +597,19 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
         sy = sayac[g]
         k2 = "favori < %60" if g == "MS" else "ana çizgi"
         print(f"  {(g or 'Gol'):<8} K2 ({k2}): {sy['kural2']:>3} · K3 yön: {sy['kural3']:>2} · K4 değer: {sy['kural4']:>2}"
-              f" · eksik: {sy['veri yok']:>2} · BEŞ KURALI GEÇEN: {sy['geçti']}")
+              f" · eksik: {sy['veri yok']:>2}" + (f" · K6 kadro: {sy['kural6']:>2}" if k6_acik else "")
+              + f" · {'ALTI' if k6_acik else 'BEŞ'} KURALI GEÇEN: {sy['geçti']}")
 
     neden = {"veri yok": "oran eksik", "kural2": "K2 çizgi", "kural3": "K3 yön ❌", "kural4": "K4 pahalı",
-             "geçti": "GEÇTİ 📌"}
+             "kural6": "K6 kadro ⏳", "geçti": "GEÇTİ 📌"}
+    if k6_acik:
+        print("\n👥 KURAL 6 (kadro): beş kuralı geçen maçların kadro durumu (PitchAPI):")
+        if not k6_durum:
+            print("  Beş kuralı geçen maç yok; kadroya bakılmadı.")
+        for fid, (gec, simge, metin) in sorted(k6_durum.items(), key=lambda x: eslesme[x[0]][1]["T"]):
+            e_ = eslesme[fid][1]
+            print(f"  {e_['T']}  {e_['HN']} - {e_['AN']}: {simge} {metin} → "
+                  + ("📌 olabilir" if gec else "📌 OLAMAZ (kadro bekleniyor; maçtan ~15 dk önce tekrar bakılmalı)"))
     gol_gruplari = [g for g in gruplar if g != "MS"]
     if detaylar and gol_gruplari:
         print(f"\nTaranan maçlar — gol (ana ≥ 3 → 2.5 Üst, ana ≤ 2 → 2.5 Alt, arası Üst gösterilir):\n"

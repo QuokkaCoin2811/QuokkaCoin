@@ -102,6 +102,8 @@ Varsayılan olarak iddaa **2.5 Üst**, **2.5 Alt** ve **Maç Sonucu** (favori: M
 
 **Kadro durumu** (`--kadro --gun bugun --pencere 22:45-23:00`): PitchAPI'den aralıktaki maçların ilk 11'inin resmen açıklanıp açıklanmadığını gösterir (✅ iki kadro açık · 🟡 biri açık · ⏳ açıklanmadı · — veri yok / kapsam dışı). **Yalnız bilgidir**: kurallara, 📌'lara, eşiklere ve yön ölçümüne hiçbir etkisi yoktur; ayrı komutla çalışır ve pinnapi kredisi harcamaz. PitchAPI yaklaşık 77 ligi kapsar (Şampiyonlar Ligi, Premier League, Championship, League One/Two, LaLiga, Serie B...); kapsam dışı liglerde kadro bilgisi yoktur.
 
+**6. kural — kadro** (`--kadro-kurali`, kullanıcı isteği 8 Aralık): dilim taramalarında beş kuralı geçen maçın kadrosuna PitchAPI'den bakılır. Maç PitchAPI'nin kapsadığı bir ligdeyse ve iki takımın ilk 11'i resmen açıklanmadıysa (⏳/🟡) maç **📌 olamaz** (`K6 kadro ⏳`); maçtan ~15 dk önce aynı tarama tekrarlanır. Kadrosu açık maçlar (✅) ve PitchAPI kapsamı dışındaki ligler (—) eskisi gibi değerlendirilir. Sabah ölçümünde ve ☀️/🌙 erken bakışlarda kullanılmaz; bayrak verilmezse tarama eskisiyle birebir aynıdır.
+
 1. **Ana çizgi:** keskin sitelerde Üst ve Alt oranının birbirine en yakın olduğu gol çizgisi (piyasanın beklediği gol sayısı).
 2. **Uzaklık:** iddaa çizgisi ana çizgiden en az 0,5 uzak olmalı. Ana çizgi büyükse Üst, küçükse Alt seçilir (ana çizgi 3 → 2.5 Üst; ana çizgi 2 → 2.5 Alt; ana çizgi 2.5–2.75 → 2.5 oynanmaz).
 3. **Yön:** bahsin adil olasılığı günün ilk ölçümünden bu yana en az 1 puan düşmüşse elenir (oklar ters).

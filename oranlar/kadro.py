@@ -74,3 +74,51 @@ def rapor(gun, pencere: str | None) -> int:
     print("  ✅ iki kadro açık · 🟡 biri açık · ⏳ açıklanmadı · — veri yok / kapsam dışı. "
           "Listede olmayan maçlar kapsam dışıdır.")
     return 0
+
+
+# ---------------------------------------------------------------------------
+# 6. KURAL (K6, kullanıcı isteği 8 Aralık): --kadro-kurali ile dilim taramalarında kadro etkili olur.
+#   PitchAPI'nin kapsadığı maçta iki kadro resmen açıklanmadıysa (⏳/🟡) maç 📌 OLAMAZ ("K6 kadro ⏳").
+#   PitchAPI kapsamı dışındaki ligler (—) eskisi gibi değerlendirilir (40 dk düzeni).
+#   Bayrak verilmezse bu kod hiç çalışmaz; sabah ölçümü ve erken bakışlar etkilenmez.
+# ---------------------------------------------------------------------------
+_ONBELLEK: dict = {}
+
+
+def _benzer(a: str, b: str) -> float:
+    """iddaa.benzerlik + kısaltma desteği (QPR = Queens Park Rangers, PSG = Paris Saint-Germain)."""
+    from . import iddaa
+    r = iddaa.benzerlik(a, b)
+    kisa, uzun = sorted((a, b), key=len)
+    harfler = "".join(k[0] for k in uzun.replace("-", " ").split() if k[:1].isalpha()).lower()
+    if 2 <= len(kisa.strip()) <= 4 and kisa.strip().lower() == harfler:
+        r = max(r, 0.9)
+    return r
+
+
+def mac_bul(ev: str, dep: str, saat: datetime, gun) -> dict | None:
+    """iddaa maçını (ev, dep, TR saati) PitchAPI maçıyla eşleştirir: saat ±10 dk ve takım adı benzerliği."""
+    from . import iddaa
+    if gun not in _ONBELLEK:
+        _ONBELLEK[gun] = maclar(gun)
+    en_iyi, puan = None, 0.0
+    for m in _ONBELLEK[gun]:
+        if abs((m["_saat"] - saat).total_seconds()) > 600:
+            continue
+        p = _benzer(ev, m["home_team"]["name"]) + _benzer(dep, m["away_team"]["name"])
+        if p > puan:
+            en_iyi, puan = m, p
+    return en_iyi if puan >= 1.4 else None
+
+
+def k6(ev: str, dep: str, saat: datetime) -> tuple[bool, str, str]:
+    """(geçer_mi, simge, açıklama). Kapsam dışı ya da veri alınamazsa geçer (eski düzen)."""
+    m = mac_bul(ev, dep, saat, saat.date())
+    if m is None:
+        return True, "—", "kadro verisi yok (kapsam dışı)"
+    simge, metin = durum(m["id"])
+    if simge == "✅":
+        return True, simge, metin
+    if simge == "—":
+        return True, simge, metin
+    return False, simge, metin
