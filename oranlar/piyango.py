@@ -23,8 +23,60 @@ from .api import VERI, ApiHatasi
 TR = timezone(timedelta(hours=3))
 # Kupona girebilecek bahisler (İY ve 1.5/3.5 çizgileri Pinnacle'da türetildiği için dışarıda)
 BAHISLER = ("MS 1", "MS X", "MS 2", "ÇŞ 1-X", "ÇŞ 1-2", "ÇŞ X-2", "2.5 Alt", "2.5 Üst")
+# Kullanıcı isteği (11 Aralık): "galip gelecek takım ilk yarıda da gol atar, ikinci yarıda da gol atar".
+# Nesine pazarları: 295 = ev sahibi her iki yarıda gol atar, 296 = deplasman her iki yarıda gol atar (N=1 Evet).
+# Pinnacle bu pazarı vermez; olasılık Pinnacle MS + 2.5 A/Ü'den Poisson ile türetilir (takım gol beklentisi,
+# ilk yarı payı %45). Bültenle karşılaştırmada ortalama sapma ~1 puan.
+IKI_YARI = {"1": 295, "2": 296}
+ILK_YARI_PAYI = 0.45
+FAVORI_EN_AZ = 0.60
 ADIM = 0.02          # log-oran ayrıklaştırma adımı
 MAC_BASINA = 3       # her maçtan DP'ye giren en verimli bahis sayısı
+
+
+def _pois(l: float, k: int) -> float:
+    return math.exp(-l) * l ** k / math.factorial(k)
+
+
+def takim_beklentileri(p_ev: float, toplam: float) -> tuple[float, float]:
+    """Toplam gol beklentisini, ev sahibinin kazanma olasılığı tutacak şekilde iki takıma böler."""
+    def p1(pay):
+        le, ld = toplam * pay, toplam * (1 - pay)
+        return sum(_pois(le, i) * _pois(ld, j) for i in range(12) for j in range(i))
+    a, b = 0.02, 0.98
+    for _ in range(50):
+        m = (a + b) / 2
+        a, b = (m, b) if p1(m) < p_ev else (a, m)
+    pay = (a + b) / 2
+    return toplam * pay, toplam * (1 - pay)
+
+
+def iki_yari_adaylari(eslesme: dict) -> list[list[dict]]:
+    """Her maçta favori takımın 'her iki yarıda gol atar' bahsi (tek aday)."""
+    sonuc = []
+    for fid, (m, e) in eslesme.items():
+        p = deger.site_olasiliklari(m["_kayit"])
+        if not {"MS 1", "MS 2", "2.5 Üst"} <= set(p):
+            continue
+        taraf = "1" if p["MS 1"] >= p["MS 2"] else "2"
+        if p["MS " + taraf] < FAVORI_EN_AZ:
+            continue  # "galip gelecek takım": belirgin favori (MS kuralıyla aynı, Pinnacle ≥ %60)
+        oran = None
+        mbs = int(e.get("EMBS") or 1)
+        for mk in e.get("MA", []):
+            if mk["MTID"] == IKI_YARI[taraf]:
+                oran = {o["N"]: o["O"] for o in mk["OCA"]}.get(1)
+                mbs = max(mbs, int(mk.get("MBS") or 1))
+        if not oran or oran <= 1.0:
+            continue
+        le, ld = takim_beklentileri(p["MS 1"], deger._lambda(2.5, p["2.5 Üst"]))
+        l = le if taraf == "1" else ld
+        olas = (1 - math.exp(-ILK_YARI_PAYI * l)) * (1 - math.exp(-(1 - ILK_YARI_PAYI) * l))
+        takim = e["HN"] if taraf == "1" else e["AN"]
+        b = {"bahis": f"{takim[:14]} iki yarıda gol", "iddaa": oran, "olasilik": olas, "bd": oran * olas - 1,
+             "mac": e, "mbs": mbs, "favori_ms": p["MS " + taraf]}
+        sonuc.append([b])
+    return sonuc
 
 
 def adaylar(eslesme: dict) -> list[list[dict]]:
@@ -96,6 +148,9 @@ def calistir(argv=None) -> int:
     ap.add_argument("--kazanc", type=float, default=25_000_000, help="hedef kazanç TL (varsayılan 25.000.000)")
     ap.add_argument("--en-fazla", type=int, default=20, help="kupondaki en fazla maç (varsayılan 20)")
     ap.add_argument("--en-az-dk", type=int, default=40, help="şu andan en az kaç dk sonra başlayan maçlar")
+    ap.add_argument("--tur", choices=("iki-yari", "serbest"), default="iki-yari",
+                    help="iki-yari (varsayılan, kullanıcı isteği): favori takım her iki yarıda gol atar; "
+                         "serbest: MS/ÇŞ/2.5 A-Ü içinden en olası kombinasyon")
     a = ap.parse_args(argv)
 
     ana.ALT_LIG_MODU = False
@@ -112,7 +167,7 @@ def calistir(argv=None) -> int:
     maclar = [m for m in tum if en_erken <= ana._zaman(m["startTime"]) < bit]
     eslesme = ana._bulten_eslestir(maclar)
     hedef = a.kazanc / a.tutar
-    adayli = adaylar(eslesme)
+    adayli = iki_yari_adaylari(eslesme) if a.tur == "iki-yari" else adaylar(eslesme)
     gun_adi = f"{bas:%d.%m} – {(bit - timedelta(days=1)):%d.%m}"
     print(f"🎟️ PİYANGO KUPONU ({gun_adi}): {len(eslesme)} iddaa maçı eşleşti, {len(adayli)} maçta aday bahis var. "
           f"Hedef: {a.tutar:,.0f} TL → {a.kazanc:,.0f} TL (toplam oran ≥ {hedef:,.0f}), en fazla {a.en_fazla} maç.")
@@ -123,11 +178,11 @@ def calistir(argv=None) -> int:
     secim.sort(key=lambda b: (b["mac"]["D"][6:] + b["mac"]["D"][3:5] + b["mac"]["D"][:2], b["mac"]["T"]))
     oran = math.prod(b["iddaa"] for b in secim)
     p = math.prod(b["olasilik"] for b in secim)
-    mbs = max(int(b["mac"].get("EMBS") or 1) for b in secim)
-    print(f"\n{'Tarih':<6} {'Saat':<5} {'Maç':<36} {'Bahis':<8} {'Oran':>5} {'İhtimal':>7} {'Değer':>7}")
+    mbs = max(int(b.get("mbs") or b["mac"].get("EMBS") or 1) for b in secim)
+    print(f"\n{'Tarih':<6} {'Saat':<5} {'Maç':<30} {'Bahis':<26} {'Oran':>5} {'İhtimal':>7} {'Değer':>7}")
     for b in secim:
         e = b["mac"]
-        print(f"{e['D'][:5]:<6} {e['T']:<5} {(e['HN'] + ' - ' + e['AN'])[:36]:<36} {b['bahis']:<8} "
+        print(f"{e['D'][:5]:<6} {e['T']:<5} {(e['HN'] + ' - ' + e['AN'])[:30]:<30} {b['bahis']:<26} "
               f"{b['iddaa']:>5.2f} {b['olasilik'] * 100:>6.0f}% {b['bd'] * 100:>+6.1f}%")
     print(f"\n{len(secim)} maç · toplam oran {oran:,.0f} · {a.tutar:,.0f} TL → {a.tutar * oran:,.0f} TL "
           f"(vergi/ikramiye sınırı düşülmeden) · tutma ihtimali yaklaşık 1/{1 / p:,.0f} · "
@@ -135,7 +190,7 @@ def calistir(argv=None) -> int:
           + ("" if len(secim) >= mbs else " ⚠️ MBS karşılanmıyor"))
     print(f"En geç: ilk maçtan 5 dk önce ({secim[0]['mac']['D'][:5]} {secim[0]['mac']['T']}).")
     kayit = {"olusturma": datetime.now(TR).isoformat(timespec="minutes"), "gunler": gun_adi, "tutar": a.tutar,
-             "oran": round(oran, 2), "ihtimal": p,
+             "tur": a.tur, "oran": round(oran, 2), "ihtimal": p,
              "maclar": [{"tarih": b["mac"]["D"], "saat": b["mac"]["T"], "mac": f"{b['mac']['HN']} - {b['mac']['AN']}",
                          "bahis": b["bahis"], "oran": b["iddaa"], "ihtimal": round(b["olasilik"], 3)} for b in secim]}
     (VERI / f"piyango_{bas:%Y-%m-%d}.json").write_text(json.dumps(kayit, ensure_ascii=False, indent=1), encoding="utf-8")
