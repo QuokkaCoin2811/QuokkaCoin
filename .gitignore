@@ -4,3 +4,4 @@ __pycache__/
 .env
 data/
 dashboard/**/doc_*.json
+dashboard/**/fear_radar.json
