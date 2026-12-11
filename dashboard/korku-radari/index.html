@@ -31,6 +31,11 @@
 .kr-table th, .kr-table td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
 .kr-table th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
 .kr-table td.num, .kr-table th.num { text-align: right; }
+.kr-form { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); margin: var(--cds-gap-sm) 0; }
+.kr-form label { display: flex; flex-direction: column; gap: var(--cds-gap-xs); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.kr-input { font: inherit; font-size: var(--cds-font-size-body); color: var(--color-fg); background-color: var(--color-bg); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); width: 9em; }
+.kr-good { color: var(--color-ok); } .kr-bad { color: var(--color-bad); }
+.kr-note summary { cursor: pointer; }
 .kr-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; }
 </style>
 
@@ -86,6 +91,49 @@
     </div>
   </section>
 
+  <section class="kr-card" id="hesaplayici" data-embeddable data-source="radar">
+    <h2 class="kr-h2">Kademeli alım hesaplayıcısı</h2>
+    <p class="kr-sub">Geçmişte her hafta aynı gün alım yapsaydınız bugün ne durumda olurdunuz? Üç yolu karşılaştırır. Fiyat verisi son 365 günle sınırlı.</p>
+    <div class="kr-form">
+      <label>Haftalık tutar ($)
+        <input class="kr-input" type="number" min="1" step="1" value="100" data-dca="amount" inputmode="numeric">
+      </label>
+      <label>Başlangıç
+        <select class="dash-select" data-dca="months" aria-label="Başlangıç">
+          <option value="3">3 ay önce</option>
+          <option value="6">6 ay önce</option>
+          <option value="9">9 ay önce</option>
+          <option value="12" selected>1 yıl önce</option>
+        </select>
+      </label>
+    </div>
+    <p class="kr-lede" data-draw="dca-lede"></p>
+    <div class="kr-tablewrap">
+      <table class="kr-table">
+        <thead><tr>
+          <th>Yol</th>
+          <th class="num">Yatırılan</th>
+          <th class="num">Alınan BTC</th>
+          <th class="num">Ortalama maliyet</th>
+          <th class="num">Bugünkü değer</th>
+          <th class="num">Kâr / zarar</th>
+        </tr></thead>
+        <tbody data-draw="dca-table"></tbody>
+      </table>
+    </div>
+    <div class="kr-legend">
+      <span><i class="kr-sw" style="background: var(--color-fg-muted)"></i>Her hafta sabit</span>
+      <span><i class="kr-sw" style="background: var(--color-ok)"></i>Sadece korkuda (≤ 25)</span>
+      <span><i class="kr-sw" style="background: var(--color-warn)"></i>Kurala göre çarpanlı</span>
+    </div>
+    <div class="kr-chart" data-draw="dca-chart"></div>
+    <details class="kr-note">
+      <summary>Hesap nasıl yapılıyor?</summary>
+      <p>Başlangıç gününden itibaren her 7 günde bir, o günün kapanış fiyatıyla alım yapılır. “Her hafta sabit”: her hafta aynı tutar. “Sadece korkuda”: yalnızca endeks ≤ 25 olan haftalarda aynı tutar. “Kurala göre çarpanlı”: o günün sinyaline göre tutarın katı alınır (bkz. çarpanlar aşağıda). Bugünkü değer, alınan BTC × son fiyat. Komisyon ve vergi yok sayılır. Grafik, her yolun o güne kadarki kâr/zarar yüzdesini gösterir.</p>
+      <p data-draw="dca-mult"></p>
+    </details>
+  </section>
+
   <section class="kr-card" id="fiyat-korku" data-embeddable data-source="radar">
     <h2 class="kr-h2">Son 1 yıl: fiyat ve günlük korku seviyesi</h2>
     <div class="kr-legend">
@@ -135,6 +183,7 @@ window.KR = {
 window.KR.SIGNALS = ['GÜÇLÜ AL', 'KADEMELİ AL', 'BEKLE', 'ALIMI YAVAŞLAT', 'DUR / KÂR AL'];
 window.KR.CLASS_TR = { 'Extreme Fear': 'Aşırı Korku', 'Fear': 'Korku', 'Neutral': 'Nötr', 'Greed': 'Açgözlülük', 'Extreme Greed': 'Aşırı Açgözlülük' };
 const loc = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ' $'] });
+window.KR.loc = loc;
 window.KR.usd = (v) => loc.format(',.0f')(v) + ' $';
 window.KR.pct = (v) => '%' + loc.format('.1f')(Math.abs(v));
 window.KR.num = (v) => loc.format(',.0f')(v);
@@ -296,7 +345,7 @@ dash.calc('episodes', {
     const svg = d3.select(el).append('svg').attr('width', W).attr('height', H)
       .attr('role', 'img').attr('aria-label', 'Son bir yılda BTC fiyatı, 200 günlük ortalaması ve her günün korku-açgözlülük bölgesi');
     svg.append('g').attr('transform', `translate(${m.l},0)`)
-      .call(d3.axisLeft(y).ticks(5).tickFormat((v) => loc.format(',.0f')(v / 1000) + 'B $').tickSize(-(W - m.l - m.r)))
+      .call(d3.axisLeft(y).ticks(5).tickFormat((v) => K.loc.format(',.0f')(v / 1000) + 'B $').tickSize(-(W - m.l - m.r)))
       .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)'))
       .call((g) => g.select('.domain').remove());
     svg.append('g').attr('transform', `translate(0,${H - m.b})`)
@@ -353,6 +402,130 @@ dash.calc('episodes', {
       guide.style('display', null).attr('x1', x(r.d)).attr('x2', x(r.d));
       show([K.date(r.date), `Endeks: ${r.fng} (${K.CLASS_TR[r.fng_class] || r.fng_class})`, r.price != null ? 'Fiyat: ' + K.usd(r.price) : ''].filter(Boolean), x(r.d), py);
     }).on('pointerleave', () => { guide.style('display', 'none'); show(null); });
+  });
+})();
+</script>
+
+<script>
+// Kademeli alım hesaplayıcısı. Okurun girdisiyle çalışan bir simülasyon.
+(() => {
+  const K = window.KR;
+  const MULT = [2, 1, 0.5, 0.25, 0]; // GÜÇLÜ AL, KADEMELİ AL, BEKLE, ALIMI YAVAŞLAT, DUR
+  const PATHS = [
+    { key: 'flat', name: 'Her hafta sabit', color: 'var(--color-fg-muted)', amt: () => 1 },
+    { key: 'fear', name: 'Sadece korkuda (≤ 25)', color: 'var(--color-ok)', amt: (r) => (r.fng <= K.FEAR ? 1 : 0) },
+    { key: 'rule', name: 'Kurala göre çarpanlı', color: 'var(--color-warn)', amt: (r) => MULT[zoneOf(r)] },
+  ];
+  function zoneOf(r) {
+    const dd = (1 - r.price / K.ATH) * 100;
+    const f = r.fng;
+    return f <= K.EXTREME && dd >= K.DEEP_DD ? 0 : f <= K.FEAR ? 1 : f < K.GREED ? 2 : f < K.EX_GREED ? 3 : 4;
+  }
+  const inputs = () => {
+    const a = document.querySelector('#hesaplayici [data-dca="amount"]');
+    const m = document.querySelector('#hesaplayici [data-dca="months"]');
+    return { amount: Math.max(0, Number(a && a.value) || 0), months: Number(m && m.value) || 12 };
+  };
+  document.querySelectorAll('#hesaplayici [data-dca]').forEach((el) => {
+    el.addEventListener('input', () => ['dca-lede', 'dca-table', 'dca-chart'].forEach((n) => dash.draw(n)));
+  });
+
+  function simulate() {
+    const s = dash.data('radar');
+    if (s.status !== 'ok') return null;
+    const rows = s.data.filter((r) => r.price != null && r.fng != null);
+    if (!rows.length) return null;
+    const { amount, months } = inputs();
+    const last = rows[rows.length - 1];
+    const start = new Date(last.date + 'T00:00:00Z');
+    start.setUTCMonth(start.getUTCMonth() - months);
+    const startIso = start.toISOString().slice(0, 10);
+    const days = rows.filter((r) => r.date >= startIso);
+    const buys = days.filter((_, i) => i % 7 === 0);
+    const res = PATHS.map((p) => ({ ...p, invested: 0, btc: 0, series: [] }));
+    for (const r of days) {
+      const isBuy = buys.includes(r);
+      for (const p of res) {
+        if (isBuy) { const usd = amount * p.amt(r); p.invested += usd; p.btc += usd / r.price; }
+        p.series.push({ d: new Date(r.date + 'T00:00:00Z'), date: r.date, pl: p.invested ? (p.btc * r.price / p.invested - 1) * 100 : null });
+      }
+    }
+    for (const p of res) {
+      p.value = p.btc * last.price;
+      p.avg = p.btc ? p.invested / p.btc : null;
+      p.pl = p.invested ? (p.value / p.invested - 1) * 100 : null;
+    }
+    return { res, last, startIso, weeks: buys.length, amount };
+  }
+
+  const btc = (v) => K.loc.format(',.5f')(v);
+  const plText = (v) => (v == null ? '—' : (v >= 0 ? '+' : '−') + K.pct(v));
+
+  dash.draw('dca-lede', (el) => {
+    const sim = simulate();
+    if (!sim) { el.textContent = '—'; return; }
+    const best = sim.res.filter((p) => p.invested > 0).sort((a, b) => b.pl - a.pl)[0];
+    el.textContent = best
+      ? `${K.date(sim.startIso)} tarihinden bu yana ${sim.weeks} haftalık alımda en iyi sonucu “${best.name}” verdi: ${plText(best.pl)}, ortalama maliyet ${K.usd(best.avg)}. Bugünkü fiyat ${K.usd(sim.last.price)}.`
+      : 'Bu dönemde hiçbir yol alım yapmadı.';
+  });
+
+  dash.draw('dca-table', (tb) => {
+    const sim = simulate();
+    tb.replaceChildren();
+    if (!sim) return;
+    d3.select(tb).selectAll('tr').data(sim.res).join('tr').each(function (p) {
+      const tr = d3.select(this);
+      tr.append('td').text(p.name);
+      tr.append('td').attr('class', 'num').text(K.usd(p.invested));
+      tr.append('td').attr('class', 'num').text(btc(p.btc));
+      tr.append('td').attr('class', 'num').text(p.avg ? K.usd(p.avg) : '—');
+      tr.append('td').attr('class', 'num').text(K.usd(p.value));
+      tr.append('td').attr('class', 'num ' + (p.pl == null ? '' : p.pl >= 0 ? 'kr-good' : 'kr-bad')).text(plText(p.pl));
+    });
+  });
+
+  dash.draw('dca-mult', (el) => {
+    el.textContent = 'Çarpanlar: ' + K.SIGNALS.map((s, i) => `${s} ${K.loc.format('~g')(MULT[i])}×`).join(' · ') + '.';
+  });
+
+  dash.draw('dca-chart', (el) => {
+    const sim = simulate();
+    el.replaceChildren();
+    if (!sim) { el.textContent = '—'; return; }
+    const all = sim.res.flatMap((p) => p.series.filter((s) => s.pl != null));
+    if (!all.length) { el.textContent = 'Bu dönemde alım yok.'; return; }
+    const W = el.clientWidth || 600, H = 240, m = { t: 10, r: 10, b: 24, l: 48 };
+    const x = d3.scaleUtc(d3.extent(all, (s) => s.d), [m.l, W - m.r]);
+    const ext = d3.extent(all, (s) => s.pl);
+    const y = d3.scaleLinear([Math.min(0, ext[0]), Math.max(0, ext[1])], [H - m.b, m.t]).nice();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Üç alım yolunun zaman içindeki kâr/zarar yüzdesi');
+    svg.append('g').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickFormat((v) => '%' + K.loc.format('~f')(v)).tickSize(-(W - m.l - m.r)))
+      .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)')).call((g) => g.select('.domain').remove());
+    svg.append('line').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(0)).attr('y2', y(0)).style('stroke', 'var(--cds-chart-reference)');
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l) / 90))).tickFormat((d) => K.date(d.toISOString().slice(0, 10)).replace(/^\d+ /, '')));
+    for (const p of sim.res) {
+      svg.append('path').datum(p.series.filter((s) => s.pl != null)).attr('d', d3.line((s) => x(s.d), (s) => y(s.pl)))
+        .style('fill', 'none').style('stroke', p.color).style('stroke-width', 2);
+    }
+    const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+    const tip = document.createElement('div'); tip.className = 'kr-tip'; tip.hidden = true; el.appendChild(tip);
+    const base = sim.res[0].series;
+    const bis = d3.bisector((s) => s.d).center;
+    svg.on('pointermove', (ev) => {
+      const [px, py] = d3.pointer(ev);
+      const i = bis(base, x.invert(px));
+      if (!base[i]) return;
+      guide.style('display', null).attr('x1', x(base[i].d)).attr('x2', x(base[i].d));
+      tip.replaceChildren(...[K.date(base[i].date), ...sim.res.map((p) => `${p.name}: ${plText(p.series[i].pl)}`)]
+        .map((t) => { const d = document.createElement('div'); d.textContent = t; return d; }));
+      tip.hidden = false;
+      tip.style.left = Math.max(0, Math.min(x(base[i].d) + 12, el.clientWidth - tip.offsetWidth)) + 'px';
+      tip.style.top = Math.max(0, py - 10) + 'px';
+    }).on('pointerleave', () => { guide.style('display', 'none'); tip.hidden = true; });
   });
 })();
 </script>
