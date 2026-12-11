@@ -1,0 +1,358 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+.kr { display: flex; flex-direction: column; gap: var(--cds-gap-xl); }
+.kr-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); margin: 0; }
+.kr-lede { margin: var(--cds-gap-sm) 0 0; color: var(--color-fg-muted); max-width: 70ch; }
+.kr-lede b { color: var(--color-fg); }
+.kr-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: var(--cds-gap-md); }
+.kr-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); min-width: 0; }
+.kr-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: 0 0 var(--cds-gap-xs); }
+.kr-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; white-space: nowrap; }
+.kr-sub { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 0; }
+.kr-signal { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--cds-gap-lg); }
+@media (max-width: 640px) { .kr-signal { grid-template-columns: 1fr; } }
+.kr-word { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: calc(var(--cds-font-size-title) * 1.4); line-height: 1.1; }
+.kr-word.z0 { color: var(--color-ok); } .kr-word.z1 { color: var(--color-ok); } .kr-word.z2 { color: var(--color-fg); }
+.kr-word.z3 { color: var(--color-warn); } .kr-word.z4 { color: var(--color-bad); }
+.kr-gauge { margin-top: var(--cds-gap-md); }
+.kr-rules { margin: 0; padding-left: 1.2em; display: flex; flex-direction: column; gap: var(--cds-gap-xs); }
+.kr-rules li.on { font-weight: var(--cds-font-weight-medium); }
+.kr-h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); margin: 0 0 var(--cds-gap-xs); }
+.kr-chart { position: relative; min-height: 280px; }
+.kr-chart svg { display: block; width: 100%; }
+.kr-chart .tick text, .kr-gauge text { fill: var(--cds-text-secondary); font-size: var(--cds-font-size-caption); }
+.kr-chart .domain, .kr-chart .tick line { stroke: var(--cds-chart-axis); }
+.kr-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: var(--cds-pad-xs) var(--cds-pad-sm); font-size: var(--cds-font-size-caption); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.kr-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-xs) 0 var(--cds-gap-sm); }
+.kr-sw { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.kr-tablewrap { overflow-x: auto; }
+.kr-table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; font-size: var(--cds-font-size-body); }
+.kr-table th, .kr-table td { text-align: left; padding: var(--cds-pad-xs) var(--cds-pad-sm); border-bottom: 1px solid var(--color-border-line); }
+.kr-table th { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-weight: var(--cds-font-weight-medium); }
+.kr-table td.num, .kr-table th.num { text-align: right; }
+.kr-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin: var(--cds-gap-sm) 0 0; }
+</style>
+
+<div class="kr" data-read lang="tr">
+  <header id="baslik">
+    <h1 class="kr-title">BTC Korku Radarı</h1>
+    <p class="kr-lede">Korku ve Açgözlülük Endeksi bugün <b data-draw="l-fng" class="dash-skeleton" data-source="today" data-field="fng" data-row="0">—</b> (<span data-draw="l-class" class="dash-skeleton">—</span>). Kurala göre durum: <b data-draw="l-signal" class="dash-skeleton" data-source="today" data-field="signal" data-row="0">—</b>. BTC zirvenin <b data-draw="l-dd" class="dash-skeleton" data-source="today" data-field="dd_pct" data-row="0">—</b> altında ve <b data-draw="l-streak" class="dash-skeleton" data-source="today" data-field="streak" data-row="0">—</b> gündür üst üste korku bölgesinde.</p>
+  </header>
+
+  <section class="kr-grid" id="ozet">
+    <div class="kr-card" id="kart-endeks" data-embeddable>
+      <p class="kr-label">Korku &amp; Açgözlülük (0–100)</p>
+      <div class="kr-big dash-skeleton" data-draw="k-fng" data-source="today" data-field="fng" data-row="0">—</div>
+      <p class="kr-sub" data-draw="k-class">—</p>
+    </div>
+    <div class="kr-card" id="kart-fiyat" data-embeddable>
+      <p class="kr-label">BTC/USD, son günlük değer</p>
+      <div class="kr-big dash-skeleton" data-draw="k-price" data-source="today" data-field="price" data-row="0">—</div>
+      <p class="kr-sub" data-draw="k-date">—</p>
+    </div>
+    <div class="kr-card" id="kart-dusus" data-embeddable>
+      <p class="kr-label">Zirveden düşüş</p>
+      <div class="kr-big dash-skeleton" data-draw="k-dd" data-source="today" data-field="dd_pct" data-row="0">—</div>
+      <p class="kr-sub" data-draw="k-ath">—</p>
+    </div>
+    <div class="kr-card" id="kart-ort" data-embeddable>
+      <p class="kr-label">200 günlük ortalamaya göre</p>
+      <div class="kr-big dash-skeleton" data-draw="k-ma" data-source="today" data-field="vs_ma_pct" data-row="0">—</div>
+      <p class="kr-sub">Ortalama: <span data-draw="k-ma200" data-source="today" data-field="ma200" data-row="0">—</span></p>
+    </div>
+    <div class="kr-card" id="kart-seri" data-embeddable>
+      <p class="kr-label">Üst üste korku günü (endeks ≤ 25)</p>
+      <div class="kr-big dash-skeleton" data-draw="k-streak" data-source="today" data-field="streak" data-row="0">—</div>
+      <p class="kr-sub">Son 30 günün ortalaması: <span data-draw="k-avg30" data-source="today" data-field="avg30" data-row="0">—</span></p>
+    </div>
+  </section>
+
+  <section class="kr-card kr-signal" id="sinyal" data-embeddable>
+    <div>
+      <p class="kr-label">Buffett kuralı: “Herkes korkarken açgözlü ol, herkes açgözlüyken kork.”</p>
+      <div class="kr-word dash-skeleton" data-draw="signal" data-source="today" data-field="signal" data-row="0">—</div>
+      <div class="kr-gauge" data-draw="gauge" data-source="today"></div>
+      <span data-draw="signal-text" hidden></span>
+      <p class="kr-sub" data-z="0" hidden>Aşırı korku ve derin düşüş bir arada. Tarihte en iyi alım fırsatları böyle günlerde çıktı. Planlı ve kademeli alım yap; tek seferde hepsini koyma.</p>
+      <p class="kr-sub" data-z="1" hidden>Piyasa korkuyor. Kademeli (haftalık sabit tutar) alım bölgesi. Dip tahmin etmeye çalışma.</p>
+      <p class="kr-sub" data-z="2" hidden>Duygular dengede. Planına sadık kal, ekstra alım ya da satış için acele etme.</p>
+      <p class="kr-sub" data-z="3" hidden>Açgözlülük artıyor. Yeni alımları yavaşlat, kâr alma planını hazırla.</p>
+      <p class="kr-sub" data-z="4" hidden>Herkes içeri giriyor. Alımı durdur, kademeli kâr almayı düşün.</p>
+    </div>
+    <div>
+      <p class="kr-label">Kurallar (bugün geçerli olan kalın)</p>
+      <ol class="kr-rules" data-draw="rules"></ol>
+    </div>
+  </section>
+
+  <section class="kr-card" id="fiyat-korku" data-embeddable data-source="radar">
+    <h2 class="kr-h2">Son 1 yıl: fiyat ve günlük korku seviyesi</h2>
+    <div class="kr-legend">
+      <span><i class="kr-sw" style="background: var(--color-ok)"></i>Aşırı korku / korku (≤ 25): fırsat</span>
+      <span><i class="kr-sw" style="background: var(--cds-chart-muted)"></i>Nötr</span>
+      <span><i class="kr-sw" style="background: var(--color-warn)"></i>Açgözlülük</span>
+      <span><i class="kr-sw" style="background: var(--color-bad)"></i>Aşırı açgözlülük (≥ 75)</span>
+      <span><i class="kr-sw" style="background: var(--cds-chart-reference)"></i>200 günlük ortalama (kesikli)</span>
+    </div>
+    <div class="kr-chart dash-skeleton" data-draw="price-chart"></div>
+  </section>
+
+  <section class="kr-card" id="endeks-tarihce" data-embeddable data-source="radar">
+    <h2 class="kr-h2">Endeksin tüm geçmişi (2018’den bugüne)</h2>
+    <p class="kr-sub">Yeşil bant korku (≤ 25), kırmızı bant aşırı açgözlülük (≥ 75) bölgesi.</p>
+    <div class="kr-chart dash-skeleton" data-draw="fng-chart"></div>
+  </section>
+
+  <section class="kr-card" id="donemler" data-embeddable>
+    <h2 class="kr-h2">Tarihteki aşırı korku dönemleri (endeks ≤ 10)</h2>
+    <p class="kr-sub">7 günden kısa aralarla tekrarlanan günler tek dönem sayıldı.</p>
+    <div class="kr-tablewrap">
+      <table class="kr-table" data-source="episodes" data-row-key="start">
+        <thead><tr>
+          <th data-field="start">Başlangıç</th>
+          <th data-field="end">Bitiş</th>
+          <th data-field="days" class="num">Gün</th>
+          <th data-field="min" class="num">En düşük</th>
+        </tr></thead>
+        <tbody data-draw="episodes"></tbody>
+      </table>
+    </div>
+    <p class="kr-note">Bu bir yatırım tavsiyesi değildir. Endeks, fiyat oynaklığı, hacim, sosyal medya ve arama verilerinden üretilen bir duygu ölçüsüdür; dibin tam yerini göstermez.</p>
+  </section>
+</div>
+
+<script>
+// Kişinin seçtiği sabit referanslar
+window.KR = {
+  ATH: 126080,          // BTC tüm zamanların zirvesi, 6 Ekim 2025
+  FEAR: 25,             // bu ve altı: korku bölgesi
+  EXTREME: 10,          // bu ve altı: aşırı korku
+  DEEP_DD: 50,          // zirveden en az bu kadar % düşüş: derin düşüş
+  GREED: 55,
+  EX_GREED: 75,
+};
+window.KR.SIGNALS = ['GÜÇLÜ AL', 'KADEMELİ AL', 'BEKLE', 'ALIMI YAVAŞLAT', 'DUR / KÂR AL'];
+window.KR.CLASS_TR = { 'Extreme Fear': 'Aşırı Korku', 'Fear': 'Korku', 'Neutral': 'Nötr', 'Greed': 'Açgözlülük', 'Extreme Greed': 'Aşırı Açgözlülük' };
+const loc = d3.formatLocale({ decimal: ',', thousands: '.', grouping: [3], currency: ['', ' $'] });
+window.KR.usd = (v) => loc.format(',.0f')(v) + ' $';
+window.KR.pct = (v) => '%' + loc.format('.1f')(Math.abs(v));
+window.KR.num = (v) => loc.format(',.0f')(v);
+window.KR.date = (s) => d3.utcFormat('%-d %b %Y')(new Date(s + 'T00:00:00Z'))
+  .replace(/Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec/, (m) => ({Jan:'Oca',Feb:'Şub',Mar:'Mar',Apr:'Nis',May:'May',Jun:'Haz',Jul:'Tem',Aug:'Ağu',Sep:'Eyl',Oct:'Eki',Nov:'Kas',Dec:'Ara'})[m]);
+window.KR.zoneColor = (f) => f <= window.KR.FEAR ? 'var(--color-ok)' : f < window.KR.GREED ? 'var(--cds-chart-muted)' : f < window.KR.EX_GREED ? 'var(--color-warn)' : 'var(--color-bad)';
+
+dash.calc('today', {
+  title: 'Bugünkü durum',
+  description: 'Son günün endeksi ve fiyatı; zirve 126.080 $ kabul edilerek düşüş; 200 günlük ortalamaya fark; endeksin ≤ 25 olduğu üst üste gün sayısı; kurallara göre sinyal.',
+  inputs: ['radar'],
+  fn: (radar) => {
+    const K = window.KR;
+    const rows = radar.filter((r) => r.fng != null);
+    const priced = radar.filter((r) => r.price != null);
+    if (!rows.length || !priced.length) return [];
+    const last = rows[rows.length - 1];
+    const lp = priced[priced.length - 1];
+    let streak = 0;
+    for (let i = rows.length - 1; i >= 0 && rows[i].fng <= K.FEAR; i--) streak++;
+    const last30 = rows.slice(-30);
+    const avg30 = Math.round(last30.reduce((s, r) => s + r.fng, 0) / last30.length);
+    const dd = Math.round((1 - lp.price / K.ATH) * 1000) / 10;
+    const vsMa = lp.ma200 ? Math.round((lp.price / lp.ma200 - 1) * 1000) / 10 : null;
+    const f = last.fng;
+    const zone = f <= K.EXTREME && dd >= K.DEEP_DD ? 0 : f <= K.FEAR ? 1 : f < K.GREED ? 2 : f < K.EX_GREED ? 3 : 4;
+    return [{ date: last.date, fng: f, fng_class: last.fng_class, price: lp.price, price_date: lp.date, ma200: lp.ma200,
+      dd_pct: dd, vs_ma_pct: vsMa, streak, avg30, zone, signal: K.SIGNALS[zone] }];
+  },
+});
+
+dash.calc('episodes', {
+  title: 'Aşırı korku dönemleri',
+  description: 'Endeksin ≤ 10 olduğu günler; aralarında 7 günden az olanlar tek dönem sayılır. En yeni dönem üstte.',
+  inputs: ['radar'],
+  fn: (radar) => {
+    const out = [];
+    let cur = null;
+    for (const r of radar) {
+      if (r.fng == null || r.fng > window.KR.EXTREME) continue;
+      const gap = cur ? (new Date(r.date) - new Date(cur.end)) / 864e5 : Infinity;
+      if (gap <= 7) { cur.end = r.date; cur.days++; cur.min = Math.min(cur.min, r.fng); }
+      else { cur = { start: r.date, end: r.date, days: 1, min: r.fng }; out.push(cur); }
+    }
+    return out.reverse();
+  },
+});
+</script>
+
+<script>
+(() => {
+  const K = window.KR;
+  const one = (el, fmt, field) => {
+    const t = dash.data('today');
+    if (t.status === 'loading') { el.textContent = '—'; return; }
+    el.classList.remove('dash-skeleton');
+    const r = t.status === 'ok' && t.data[0];
+    el.textContent = r && r[field] != null ? fmt(r[field], r) : '—';
+  };
+  const cls = (v) => K.CLASS_TR[v] || v;
+  dash.draw('l-fng', (el) => one(el, String, 'fng'));
+  dash.draw('l-class', (el) => one(el, cls, 'fng_class'));
+  dash.draw('l-signal', (el) => one(el, String, 'signal'));
+  dash.draw('l-dd', (el) => one(el, K.pct, 'dd_pct'));
+  dash.draw('l-streak', (el) => one(el, String, 'streak'));
+  dash.draw('k-fng', (el) => { one(el, String, 'fng'); const r = (dash.data('today').data || [])[0]; el.style.color = r ? K.zoneColor(r.fng) : ''; });
+  dash.draw('k-class', (el) => one(el, (v, r) => cls(v) + ' · ' + K.date(r.date), 'fng_class'));
+  dash.draw('k-price', (el) => one(el, K.usd, 'price'));
+  dash.draw('k-date', (el) => one(el, (v) => K.date(v) + ' (UTC günü)', 'price_date'));
+  dash.draw('k-dd', (el) => one(el, K.pct, 'dd_pct'));
+  dash.draw('k-ath', (el) => { el.textContent = 'Zirve: ' + K.usd(K.ATH) + ' (6 Eki 2025)'; });
+  dash.draw('k-ma', (el) => one(el, (v) => (v < 0 ? K.pct(v) + ' altında' : K.pct(v) + ' üstünde'), 'vs_ma_pct'));
+  dash.draw('k-ma200', (el) => one(el, K.usd, 'ma200'));
+  dash.draw('k-streak', (el) => one(el, String, 'streak'));
+  dash.draw('k-avg30', (el) => one(el, String, 'avg30'));
+
+  dash.draw('signal', (el) => {
+    one(el, String, 'signal');
+    const r = (dash.data('today').data || [])[0];
+    for (let z = 0; z < 5; z++) el.classList.toggle('z' + z, !!r && r.zone === z);
+  });
+  dash.draw('signal-text', (el) => {
+    const r = (dash.data('today').data || [])[0];
+    document.querySelectorAll('#sinyal [data-z]').forEach((p) => { p.hidden = !r || String(r.zone) !== p.dataset.z; });
+  });
+
+  dash.draw('rules', (el) => {
+    const r = (dash.data('today').data || [])[0];
+    const items = [
+      [0, `Endeks ≤ ${K.EXTREME} ve zirveden düşüş ≥ %${K.DEEP_DD}: ${K.SIGNALS[0]}. Nakit planının daha büyük bir dilimini kademeli kullan.`],
+      [1, `Endeks ≤ ${K.FEAR}: ${K.SIGNALS[1]}. Her hafta sabit bir tutarla al.`],
+      [2, `Endeks ${K.FEAR + 1}–${K.GREED - 1}: ${K.SIGNALS[2]}. Normal planına devam et.`],
+      [3, `Endeks ${K.GREED}–${K.EX_GREED - 1}: ${K.SIGNALS[3]}. Yeni alımları azalt.`],
+      [4, `Endeks ≥ ${K.EX_GREED}: ${K.SIGNALS[4]}. Alımı durdur, kademeli kâr al.`],
+    ];
+    d3.select(el).selectAll('li').data(items).join('li')
+      .classed('on', (d) => !!r && r.zone === d[0])
+      .text((d) => d[1]);
+  });
+
+  dash.draw('gauge', (el) => {
+    const t = dash.data('today');
+    const r = t.status === 'ok' && t.data[0];
+    el.replaceChildren();
+    if (!r) return;
+    const w = el.clientWidth || 300, h = 34;
+    const x = d3.scaleLinear([0, 100], [6, w - 6]);
+    const svg = d3.select(el).append('svg').attr('width', w).attr('height', h)
+      .attr('role', 'img').attr('aria-label', `Endeks göstergesi: ${r.fng} / 100`);
+    const bands = [[0, K.FEAR, 'var(--color-ok)'], [K.FEAR, K.GREED, 'var(--cds-chart-muted)'], [K.GREED, K.EX_GREED, 'var(--color-warn)'], [K.EX_GREED, 100, 'var(--color-bad)']];
+    svg.selectAll('rect').data(bands).join('rect')
+      .attr('x', (d) => x(d[0])).attr('width', (d) => x(d[1]) - x(d[0])).attr('y', 8).attr('height', 8)
+      .style('fill', (d) => d[2]).style('opacity', 0.55);
+    svg.append('circle').attr('cx', x(r.fng)).attr('cy', 12).attr('r', 6).style('fill', 'var(--color-fg)');
+    svg.append('text').attr('x', x(0)).attr('y', 31).text('Aşırı korku');
+    svg.append('text').attr('x', x(100)).attr('y', 31).attr('text-anchor', 'end').text('Aşırı açgözlülük');
+  });
+
+  dash.draw('episodes', (tb) => {
+    const t = dash.data('episodes');
+    tb.replaceChildren();
+    if (t.status === 'error') { tb.innerHTML = '<tr><td colspan="4">Veri yüklenemedi.</td></tr>'; return; }
+    if (t.status !== 'ok') return;
+    d3.select(tb).selectAll('tr').data(t.data).join('tr').each(function (d) {
+      const tr = d3.select(this);
+      tr.append('td').text(d.start);
+      tr.append('td').text(d.end);
+      tr.append('td').attr('class', 'num').text(d.days);
+      tr.append('td').attr('class', 'num').text(d.min);
+    });
+  });
+
+  function tipper(el) {
+    const tip = document.createElement('div');
+    tip.className = 'kr-tip'; tip.hidden = true; el.appendChild(tip);
+    return (html, px, py) => {
+      if (html == null) { tip.hidden = true; return; }
+      tip.replaceChildren(...html.map((line) => { const d = document.createElement('div'); d.textContent = line; return d; }));
+      tip.hidden = false;
+      const w = tip.offsetWidth;
+      tip.style.left = Math.max(0, Math.min(px + 12, el.clientWidth - w)) + 'px';
+      tip.style.top = Math.max(0, py - 10) + 'px';
+    };
+  }
+
+  dash.draw('price-chart', (el) => {
+    const s = dash.data('radar');
+    if (s.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? 'Veri yüklenemedi.' : '—'; return; }
+    const rows = s.data.filter((r) => r.price != null).map((r) => ({ ...r, d: new Date(r.date + 'T00:00:00Z') }));
+    if (!rows.length) { el.textContent = '—'; return; }
+    const W = el.clientWidth || 600, H = 280, m = { t: 10, r: 10, b: 24, l: 58 }, strip = 16, gap = 8;
+    const pH = H - m.t - m.b - strip - gap;
+    const x = d3.scaleUtc(d3.extent(rows, (r) => r.d), [m.l, W - m.r]);
+    const lo = d3.min(rows, (r) => Math.min(r.price, r.ma200 ?? Infinity)), hi = d3.max(rows, (r) => Math.max(r.price, r.ma200 ?? 0));
+    const y = d3.scaleLinear([lo * 0.95, hi * 1.03], [m.t + pH, m.t]).nice();
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H)
+      .attr('role', 'img').attr('aria-label', 'Son bir yılda BTC fiyatı, 200 günlük ortalaması ve her günün korku-açgözlülük bölgesi');
+    svg.append('g').attr('transform', `translate(${m.l},0)`)
+      .call(d3.axisLeft(y).ticks(5).tickFormat((v) => loc.format(',.0f')(v / 1000) + 'B $').tickSize(-(W - m.l - m.r)))
+      .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)'))
+      .call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`)
+      .call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l) / 90))).tickFormat((d) => K.date(d.toISOString().slice(0, 10)).replace(/^\d+ /, '')));
+    svg.append('path').datum(rows.filter((r) => r.ma200 != null))
+      .attr('d', d3.line((r) => x(r.d), (r) => y(r.ma200)))
+      .style('fill', 'none').style('stroke', 'var(--cds-chart-reference)').style('stroke-width', 1.5).style('stroke-dasharray', '4 3');
+    svg.append('path').datum(rows).attr('d', d3.line((r) => x(r.d), (r) => y(r.price)))
+      .style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 2);
+    const bw = Math.max(1, (W - m.l - m.r) / rows.length);
+    svg.append('g').selectAll('rect').data(rows.filter((r) => r.fng != null)).join('rect')
+      .attr('x', (r) => x(r.d) - bw / 2).attr('width', bw + 0.5).attr('y', m.t + pH + gap).attr('height', strip)
+      .style('fill', (r) => K.zoneColor(r.fng));
+    const guide = svg.append('line').attr('y1', m.t).attr('y2', m.t + pH + gap + strip).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+    const dot = svg.append('circle').attr('r', 4).style('fill', dash.colors[0]).style('display', 'none');
+    const show = tipper(el);
+    const bis = d3.bisector((r) => r.d).center;
+    svg.on('pointermove', (ev) => {
+      const [px, py] = d3.pointer(ev);
+      const r = rows[bis(rows, x.invert(px))];
+      if (!r) return;
+      guide.style('display', null).attr('x1', x(r.d)).attr('x2', x(r.d));
+      dot.style('display', null).attr('cx', x(r.d)).attr('cy', y(r.price));
+      show([K.date(r.date), 'Fiyat: ' + K.usd(r.price), r.fng != null ? `Endeks: ${r.fng} (${K.CLASS_TR[r.fng_class] || r.fng_class})` : 'Endeks: —', r.ma200 ? '200g ort.: ' + K.usd(r.ma200) : ''].filter(Boolean), x(r.d), py);
+    }).on('pointerleave', () => { guide.style('display', 'none'); dot.style('display', 'none'); show(null); });
+  });
+
+  dash.draw('fng-chart', (el) => {
+    const s = dash.data('radar');
+    if (s.status === 'loading') return;
+    el.classList.remove('dash-skeleton');
+    el.replaceChildren();
+    if (s.status !== 'ok') { el.textContent = s.status === 'error' ? 'Veri yüklenemedi.' : '—'; return; }
+    const rows = s.data.filter((r) => r.fng != null).map((r) => ({ ...r, d: new Date(r.date + 'T00:00:00Z') }));
+    const W = el.clientWidth || 600, H = 260, m = { t: 10, r: 10, b: 24, l: 34 };
+    const x = d3.scaleUtc(d3.extent(rows, (r) => r.d), [m.l, W - m.r]);
+    const y = d3.scaleLinear([0, 100], [H - m.b, m.t]);
+    const svg = d3.select(el).append('svg').attr('width', W).attr('height', H)
+      .attr('role', 'img').attr('aria-label', '2018’den bugüne günlük Korku ve Açgözlülük Endeksi');
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', y(K.FEAR)).attr('height', y(0) - y(K.FEAR)).style('fill', 'var(--color-ok)').style('opacity', 0.12);
+    svg.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', y(100)).attr('height', y(K.EX_GREED) - y(100)).style('fill', 'var(--color-bad)').style('opacity', 0.12);
+    svg.append('g').attr('transform', `translate(${m.l},0)`).call(d3.axisLeft(y).tickValues([0, K.FEAR, 50, K.EX_GREED, 100]).tickSize(-(W - m.l - m.r)))
+      .call((g) => g.selectAll('.tick line').style('stroke', 'var(--cds-chart-grid)')).call((g) => g.select('.domain').remove());
+    svg.append('g').attr('transform', `translate(0,${H - m.b})`).call(d3.axisBottom(x).ticks(Math.max(2, Math.floor((W - m.l) / 70))).tickFormat(d3.utcFormat('%Y')));
+    svg.append('path').datum(rows).attr('d', d3.line((r) => x(r.d), (r) => y(r.fng)))
+      .style('fill', 'none').style('stroke', dash.colors[0]).style('stroke-width', 1);
+    const guide = svg.append('line').attr('y1', m.t).attr('y2', H - m.b).style('stroke', 'var(--cds-chart-axis)').style('display', 'none');
+    const show = tipper(el);
+    const bis = d3.bisector((r) => r.d).center;
+    svg.on('pointermove', (ev) => {
+      const [px, py] = d3.pointer(ev);
+      const r = rows[bis(rows, x.invert(px))];
+      if (!r) return;
+      guide.style('display', null).attr('x1', x(r.d)).attr('x2', x(r.d));
+      show([K.date(r.date), `Endeks: ${r.fng} (${K.CLASS_TR[r.fng_class] || r.fng_class})`, r.price != null ? 'Fiyat: ' + K.usd(r.price) : ''].filter(Boolean), x(r.d), py);
+    }).on('pointerleave', () => { guide.style('display', 'none'); show(null); });
+  });
+})();
+</script>
