@@ -176,7 +176,15 @@ def otomatik_esik(degerler: list[float], dosya=None, gun: str | None = None) -> 
     if len(degerler) >= 20:
         ort = mean(degerler)
         esik = ort + OTO_FARK
-        if dosya is not None and not ERKEN:   # erken bakış eşik kilitlemez
+        kilitli_baska = False
+        if gun is None and dosya is not None:
+            # Pencere'siz taramalar (ör. --gun yarin) bugünün kilitli eşiğinin üzerine YAZMASIN (12 Ara hatası)
+            try:
+                k = json.loads(dosya.read_text(encoding="utf-8")).get("gun")
+                kilitli_baska = bool(k) and k >= datetime.now(timezone.utc).date().isoformat()
+            except (OSError, ValueError):
+                pass
+        if dosya is not None and not ERKEN and not kilitli_baska:   # erken bakış eşik kilitlemez
             try:
                 dosya.parent.mkdir(exist_ok=True)
                 dosya.write_text(json.dumps({"esik": esik, "ortalama": ort, "gun": gun,
