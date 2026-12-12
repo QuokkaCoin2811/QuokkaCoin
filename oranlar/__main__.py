@@ -671,7 +671,13 @@ def kurallar_raporu(a, api, maclar: list[dict], tanim: dict, sonuc_adi: dict, ve
                                  if b["iddaa_ilk"] and b["iddaa_ilk"] != b["iddaa"] else "")
                 print(f"{e['T']:<6} {(e['HN'] + ' - ' + e['AN'])[:34]:<34} {b['bahis']:<8} {b['iddaa']:>5.2f} "
                       f"{b['adil']:>5.2f} {b['olasilik'] * 100:>4.0f}% {b['bd'] * 100:>+5.1f}% {b['ana']:>4g} "
-                      f"{b['gol']:>4.1f} {e.get('EMBS', '?'):>3}  {b['yon']} {b['yon_metin']}{iddaa_hareket} {isaret}")
+                      f"{b['gol']:>4.1f} {e.get('EMBS', '?'):>3}  {b['yon']} {b['yon_metin']}{iddaa_hareket} {isaret}"
+                      f"{'  💎 GÜÇLÜ' if kurallar.guclu_mu(e, b, esik) else ''}")
+            guclu = [(e, b) for e, b in gecenler if kurallar.guclu_mu(e, b, esik)]
+            print(f"💎 GÜÇLÜ ⭐ (değer ≥ eşik+{kurallar.GUCLU_DEGER_FARKI * 100:.0f}, yön ≥ +"
+                  f"{kurallar.GUCLU_YON * 100:.0f} puan, MBS {kurallar.GUCLU_MBS}): "
+                  + (", ".join(f"{e['T']} {e['HN']} - {e['AN']} {b['bahis']} {b['iddaa']:g}" for e, b in guclu)
+                     if guclu else "yok"))
         kuponlar = []
         for parca in a.kupon.split(","):
             boyut, _, oran_s = parca.strip().partition(":")

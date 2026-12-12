@@ -32,6 +32,10 @@ IDDAA_CIZGILERI = (1.5, 2.5, 3.5)
 # Taranan bahisler. Varsayılan 2.5 Üst + 2.5 Alt; None = tüm gol bahisleri (1.5/2.5/3.5 Alt ve Üst).
 SECILI: tuple[str, ...] | None = ("2.5 Üst", "2.5 Alt", "MS")
 MS_EN_AZ = 0.60           # Maç Sonucu kural 2: favorinin en düşük kazanma ihtimali
+# 💎 GÜÇLÜ ⭐ (12 Aralık; ⭐ kurallarını DEĞİŞTİRMEZ, yalnız üstüne ek işaret):
+GUCLU_DEGER_FARKI = 0.02  # değer, günün eşiğinden en az 2 puan iyi
+GUCLU_YON = 0.02          # Pinnacle olasılığı ilk ölçümden en az +2 puan artmış
+GUCLU_MBS = 1             # tek oynanabilir
 # Erken bakış (gece maçları, kadrolar yok): yön kuralı sıkı. İlk ölçüm şart ve olasılık
 # ilk ölçüme göre ERKEN_DUSUS'ten fazla düşmemiş olmalı (normalde 1 puan, burada yarım puan).
 ERKEN = False
@@ -223,7 +227,8 @@ def mac_degerlendir(e: dict, site_kayitlari: dict, ilk: dict | None, simdi: date
         bd = oran * p - 1
         b = {"bahis": bahis, "iddaa": oran, "adil": 1 / p, "olasilik": p, "bd": bd,
              "ana": ana, "gol": gol, "yon": isaret, "yon_metin": metin,
-             "iddaa_ilk": (ilk or {}).get("iddaa", {}).get(bahis)}
+             "iddaa_ilk": (ilk or {}).get("iddaa", {}).get(bahis),
+             "p_ilk": (ilk or {}).get("p", {}).get(bahis)}
         if not yon_ok:
             en_iyi_durum = "kural3" if en_iyi_durum == "kural2" else en_iyi_durum
             continue
@@ -234,6 +239,15 @@ def mac_degerlendir(e: dict, site_kayitlari: dict, ilk: dict | None, simdi: date
     if gecenler:
         return "geçti", gecenler
     return en_iyi_durum, {"ana": ana, "gol": gol}
+
+
+def guclu_mu(e: dict, b: dict, esik) -> bool:
+    """💎: beş kuralı geçmiş bir ⭐ bahsin ek üç koşulu da sağlayıp sağlamadığı."""
+    if b.get("p_ilk") is None:
+        return False
+    return (b["bd"] >= esik_sec(esik, b["bahis"]) + GUCLU_DEGER_FARKI
+            and b["olasilik"] - b["p_ilk"] >= GUCLU_YON
+            and int(e.get("EMBS") or 9) <= GUCLU_MBS)
 
 
 KUPON_BOYUTLARI = (2, 3, 15)
