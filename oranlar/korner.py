@@ -28,6 +28,7 @@ BEKLENEN_MIN = 10.5   # iki takımın ortalamalarından beklenen toplam korner
 KENDI_MIN = 6.5       # en az bir takımın maç başına kendi korneri
 SUT_MIN = 16.0        # o takımın maç başına şutu
 EN_AZ_MAC = 5
+ESLESME_MIN = 12.0    # bir takımın kendi korneri + rakibinin yediği korner (lig ort. ~10)
 
 # iddaa kısaltmaları → football-data adları (benzerlik yetmeyenler)
 TAKMA = {"man. utd": "Man United", "man utd": "Man United", "man. city": "Man City", "marsilya": "Marseille",
@@ -110,10 +111,15 @@ def adaylar(gun: date, pencere: tuple[str, str] | None = None) -> list[dict]:
         H, A = st[h], st[a]
         beklenen = (H["cf"] + A["ca"]) / 2 + (A["cf"] + H["ca"]) / 2
         guclu = max((H, h[1]), (A, a[1]), key=lambda t: t[0]["cf"])
-        if beklenen >= BEKLENEN_MIN and guclu[0]["cf"] >= KENDI_MIN and guclu[0]["sf"] >= SUT_MIN:
+        # eşleşme: korner kullanan takım + rakibine çok korner veren takım
+        es = max((H["cf"] + A["ca"], h[1], a[1]), (A["cf"] + H["ca"], a[1], h[1]))
+        istat = beklenen >= BEKLENEN_MIN and guclu[0]["cf"] >= KENDI_MIN and guclu[0]["sf"] >= SUT_MIN
+        if istat or es[0] >= ESLESME_MIN:
             out.append({"saat": e["T"], "mac": f"{e['HN']} – {e['AN']}", "lig": LIGLER[h[0]],
-                        "beklenen": beklenen, "ev": H, "dep": A, "guclu": guclu[1]})
-    return sorted(out, key=lambda r: -r["beklenen"])
+                        "beklenen": beklenen, "ev": H, "dep": A, "guclu": guclu[1],
+                        "es": es[0], "es_metin": f"{es[1]} kullanır + {es[2]} verir",
+                        "neden": "istatistik+eşleşme" if istat and es[0] >= ESLESME_MIN else ("istatistik" if istat else "eşleşme")})
+    return sorted(out, key=lambda r: -r["es"])
 
 
 def main() -> None:
@@ -126,16 +132,17 @@ def main() -> None:
     pen = tuple(a.pencere.split("-")) if a.pencere else None
     rs = adaylar(gun, pen)
     print(f"🚩 KORNER ADAYLARI ({gun:%d.%m}) — ölçüt: beklenen toplam ≥{BEKLENEN_MIN}, "
-          f"bir takım kendi korneri ≥{KENDI_MIN} ve şutu ≥{SUT_MIN:.0f}. Oran/değer YOK, yalnız istatistik.")
+          f"bir takım kendi korneri ≥{KENDI_MIN} ve şutu ≥{SUT_MIN:.0f}; YA DA eşleşme skoru "
+          f"(kendi korner + rakibin yediği) ≥{ESLESME_MIN}. Oran/değer YOK, yalnız istatistik.")
     if not rs:
         print("Korner adayı yok.")
         return
-    print("| Saat | Maç | Lig | Beklenen korner | Ev (kendi/yediği/şut) | Dep (kendi/yediği/şut) | Öne çıkan |")
-    print("|---|---|---|---|---|---|---|")
+    print("| Saat | Maç | Lig | Eşleşme | Beklenen korner | Ev (kendi/yediği/şut) | Dep (kendi/yediği/şut) | Neden |")
+    print("|---|---|---|---|---|---|---|---|")
     for r in rs:
         H, A = r["ev"], r["dep"]
-        print(f"| {r['saat']} | {r['mac']} | {r['lig']} | {r['beklenen']:.1f} | "
-              f"{H['cf']:.1f}/{H['ca']:.1f}/{H['sf']:.0f} | {A['cf']:.1f}/{A['ca']:.1f}/{A['sf']:.0f} | {r['guclu']} |")
+        print(f"| {r['saat']} | {r['mac']} | {r['lig']} | {r['es']:.1f} ({r['es_metin']}) | {r['beklenen']:.1f} | "
+              f"{H['cf']:.1f}/{H['ca']:.1f}/{H['sf']:.0f} | {A['cf']:.1f}/{A['ca']:.1f}/{A['sf']:.0f} | {r['neden']} |")
 
 
 if __name__ == "__main__":
