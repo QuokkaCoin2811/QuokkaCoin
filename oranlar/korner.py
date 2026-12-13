@@ -1,0 +1,142 @@
+"""Korner adayları: iddaa bültenindeki maçları football-data.co.uk sezon istatistikleriyle eşler.
+
+Kullanım:  python3 -m oranlar.korner --gun bugun [--pencere HH:MM-HH:MM]
+
+Oran/değer hesabı yoktur (iddaa korner oranı okunmuyor); yalnız istatistiksel eşleşme gösterilir.
+Veri günde bir kez data/fd/ altına indirilir (data/ git dışında).
+"""
+from __future__ import annotations
+
+import argparse
+import csv
+import io
+import os
+import time
+import urllib.request
+from collections import defaultdict
+from datetime import date, datetime, timedelta
+
+from . import iddaa
+
+SEZON = "2627"
+LIGLER = {"E0": "İngiltere", "E1": "Championship", "SP1": "İspanya", "I1": "İtalya", "D1": "Almanya",
+          "F1": "Fransa", "N1": "Hollanda", "B1": "Belçika", "P1": "Portekiz", "T1": "Türkiye", "SC0": "İskoçya"}
+KLASOR = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "data", "fd")
+
+# Aday ölçütleri
+BEKLENEN_MIN = 10.5   # iki takımın ortalamalarından beklenen toplam korner
+KENDI_MIN = 6.5       # en az bir takımın maç başına kendi korneri
+SUT_MIN = 16.0        # o takımın maç başına şutu
+EN_AZ_MAC = 5
+
+# iddaa kısaltmaları → football-data adları (benzerlik yetmeyenler)
+TAKMA = {"man. utd": "Man United", "man utd": "Man United", "man. city": "Man City", "marsilya": "Marseille",
+         "b. munih": "Bayern Munich", "bayern munih": "Bayern Munich", "b. dortmund": "Dortmund",
+         "inter": "Inter", "paris sg": "Paris SG", "psg": "Paris SG", "atl. madrid": "Ath Madrid",
+         "atletico madrid": "Ath Madrid", "a. bilbao": "Ath Bilbao", "athletic bilbao": "Ath Bilbao",
+         "r. sociedad": "Sociedad", "real sociedad": "Sociedad", "lizbon": "Lisbon", "sporting lizbon": "Sp Lisbon",
+         "sporting cp": "Sp Lisbon", "fenerbahçe": "Fenerbahce", "beşiktaş": "Besiktas", "başakşehir": "Buyuksehyr",
+         "leverkusen": "Leverkusen", "m. gladbach": "M'gladbach", "e. frankfurt": "Ein Frankfurt",
+         "nottingham f.": "Nott'm Forest", "nottingham forest": "Nott'm Forest", "wolverhampton": "Wolves",
+         "psv": "PSV Eindhoven", "az": "AZ Alkmaar", "u. s. gilloise": "St. Gilloise", "union sg": "St. Gilloise",
+         "club brugge": "Club Brugge", "c. brugge": "Club Brugge"}
+
+
+def _indir() -> None:
+    os.makedirs(KLASOR, exist_ok=True)
+    for lig in LIGLER:
+        yol = os.path.join(KLASOR, f"{lig}.csv")
+        if os.path.exists(yol) and time.time() - os.path.getmtime(yol) < 20 * 3600:
+            continue
+        url = f"https://football-data.co.uk/mmz4281/{SEZON}/{lig}.csv"
+        try:
+            with urllib.request.urlopen(urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"}), timeout=30) as r:
+                veri = r.read()
+            with open(yol, "wb") as f:
+                f.write(veri)
+        except Exception as e:  # eski dosya varsa onunla devam
+            print(f"uyarı: {lig} indirilemedi ({e.__class__.__name__})")
+
+
+def istatistik() -> dict[tuple[str, str], dict]:
+    _indir()
+    d: dict = defaultdict(lambda: defaultdict(float))
+    for lig in LIGLER:
+        yol = os.path.join(KLASOR, f"{lig}.csv")
+        if not os.path.exists(yol):
+            continue
+        with open(yol, encoding="utf-8-sig", errors="ignore") as f:
+            for r in csv.DictReader(f):
+                try:
+                    hc, ac, hs, as_ = (float(r[k]) for k in ("HC", "AC", "HS", "AS"))
+                except (KeyError, ValueError, TypeError):
+                    continue
+                for t, cf, ca, sf in ((r["HomeTeam"], hc, ac, hs), (r["AwayTeam"], ac, hc, as_)):
+                    x = d[(lig, t)]
+                    x["n"] += 1; x["cf"] += cf; x["ca"] += ca; x["sf"] += sf
+    sonuc = {}
+    for k, x in d.items():
+        n = x["n"]
+        if n >= EN_AZ_MAC:
+            sonuc[k] = {"n": int(n), "cf": x["cf"] / n, "ca": x["ca"] / n, "sf": x["sf"] / n}
+    return sonuc
+
+
+def _bul(isim: str, takimlar: list[tuple[str, str]]):
+    """iddaa takım adı → (lig, fd adı), benzerlik puanıyla."""
+    hedef = TAKMA.get(isim.strip().lower(), isim)
+    en, puan = None, 0.0
+    for k in takimlar:
+        p = iddaa.benzerlik(hedef, k[1])
+        if p > puan:
+            en, puan = k, p
+    return en, puan
+
+
+def adaylar(gun: date, pencere: tuple[str, str] | None = None) -> list[dict]:
+    st = istatistik()
+    takimlar = list(st)
+    out = []
+    for e in iddaa.futbol(iddaa.bulten_cek(), gun):
+        if iddaa.genc_ya_da_kadin(e["HN"], e["AN"]):
+            continue
+        if pencere and not (pencere[0] <= e["T"] <= pencere[1]):
+            continue
+        h, ph = _bul(e["HN"], takimlar)
+        a, pa = _bul(e["AN"], takimlar)
+        # iki takım aynı ligde olmalı ve ikisi de güvenle eşleşmeli
+        if not h or not a or h == a or h[0] != a[0] or min(ph, pa) < 0.8:
+            continue
+        H, A = st[h], st[a]
+        beklenen = (H["cf"] + A["ca"]) / 2 + (A["cf"] + H["ca"]) / 2
+        guclu = max((H, h[1]), (A, a[1]), key=lambda t: t[0]["cf"])
+        if beklenen >= BEKLENEN_MIN and guclu[0]["cf"] >= KENDI_MIN and guclu[0]["sf"] >= SUT_MIN:
+            out.append({"saat": e["T"], "mac": f"{e['HN']} – {e['AN']}", "lig": LIGLER[h[0]],
+                        "beklenen": beklenen, "ev": H, "dep": A, "guclu": guclu[1]})
+    return sorted(out, key=lambda r: -r["beklenen"])
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser(description="Korner adayları (istatistik eşleşmesi, oran yok)")
+    ap.add_argument("--gun", default="bugun", help="'bugun', 'yarin' ya da YYYY-AA-GG")
+    ap.add_argument("--pencere", help="HH:MM-HH:MM")
+    a = ap.parse_args()
+    bugun = datetime.now(iddaa.TR).date()
+    gun = {"bugun": bugun, "yarin": bugun + timedelta(days=1)}.get(a.gun) or date.fromisoformat(a.gun)
+    pen = tuple(a.pencere.split("-")) if a.pencere else None
+    rs = adaylar(gun, pen)
+    print(f"🚩 KORNER ADAYLARI ({gun:%d.%m}) — ölçüt: beklenen toplam ≥{BEKLENEN_MIN}, "
+          f"bir takım kendi korneri ≥{KENDI_MIN} ve şutu ≥{SUT_MIN:.0f}. Oran/değer YOK, yalnız istatistik.")
+    if not rs:
+        print("Korner adayı yok.")
+        return
+    print("| Saat | Maç | Lig | Beklenen korner | Ev (kendi/yediği/şut) | Dep (kendi/yediği/şut) | Öne çıkan |")
+    print("|---|---|---|---|---|---|---|")
+    for r in rs:
+        H, A = r["ev"], r["dep"]
+        print(f"| {r['saat']} | {r['mac']} | {r['lig']} | {r['beklenen']:.1f} | "
+              f"{H['cf']:.1f}/{H['ca']:.1f}/{H['sf']:.0f} | {A['cf']:.1f}/{A['ca']:.1f}/{A['sf']:.0f} | {r['guclu']} |")
+
+
+if __name__ == "__main__":
+    main()
