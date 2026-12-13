@@ -28,6 +28,7 @@ BEKLENEN_MIN = 10.5   # iki takımın ortalamalarından beklenen toplam korner
 KENDI_MIN = 6.5       # en az bir takımın maç başına kendi korneri
 SUT_MIN = 16.0        # o takımın maç başına şutu
 EN_AZ_MAC = 5
+GK_GOL, GK_KORNER = 1, 5  # kullanıcının bahsi: takım ≥1 gol VE ≥5 korner
 ESLESME_MIN = 12.0    # bir takımın kendi korneri + rakibinin yediği korner (lig ort. ~10)
 
 # iddaa kısaltmaları → football-data adları (benzerlik yetmeyenler)
@@ -69,17 +70,20 @@ def istatistik() -> dict[tuple[str, str], dict]:
         with open(yol, encoding="utf-8-sig", errors="ignore") as f:
             for r in csv.DictReader(f):
                 try:
-                    hc, ac, hs, as_ = (float(r[k]) for k in ("HC", "AC", "HS", "AS"))
+                    hc, ac, hs, as_, hg, ag = (float(r[k]) for k in ("HC", "AC", "HS", "AS", "FTHG", "FTAG"))
                 except (KeyError, ValueError, TypeError):
                     continue
-                for t, cf, ca, sf in ((r["HomeTeam"], hc, ac, hs), (r["AwayTeam"], ac, hc, as_)):
+                for t, cf, ca, sf, gf, ga in ((r["HomeTeam"], hc, ac, hs, hg, ag), (r["AwayTeam"], ac, hc, as_, ag, hg)):
                     x = d[(lig, t)]
                     x["n"] += 1; x["cf"] += cf; x["ca"] += ca; x["sf"] += sf
+                    x["gk_atar"] += gf >= GK_GOL and cf >= GK_KORNER   # kendisi gol + korner yaptı
+                    x["gk_yer"] += ga >= GK_GOL and ca >= GK_KORNER    # rakibi ona karşı yaptı
     sonuc = {}
     for k, x in d.items():
         n = x["n"]
         if n >= EN_AZ_MAC:
-            sonuc[k] = {"n": int(n), "cf": x["cf"] / n, "ca": x["ca"] / n, "sf": x["sf"] / n}
+            sonuc[k] = {"n": int(n), "cf": x["cf"] / n, "ca": x["ca"] / n, "sf": x["sf"] / n,
+                        "gk_atar": x["gk_atar"] / n, "gk_yer": x["gk_yer"] / n}
     return sonuc
 
 
@@ -113,11 +117,14 @@ def adaylar(gun: date, pencere: tuple[str, str] | None = None) -> list[dict]:
         guclu = max((H, h[1]), (A, a[1]), key=lambda t: t[0]["cf"])
         # eşleşme: korner kullanan takım + rakibine çok korner veren takım
         es = max((H["cf"] + A["ca"], h[1], a[1]), (A["cf"] + H["ca"], a[1], h[1]))
+        # "takım 1+ gol ve 5+ korner": takımın kendi oranı ile rakibin yediği oranın ortalaması
+        gk = {h[1]: (H["gk_atar"] + A["gk_yer"]) / 2, a[1]: (A["gk_atar"] + H["gk_yer"]) / 2}
         istat = beklenen >= BEKLENEN_MIN and guclu[0]["cf"] >= KENDI_MIN and guclu[0]["sf"] >= SUT_MIN
         if istat or es[0] >= ESLESME_MIN:
             out.append({"saat": e["T"], "mac": f"{e['HN']} – {e['AN']}", "lig": LIGLER[h[0]],
                         "beklenen": beklenen, "ev": H, "dep": A, "guclu": guclu[1],
                         "es": es[0], "es_metin": f"{es[1]} kullanır + {es[2]} verir",
+                        "gk_takim": es[1], "gk_p": gk[es[1]],
                         "neden": "istatistik+eşleşme" if istat and es[0] >= ESLESME_MIN else ("istatistik" if istat else "eşleşme")})
     return sorted(out, key=lambda r: -r["es"])
 
@@ -137,12 +144,16 @@ def main() -> None:
     if not rs:
         print("Korner adayı yok.")
         return
-    print("| Saat | Maç | Lig | Eşleşme | Beklenen korner | Ev (kendi/yediği/şut) | Dep (kendi/yediği/şut) | Neden |")
-    print("|---|---|---|---|---|---|---|---|")
+    print(f"| Saat | Maç | Lig | Eşleşme | Beklenen korner | Ev (kendi/yediği/şut) | Dep (kendi/yediği/şut) | "
+          f"{GK_GOL}+ gol & {GK_KORNER}+ korner (adil oran) | Neden |")
+    print("|---|---|---|---|---|---|---|---|---|")
     for r in rs:
         H, A = r["ev"], r["dep"]
         print(f"| {r['saat']} | {r['mac']} | {r['lig']} | {r['es']:.1f} ({r['es_metin']}) | {r['beklenen']:.1f} | "
-              f"{H['cf']:.1f}/{H['ca']:.1f}/{H['sf']:.0f} | {A['cf']:.1f}/{A['ca']:.1f}/{A['sf']:.0f} | {r['neden']} |")
+              f"{H['cf']:.1f}/{H['ca']:.1f}/{H['sf']:.0f} | {A['cf']:.1f}/{A['ca']:.1f}/{A['sf']:.0f} | "
+              f"{r['gk_takim']} %{100 * r['gk_p']:.0f} ({(1 / r['gk_p']) if r['gk_p'] else 0:.2f}) | {r['neden']} |")
+    print(f"Gol+korner: takımın bu sezon {GK_GOL}+ gol ve {GK_KORNER}+ korner yaptığı maç oranı ile rakibin buna izin "
+          "verdiği oranın ortalaması. iddaa oranı adil orandan YÜKSEKSE fiyat makul; düşükse pahalı. Küçük örneklem.")
 
 
 if __name__ == "__main__":
